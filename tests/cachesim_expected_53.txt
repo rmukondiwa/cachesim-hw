@@ -1,0 +1,35 @@
+load 0x0 miss 0000000000
+load 0x100000 miss 0000
+load 0x200000 miss 00
+load 0x300000 miss 0000000000
+load 0x400000 miss 0000
+load 0x500000 miss 000000000000
+load 0x600000 miss 00000000000000
+load 0x700000 miss 0000000000000000
+store 0x0 hit
+replacement 0x100000 clean
+load 0x800000 miss 0000
+replacement 0x200000 clean
+load 0x100000 miss 00
+store 0x100000 hit
+store 0x100000 hit
+store 0x100000 hit
+store 0x100000 hit
+store 0x100000 hit
+store 0x100000 hit
+store 0x100000 hit
+store 0x100000 hit
+store 0x100000 hit
+store 0x100000 hit
+store 0x100000 hit
+load 0x800000 hit 0000
+store 0x0 hit
+load 0x700000 hit 0000
+store 0x600000 hit
+load 0x500000 hit 0000
+load 0x400000 hit 0000
+store 0x300000 hit
+replacement 0x100000 dirty
+load 0x200000 miss 0000000000
+replacement 0x800000 clean
+load 0x100000 miss dead000000000000
