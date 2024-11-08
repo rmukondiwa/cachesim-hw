@@ -80,6 +80,9 @@ cacheAccess traceNextAccess() {
         fprintf(stderr, "Invalid trace file access type: %s\n", accessType);
         exit(1);
     }
+
+    // Zero line buffer to stop future accesses
+    memset(traceLineBuffer, 0, sizeof(traceLineBuffer));
     return result;
 }
 

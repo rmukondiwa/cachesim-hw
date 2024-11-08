@@ -3,8 +3,8 @@ Trace files for use with the cachesim program.
 beef1.txt    : A simple loads/store, no offset
 beef2.txt    : A simple loads/store, with offset
 beef3.txt    : A simple loads/store, with offset
-border1.txt  : Playing on the edge of 64-byte blocks, loads only
-border2.txt  : Playing on the edge of 64-byte blocks, with stores 
+replace.txt  : Various loads and stores to the same set, to check replacement logic
+border.txt   : Playing on the edge of 64-byte blocks
 captest1.txt : A set of accesses to push the associativity and capacity limits, assuming block size 128, capacity ~1-2 kB, loads only
 captest2.txt : A set of accesses to push the associativity and capacity limits, assuming block size 128, capacity ~1-2 kB, loads and stores
 random1.txt  : A small random trace

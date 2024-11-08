@@ -15,7 +15,7 @@ except ImportError:
     from itertools import izip_longest as zip_longest # for python 2.x [PY2]
 try:
     from subprocess import DEVNULL
-except ImportError: 
+except ImportError:
     DEVNULL = open("/dev/null","w") # for python 2 [PY2]
 
 ###############################################
@@ -24,7 +24,7 @@ except ImportError:
 ## 3.0.0: 2021-07-12. Huge refactor to move to OO approach, add features, clean up and formalize many improvements made over the last few years.
 ##
 ## Simultaneously Python 2 and Python 3 compatible (ugh).
-## TODO: Once the default Python on Mac+Linux is 3.x, scrub this script of the tons of ugly Python 2 compatability hacks. They're all labeled [PY2]. 
+## TODO: Once the default Python on Mac+Linux is 3.x, scrub this script of the tons of ugly Python 2 compatability hacks. They're all labeled [PY2].
 ##
 ###############################################
 
@@ -69,7 +69,7 @@ def iff(c,a,b):
 # print only if global verbose mode is turned on
 def verbose_print(s):
     global verbose
-    if verbose: 
+    if verbose:
         print(TextColors.BLUE + s + TextColors.END)
 
 # quick lil function to indent a string with embedded newlines. doesn't indent entirely blank lines.
@@ -85,14 +85,14 @@ class TextColors:
     DARKGREY =  "\033[0;90m"
     BLUE = "\033[0;34m"
     END = "\033[0m"
-    
+
 class Utility:
     @staticmethod
     def logisim_get_components(filename):
         """
         Returns set of component names used by the given circuit (including custom subcircuits)
         """
-        
+
         tree = ET.parse(filename)
         root = tree.getroot()
 
@@ -104,7 +104,7 @@ class Utility:
                     if subchild.tag == "comp":
                         components_found.add(subchild.attrib["name"])
         return components_found
-        
+
     @staticmethod
     def logisim_get_components_used_per_circuit(filename):
         """
@@ -123,8 +123,8 @@ class Utility:
                         comp_name = subchild.attrib["name"]
                         seen.add((circ_name,comp_name))
         return seen
-        
-        
+
+
     @staticmethod
     def verify_executable(exe, use_path=False):
         """
@@ -132,7 +132,7 @@ class Utility:
         The use_path option checks for the program in the PATH environment if exe is a bare name, or just checks a relative/absolute path'd exe otherwise
         (this is the behavior of the 'which' command).
         """
-        if not use_path: 
+        if not use_path:
             if os.access(exe, os.X_OK):
                 return exe
             else:
@@ -142,7 +142,7 @@ class Utility:
             return choices[0]
         else:
             return None
-        
+
     found_java=None
     @staticmethod
     def find_java():
@@ -155,13 +155,13 @@ class Utility:
             return Utility.found_java
         Utility.found_java = Utility.real_find_java()
         return Utility.found_java
-        
+
     @staticmethod
     def real_find_java():
         """
         Actual searcher for java used by find_java().
         """
-        
+
         # collect choices of possible javas
         choices = [
             '/Library/Internet Plug-Ins/JavaAppletPlugin.plugin/Contents/Home/bin/java',
@@ -175,29 +175,29 @@ class Utility:
         best_found_version = None
         for java in choices:
             # either non-existent or non-executable? skip
-            if not os.access(java, os.X_OK): 
+            if not os.access(java, os.X_OK):
                 verbose_print("find_java: %s: not a valid executable" % java)
                 continue
-                
+
             # get the version. the decode() stuff and b"\n" is a tapdance to work on both python2 and python3 [PY2]
             pp = subprocess.Popen([java,"-version"],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
             version_str = pp.stdout.read().strip() + b"\n" + pp.stderr.read().strip() # eat both stdout and stderr, because who knows which it prints to in each version
             version_str = version_str.decode('utf-8')
             version_match = re.search(r'.* version "([^"]+)"',version_str)
-            
+
             # if we can't even parse a version, that's a bad sign. skip it
             if not version_match:
                 verbose_print("find_java: %s: couldn't parse version output" % java)
                 continue
-            
+
             version = version_match.group(1)
             verbose_print("find_java: %s: %s" % (java,version))
-            
-            if not first_found: 
+
+            if not first_found:
                 first_found = java
                 first_found_version = version
-                
-            # i've seen the logisim cli work with java 1.6, 1.7, and 1.8, so we prefer those. 
+
+            # i've seen the logisim cli work with java 1.6, 1.7, and 1.8, so we prefer those.
             if re.match(r'1\.[678]\.',version):
                 best_found = java # this matches the versions i've seen work
                 best_found_version = version
@@ -238,13 +238,13 @@ class Utility:
             # given a filename, open it
             cmd_str += "  < %s" % input_file
             input_file = open(input_file, "r")
-        elif hasattr(input_file, 'read'): 
+        elif hasattr(input_file, 'read'):
             # given a readable file-like object
             cmd_str += "  < ..."
         else:
             raise IOError("Invalid input_file object: %s" % input_file)
-        
-        # handle output_file, opening if needed        
+
+        # handle output_file, opening if needed
         if output_file is None:
             pass
         elif output_file is DEVNULL:
@@ -253,14 +253,14 @@ class Utility:
             # given a filename, open it
             cmd_str += "  >& %s" % output_file
             output_file = open(output_file, "w")
-        elif hasattr(output_file, 'write'): 
+        elif hasattr(output_file, 'write'):
             # given a writable file-like object
             cmd_str += "  >& ..."
         else:
             raise IOError("Invalid output_file object: %s (%s)" % (output_file,type(output_file)))
-            
+
         verbose_print(TextColors.BLUE + cmd_str + TextColors.END)
-            
+
         try:
             return Utility.my_check_call(command_argv, stdout=output_file, stderr=output_file, stdin=input_file, timeout=timeout, shell=shell)
         except subprocess.CalledProcessError as exception:
@@ -277,7 +277,7 @@ class Diff(object):
     """
     Encapsulates different ways of doing a diff between two files.
     """
-    
+
     @staticmethod
     def apply_diff(diff_type, filename1, filename2, diff_filename):
         """
@@ -289,7 +289,7 @@ class Diff(object):
             return Diff.float_diff(filename1, filename2, diff_filename)
         else:
             raise Exception("Unknown diff type: %s" % diff_type)
-            
+
     @staticmethod
     def normal_diff(filename1, filename2, diff_filename):
         """
@@ -356,40 +356,40 @@ class CodeCheck:
     """
     Functions for running various penalty checks on code/circuits.
     """
-    
+
     @staticmethod
     def logisim_check_disallowed(filename, penalty_info):
         """
         Check if disallowed component is used in Logisim circuit.
-        
+
         Format of penalty_info is a list of penalty/component-lists. Specifically:
             [
               {
                 "penalty": 0.25,
                 "components": ["Adder","BitAdder",...],
                 "ignore_subcircuits": ["memorylatch", ...]      # this field optional
-              }, 
+              },
                  ...
             ]
-            
+
         The harshest (lowest) penalty will be assessed if multiple violation types are encountered.
-        
+
         Will ignore components in any subcircuit in list ignore_within_subcircuits, if provided.'
-        
+
         Returns a (message, penalty) tuple if penalties need to be assessed, where message is a multiline string explaining what happened and penalty is the multiplier to be applied.
         Returns None if no penalties were assessed.
         """
-        
+
         min_penalty = 1.0
         message = ""
-        
+
         circ_components = Utility.logisim_get_components_used_per_circuit(filename)
         for pi in penalty_info:
             penalty = pi['penalty']
             disallowed_components = pi['components']
             ignore_subcircuits = pi.get('ignore_subcircuits',[])
             for subcircuit,component in circ_components:
-                if subcircuit in ignore_subcircuits: 
+                if subcircuit in ignore_subcircuits:
                     continue
                 if component in disallowed_components:
                     message += "%s: The '%s' subcircuit uses the '%s' component, which is disallowed.\n" % (filename, subcircuit, component)
@@ -463,27 +463,27 @@ class CodeCheck:
 
 class FileFilter(object):
     """
-    Methods to filter output files. Allows easy composition of filters to do multiple things at once. 
-    
+    Methods to filter output files. Allows easy composition of filters to do multiple things at once.
+
     All filters are static methods that start with filter_ and take a file-like stream for input and yield lines of output like a file-like stream would.
     In other words, filter functions are file-in and file-out, like UNIX filters.
-    
+
     Example usage:
-    
+
         # see all filters available
-        print(FileFilter.get_filters()) 
-        
+        print(FileFilter.get_filters())
+
         # make a filter that does these steps in this order
-        ff = FileFilter(['filter_x2y','filter_y2z','filter_remove_colon_prompts']) 
-        
+        ff = FileFilter(['filter_x2y','filter_y2z','filter_remove_colon_prompts'])
+
         # apply it in-place to a file, taking a backup
-        ff.apply_to_file("thefile","thefile.orig") 
-        
+        ff.apply_to_file("thefile","thefile.orig")
+
         # apply the filters live to a stream (note: the stream could be a file or even the result of applying another FileFilter)
-        for line in ff.apply(stream): 
+        for line in ff.apply(stream):
             # ...
     """
-    
+
     def __init__(self, filter_list):
         """
         Take a list of filter functions as strings. They'll be applied in the order supplied when you call the apply_* methods.
@@ -491,21 +491,21 @@ class FileFilter(object):
         self.filter_functions = []
         for filter_name in filter_list:
             self.filter_functions.append(self.get_filter_function_by_name(filter_name))
-        
+
     @staticmethod
     def get_filters():
         """
         Inspect class's own functions to yield a list of valid filter functions.
         """
         return [funcname for funcname in FileFilter.__dict__ if funcname.startswith("filter_")]
-        
+
     @staticmethod
     def get_filter_function_by_name(func_name):
         """
         Translate a string name of a filter function in this class to its underlying callable function.
         """
         return FileFilter.__dict__[func_name].__func__
-        
+
     def apply(self,stream):
         """
         Accept a stream as input and apply all our filters to it, yielding a similar stream that can be read as an iterator line by line.
@@ -514,7 +514,7 @@ class FileFilter(object):
         for func in self.filter_functions:
             f = func(f)
         return f
-    
+
     def apply_to_file(self,filename, backup_filename=None):
         """
         Take a function that modifies a file stream's lines and apply it to edit the given file in-place, with an optional backup.
@@ -529,9 +529,15 @@ class FileFilter(object):
         fp_dst.close()
 
     @staticmethod
+    def filter_debug_prints(stream):
+        for line in stream:
+            if not line.startswith(" "):
+                yield line
+
+    @staticmethod
     def filter_logisim_strip_blank_probes(stream):
         """
-        Remove the lines from logisim_cli output that describe blank probes. 
+        Remove the lines from logisim_cli output that describe blank probes.
         This allows students to use probes for debugging without breaking the tester.
         """
         for line in stream:
@@ -558,15 +564,15 @@ class FileFilter(object):
     def filter_remove_colon_prompts(stream):
         """
         Remove content of lines up to and including a colon+whitespace; this removes colon-terminated prompts from interactive programs.
-        Also removes blank lines. 
-        
+        Also removes blank lines.
+
         Made to be used with interactive SPIM programs to hide colon prompts from output.
         """
         for line in stream:
             line = re.sub(r".*:[ \t]*", "", line)
             if re.search(r"\S", line):
                 yield line
-                
+
     @staticmethod
     def filter_spim(stream):
         """
@@ -591,7 +597,7 @@ class JSONWrapper(object):
     Encapsulates JSON and, if a parent JSONWrapper object is provided, any key lookups will be applied to the parent if not found in this object.
     Useful to let JSON have hierarchical settings.
     """
-    
+
     def __init__(self, json, parent=None):
         """
         Create a JSONWrapper.
@@ -600,7 +606,7 @@ class JSONWrapper(object):
         """
         self.json = json
         self.parent = parent
-        
+
     # make [] lookups pull from json, and inherit to parent json on a miss
     def __getitem__(self,k):
         if self.parent is None:
@@ -622,7 +628,7 @@ class JSONWrapper(object):
             return True
         except KeyError:
             return False
-            
+
     # these other dict-alike methods taken from https://stackoverflow.com/questions/3387691/how-to-perfectly-override-a-dict
     def __setitem__(self,k,v):
         self.json[k] = v
@@ -632,7 +638,7 @@ class JSONWrapper(object):
         del self.store[key]
     def __len__(self):
         return len(self.json)
-        
+
     def __repr__(self):
         return str(self.json)
     __str__ = __repr__
@@ -641,7 +647,7 @@ class TestResult(object):
     """
     Encapsulates the result of a test execution.
     """
-    
+
     def __init__(self, test, is_pass, points, message, error_flags):
         self.test = test # reference to the test object
         self.is_pass = is_pass
@@ -650,19 +656,19 @@ class TestResult(object):
         self.error_flags = error_flags # short form string tokens for use in tester stdout
         self.max_points = test.get("points",None) # will be None if this isnt the grader
         self.visibility = test.get("visibility","visible")
-        
+
     def to_gradescope_dictionary(self):
         """
         Returns a dictionary appropriate for JSON-ifying and including in GradeScope's results.json
         """
-        return {   
+        return {
             "name": self.test.name,
             "score": self.points,
             "max_score": self.max_points,
             "output": self.message,
             "visibility": self.visibility
         }
-        
+
     def get_console_line(self):
         """
         Returns a one-line string suitable for printing straight to the console
@@ -676,7 +682,7 @@ class TestResult(object):
             error_flag_str = TextColors.RED + " ".join(self.error_flags) + TextColors.END
         else:
             error_flag_str = ""
-            
+
         if self.max_points is not None:
             scoring = "%0.2f/%0.2f" % (self.points, self.max_points)
             return "%-10s %-50s %-20s %-15s %s" % ("Test %d " % self.test.test_num, self.test['desc'], status, scoring, error_flag_str)
@@ -685,37 +691,37 @@ class TestResult(object):
 
 class TestResultSet(object):
     """
-    Encapsulates the result of running a number of test suites. Meant to be created, then appended to with test results 
+    Encapsulates the result of running a number of test suites. Meant to be created, then appended to with test results
     (via .add_result()) and top-level messages (via .append_message()).
-    
+
     Two TestResultSets can be added together, combining their test results, message, etc.
-    
+
     Once built, you can do get_points(), get_max_points(), and generate_gradescope_results().
     """
-    
+
     def __init__(self, test_results=None, message="", elapsed_time=0):
         self.test_results = iff(test_results is None,[],test_results) # array of TestResult objects, one for each test run
         self.message = message # to be included in top-level output in the gradescope results
         self.elapsed_time = elapsed_time # to be included in gradescope results
-        
+
     def __add__(self, other):
         """
         Allow concatenation of two TestResultSet objects -- this lets us combine results for multiple suites.
         """
         return TestResultSet(self.test_results + other.test_results, self.message + other.message, self.elapsed_time + other.elapsed_time)
-        
+
     def add_result(self, test_result):
         """
         Add a test result to this set.
         """
         self.test_results.append(test_result)
-        
+
     def set_elapsed_time(self, elapsed_time):
         """
         Update the elapsed time.
         """
         self.elapsed_time = elapsed_time
-        
+
     def apply_penalty(self, penalty):
         """
         Multiply all scores in our test_results by the given factor.
@@ -723,43 +729,43 @@ class TestResultSet(object):
         for tr in self.test_results:
             if tr.points is not None:
                 tr.points *= penalty # apply penalty
-        
+
     def append_message(self, message):
         """
         Add to the top-level message included in GradeScope results.
         """
         self.message += message
-        
+
     def get_points(self):
         """
         Returns the total achieved points from the tests.
         """
         return sum(tr.points for tr in self.test_results)
-        
+
     def get_max_points(self):
         """
         Returns the total available points from the tests.
         """
         return sum(tr.max_points for tr in self.test_results)
-        
+
     def generate_gradescope_results(self, json_filename="results.json", compile_output_filename="compile_output.txt"):
         """
-        Generate a results.json compatible with GradeScope. Incorporates test results as well as a 
+        Generate a results.json compatible with GradeScope. Incorporates test results as well as a
         top-level message that includes the append_message provided at object creation time. Also folds in
         compiler output from a given text file, if available.
         """
-        
+
         # top level message for gradescope
         message = GRADESCOPE_MESSAGE_HEADER
-        
+
         # include compile output in gradescope message if present
         if compile_output_filename is not None and os.path.exists(compile_output_filename):
             with open(compile_output_filename, "r") as compile_output_file:
                 compile_output = compile_output_file.read()
             message += "\n\n" + "###### COMPILE OUTPUT ######\n" + compile_output
-            
+
         message += self.message
-        
+
         # this is the top-level json for gradescope; it incorates the individual test result jsons
         gradescope_result = {
             "score": self.get_points(),
@@ -773,7 +779,7 @@ class TestResultSet(object):
         with open(json_filename, "w+") as result_file:
             json.dump(gradescope_result, result_file, indent=2, separators=(',', ': '))
 
-class PrereqMissing(Exception): 
+class PrereqMissing(Exception):
     """
     Special exception class for when a pre-req to a test execution is missing (like missing the executable, the spim tool, etc.)
     """
@@ -788,13 +794,13 @@ class Test(JSONWrapper):
         super(Test,self).__init__(suite.json['tests'][test_num], parent=suite)
         self.suite = suite
         self.test_num = test_num
-        
+
         self.name = "%s test %d: %s" % (self.suite.name, self.test_num, self['desc'])
-        
+
     def __repr__(self):
         return "Test '%s' {%s}" % (self.name, ", ".join("%s: %s" %(k,v) for k,v in self.json.items()))
     __str__ = __repr__
-    
+
     def get_command(self):
         """
         Returns a tuple of the full argv of the command, including the base command (argv[0]) and all arguments after the command it (argv[1:])
@@ -810,23 +816,23 @@ class Test(JSONWrapper):
             return [Utility.find_java(), "-jar", self['logisim_jar'], "-f", self.suite.get_target()] + self['args']
         else:
             raise Exception("Internal error determining test target")
-    
+
     def check_prereq_missing(self, include_valgrind_check=False):
         """
         Raises a PrereqMissing exception if a key ingredient is missing.
         """
         mode = self.suite['mode']
-        
+
         # ensure java if needed
         if mode in ("java","logisim"):
             java = Utility.find_java()
             if not Utility.verify_executable(java,use_path=True):
                 raise PrereqMissing("Missing java interpreter -- install JVM 1.6/1.7/1.8 ('sudo apt install openjdk-8-jre' on Ubuntu Linux).")
-                
+
         if mode == "exe":
             if not Utility.verify_executable(self.suite.get_target(), use_path=False):
                 raise PrereqMissing("Missing executable: %s -- did you forget to compile?" % self.suite.get_target())
-        elif mode == "java": 
+        elif mode == "java":
             classfile = "%s.class" % self.suite.get_target()
             if not os.path.isfile(classfile):
                 raise PrereqMissing("Missing class file: %s -- did you forget to compile?" % classfile)
@@ -840,7 +846,7 @@ class Test(JSONWrapper):
                 raise PrereqMissing("Missing circuit: %s" % self.suite.get_target())
         else:
             raise Exception("Internal error checking prereqs -- invalid mode")
-        
+
         global has_valgrind
         if has_valgrind and include_valgrind_check and not Utility.verify_executable("valgrind",True):
             has_valgrind = False
@@ -848,7 +854,7 @@ class Test(JSONWrapper):
 The tests below will skip the valgrind checks.\n\
 You should test on a platform with valgrind before turning this in!" + TextColors.END)
 
-        
+
     # filenames for the expected/generated files associated with this test
     def expected_output_filename(self):         return os.path.join(self['test_dir'], "%s_expected_%d.txt" % (self.suite.name, self.test_num))
     def actual_output_filename(self):           return os.path.join(self['test_dir'], "%s_actual_%d.txt" % (self.suite.name, self.test_num))
@@ -857,48 +863,48 @@ You should test on a platform with valgrind before turning this in!" + TextColor
 
     def execute(self, add_valgrind=False, suppress_output=False):
         """
-        Execute a test, write output to usual files, return exitcode. 
+        Execute a test, write output to usual files, return exitcode.
         If add_valgrind is true, run with valgrind (in which case exitcode will be EXITCODE_VALGRIND_ERROR if valgrind reported an issue).
         If suppress_output is true, then the usual stdout redirect will be disabled.
         """
-        
+
         self.check_prereq_missing(include_valgrind_check=add_valgrind) # raise exception if we dont have the files we need
-        
+
         command_argv = self.get_command()
         if has_valgrind and add_valgrind:
             command_argv = ["valgrind","-q","--error-exitcode=%d" % EXITCODE_VALGRIND_ERROR,"--show-reachable=yes","--leak-check=full"] + command_argv
-        
+
         if suppress_output:
             output_file = DEVNULL
         else:
             output_file = self.actual_output_filename()
-            
+
         # actually run it!
         exitcode = Utility.run_process(command_argv, output_file=output_file, input_file=self.get('stdin',None), timeout=self['timeout'])
-        
+
         # apply filters to output if requested
         if self.has('output_filters') and not suppress_output:
             ff = FileFilter(self['output_filters'])
             ff.apply_to_file(self.actual_output_filename(), self.actual_output_backup_filename())
-            
+
         return exitcode
-        
+
     def run(self):
         """
         Run a specific test case. Returns as TestResult object.
         """
-        
+
         diff_type = self.get("diff", "normal") # default "normal"
         max_points = self.get("points",None) # this being None is how we tell if this is the grader or not in here
-        
+
         is_pass = True
         penalty = 1.0 # base penalty rate
         error_flags = [] # text flags will be collected here to annotate failure
-        
+
         # run it!
         exitcode = self.execute()
         message = ""
-        
+
         # complain about timeout or other bad exitcode
         if exitcode == EXITCODE_TIMEOUT:
             # no penalty for timing out (but odds of passing the output match with a timeout are very low)
@@ -912,21 +918,21 @@ You should test on a platform with valgrind before turning this in!" + TextColor
             else:
                 error_flags.append("exitcode_nonzero")
                 message += "Exit status was nonzero (%d)!\n" % exitcode
-            
+
             if self.has('penalty_exitcode_nonzero'):
                 penalty *= self['penalty_exitcode_nonzero']
                 message += "  ^ Test score will be multiplied by %.2f.\n" % self['penalty_exitcode_nonzero']
-        
+
         # run diff!
         was_diff_ok = Diff.apply_diff(diff_type, self.expected_output_filename(), self.actual_output_filename(), self.diff_filename())
-        
+
         # complain about diff mismatch
         if not was_diff_ok:
             is_pass = False
             penalty = 0 # no credit for failed test
             error_flags.append("output_differs")
             message += "The actual output did not match the expected output!\n"
-            
+
             message += "\n###### DIFF ######\n"
             try:
                 with open(self.diff_filename(),"r") as fp:
@@ -935,9 +941,9 @@ You should test on a platform with valgrind before turning this in!" + TextColor
                     if was_truncated:
                         message += "\n###### The diff was truncated for being too long -- infinite loop?\n"
                     message += content
-            except Exception as e: 
+            except Exception as e:
                 message += "\n###### Error: the diff could not be read: %s\n" % e
-                
+
             message += "\n###### ACTUAL ######\n"
             try:
                 with open(self.actual_output_filename(),"r") as fp:
@@ -946,7 +952,7 @@ You should test on a platform with valgrind before turning this in!" + TextColor
                     if was_truncated:
                         message += "\n###### The actual output was truncated for being too long -- infinite loop?\n"
                     message += content
-            except Exception as e: 
+            except Exception as e:
                 message += "\n###### Error: the actual output could not be read: %s\n" % e
 
         # if requested, run it again with valgrind
@@ -957,18 +963,18 @@ You should test on a platform with valgrind before turning this in!" + TextColor
                 penalty *= self["penalty_valgrind"]
                 error_flags.append("valgrind_error")
                 message += "Valgrind memory error detected! (Test score will be multiplied by %.2f)\n" % (self["penalty_valgrind"])
-        
+
         # if i'm the grader, compute points
         if max_points is not None:
             points = max_points*penalty
         else:
             points = None
-        
+
         # compile result into an object
         result = TestResult(test=self, is_pass=is_pass, points=points, message=message, error_flags=error_flags)
-            
+
         return result
-        
+
     def bless(self):
         """
         Bless the results of this test (rename actual -> expected).
@@ -977,7 +983,7 @@ You should test on a platform with valgrind before turning this in!" + TextColor
         dest = self.expected_output_filename()
         verbose_print("Rename %s -> %s" % (src,dest))
         os.rename(src,dest)
-    
+
 
 class Suite(JSONWrapper):
     """
@@ -988,23 +994,23 @@ class Suite(JSONWrapper):
         super(Suite,self).__init__(tester.json['test_suites'][name], parent=tester)
         self.tester = tester
         self.name = name
-        
+
         self.tests = []
         for test_num in range(len(self.json['tests'])):
             self.tests.append(Test(self, test_num))
-            
+
     # shell globs for the various files associated with this suite (used for the clean and bless functions)
     def expected_output_filename_mask(self): return os.path.join(self['test_dir'], "%s_expected_*.txt" % (self.name))
     def actual_output_filename_mask(self):   return os.path.join(self['test_dir'], "%s_actual_*.txt*" % (self.name))
     def diff_filename_mask(self):            return os.path.join(self['test_dir'], "%s_diff_*.txt" % (self.name))
-    
+
     def get_target(self):
         """
         Based on either the 'target' override parameter or the name+mode of the test suite, determine what filename we're doing stuff to,
         e.g. "./suitename" (executable), "./suitename.s" (spim), etc.
         """
         mode = self['mode']
-        if self.has('target'): 
+        if self.has('target'):
             return self['target']
         elif mode == "exe":
             return "./%s" % self.name
@@ -1016,20 +1022,20 @@ class Suite(JSONWrapper):
             return "%s.circ" % self.name
         else:
             raise Exception("Internal error determining test target")
-            
+
     def check_suite_level_penalties(self):
         """
         Apply penalty checks that work at the suite level (e.g., code checks).
-        
+
         Returns a (message, penalty) tuple if penalties need to be assessed, where message is a multiline string explaining what happened and penalty is the multiplier to be applied.
         Returns None if no penalties were assessed.
         """
         penalty = 1.0 # default to no penalty, apply losses consecutively
         message = ""
-        
+
         # check for penalty_logisim_disallowed_components
         # (see Utility.logisim_check_disallowed for info on json format)
-        
+
         if self.has('penalty_logisim_disallowed_components'):
             penalty_info = self['penalty_logisim_disallowed_components']
             target = self.get_target()
@@ -1039,9 +1045,9 @@ class Suite(JSONWrapper):
                 this_message, this_penalty = r
                 penalty *= this_penalty
                 message += "%s\n" % this_message
-            
+
         # Check for 'simple' penalties of the form: { penalty: PENALTY, file: FILE }
-        
+
         if self.has('penalty_c_math_or_modulo'):
             penalty_info = self['penalty_c_math_or_modulo']
             this_penalty = penalty_info['penalty']
@@ -1066,7 +1072,7 @@ class Suite(JSONWrapper):
             elif CodeCheck.check_java_math_used(target):
                 penalty *= this_penalty
                 message += "%s: It appears that java.lang.Math was included; this will multiply the score by %.2f\n" % (target, this_penalty)
-        
+
         if self.has('penalty_c_modulo'):
             penalty_info = self['penalty_c_modulo']
             this_penalty = penalty_info['penalty']
@@ -1075,7 +1081,7 @@ class Suite(JSONWrapper):
             if CodeCheck.check_c_modulus_used(target):
                 penalty *= this_penalty
                 message += "%s: It appears that modulo was used; this will multiply the score by %.2f\n" % (target, this_penalty)
-        
+
         if message:
             return message, penalty
         else:
@@ -1086,9 +1092,9 @@ class Suite(JSONWrapper):
         Run a test suite. Returns an TestResultSet object.
         """
         print("Running tests for %s..." % (self.name))
-        
+
         start_time = time.time()
-        
+
         test_result_set = TestResultSet()
         for test in self.tests:
             try:
@@ -1100,7 +1106,7 @@ class Suite(JSONWrapper):
                 message_decorated = ("!"*80 + "\n") + "ERROR: %s\n"%str(e) + ("!"*80 + "\n")
                 test_result_set.append_message(message_decorated)
                 return test_result_set # abort the whole suite if we were missing a pre-req
-                
+
         r = self.check_suite_level_penalties()
         if r:
             message, penalty = r
@@ -1110,11 +1116,11 @@ class Suite(JSONWrapper):
             test_result_set.append_message(message_decorated)
 
         print("Done running tests for %s.\n" % (self.name))
-        
+
         test_result_set.set_elapsed_time(time.time() - start_time)
 
         return test_result_set
-    
+
     def clean(self, echo=False):
         """
         For this suite, 'clean' (remove actual+diff). Returns number of files actually deleted.
@@ -1130,7 +1136,7 @@ class Suite(JSONWrapper):
             n+=1
         #Utility.run_process(['echo','Qrm',self.actual_output_filename_mask(), self.diff_filename_mask()], shell=True)
         return n
-        
+
     def bless(self, echo=False):
         """
         For this suites, 'bless' all the results (convert actual -> expected).
@@ -1141,12 +1147,12 @@ class Suite(JSONWrapper):
         for filename in glob.glob(self.expected_output_filename_mask()):
             verbose_print("Removing %s" % filename)
             os.remove(filename)
-            
+
         if echo:
             print("%s: Converting 'actual' to 'expected'" % self.name)
         for test in self.tests:
             test.bless()
-        
+
     def __repr__(self):
         r = "Suite '%s' (%d tests):\n" % (self.name, len(self.tests))
         for test in self.tests:
@@ -1157,15 +1163,15 @@ class Suite(JSONWrapper):
 class Tester(JSONWrapper):
     """
     Externally, eats JSON and does tests.
-    
+
     Internally, it encapsulates settings JSON, but promotes test suites and tests to be objects.
     Attributes of suites and their tests are looked up recursively, so a test can have a different timeout from a suite; and a suite can differ from the global settings.
-    
+
     Use this object like a regular dictionary, except with the .suites['SUITENAME'] attribute.
     Similarly, suites themselves have .tests[NUMBER] attribute.
-    
+
     Some examples:
-    
+
         tester = Tester("tests")
         print(tester['mode'])
         for suite_name,suite in tester.suites.items():
@@ -1173,45 +1179,45 @@ class Tester(JSONWrapper):
                 print(test)
                 print(test['timeout'])
         print(tester.suites['byseven'].tests[0]['timeout'])
-    
+
     """
-    
+
     def __init__(self, test_dir):
         # start with default settings
         settings_json = OrderedDict(SETTINGS_DEFAULT)
         settings_json['test_dir'] = test_dir # inject the test_dir in the json so our child objects can find it easily
-        
+
         # read settings json
         settings_path = os.path.join(test_dir,SETTINGS_FILENAME)
         with open(settings_path, "r") as sfile:
             settings_json.update(json.load(sfile, object_pairs_hook=OrderedDict)) # OrderedDict keeps dicts in read-order
-        
+
         # parent class constructor eats the json
         super(Tester,self).__init__(settings_json)
-        
+
         # validate settings
         for s in ['mode','test_suites']:
             if s not in settings_json:
                 raise KeyError("SETTINGS ERROR: Missing item: %s" % s)
         if settings_json['mode'] not in VALID_TEST_MODES:
             raise ValueError("SETTINGS ERROR: Invalid mode: %s" % settings['mode'])
-        
+
         # build the suite objects
         self.suites = OrderedDict()
         for suite_name in self.json['test_suites']:
             self.suites[suite_name] = Suite(self, suite_name)
-    
+
     def run_suites(self, suite_names):
         """
         Run a set of test suites and return a list of their results.
         """
-        
+
         test_result_set = TestResultSet() # start with an empty set of results and add in the suite results
         for suite in self.each_suite(suite_names):
             test_result_set += suite.run()
-            
+
         return test_result_set
-        
+
     def clean_suites(self, suite_names, echo=False):
         """
         For each of the named suites, 'clean' (remove actual+diff). Returns number of files actually deleted.
@@ -1221,7 +1227,7 @@ class Tester(JSONWrapper):
         for suite in self.each_suite(suite_names):
             n += suite.clean(echo=echo)
         return n
-     
+
     def bless_suites(self, suite_names, echo=False):
         """
         For each of the named suites, 'bless' the results (convert actual -> expected).
@@ -1229,7 +1235,7 @@ class Tester(JSONWrapper):
         """
         for suite in self.each_suite(suite_names):
             suite.bless(echo=echo)
-     
+
     def each_suite(self, suite_names=None):
         """
         Iterate the suites in this tester, either by names (if provided) or just all of them.
@@ -1238,7 +1244,7 @@ class Tester(JSONWrapper):
             suite_names = self.suites.keys()
         for suite_name in suite_names:
             yield self.suites[suite_name]
-     
+
     def __repr__(self):
         r = "Tester:\n"
         for k,v in self.json.items():
@@ -1257,18 +1263,18 @@ def main():
     global verbose
 
     test_dir = DEFAULT_TEST_DIR # the default for the student auto-tester; to be changed with -t if you want the instructor auto-grader
-    
+
     # Allow manual override of test directory with "-t <test_dir>" -- this is done outside of argparse, since argparse needs settings to present a good help message
     if len(sys.argv) >=3 and "-t" in sys.argv:
         idx = sys.argv.index('-t') # find the -t
         sys.argv.pop(idx) # lose the -t itself
         test_dir = sys.argv.pop(idx) # pop out the test directory argument
-        
+
     # create the tester!
     tester = Tester(test_dir)
-    
+
     is_grader = tester.get('is_grader',False)
-    
+
     # argument setup
     parser = argparse.ArgumentParser(description=iff(is_grader,"Instructor auto-grader version %s." % VERSION,"Student auto-tester version %s." % VERSION))
     parser.add_argument("test_suite", metavar='<SUITE_NAME>', choices=['ALL']+list(tester['test_suites'].keys()), help="A test suite name to run (%s), or 'ALL' for all of them." % ', '.join("'%s'" % s for s in tester['test_suites'].keys()))
@@ -1278,58 +1284,57 @@ def main():
     parser.add_argument('--mode', help=argparse.SUPPRESS, type=str, default=None) # Override default mode specified by settings file
     parser.add_argument('-v', '--verbose', action='store_true', help="Verbose mode. Shows the commands executed.")
     parser.add_argument('-t', dest="test_dir", metavar="TESTDIR", type=str, help="Choose the directory with the "+DEFAULT_TEST_DIR+" and test content. Default: %(default)s", default=DEFAULT_TEST_DIR)
-    # ^ Note: we don't actually *use* this parser option, as it's manually pulled out before the parser is created (see earlier in this function). It's here so the help message includes it. 
+    # ^ Note: we don't actually *use* this parser option, as it's manually pulled out before the parser is created (see earlier in this function). It's here so the help message includes it.
     if is_grader:
-        parser.add_argument('-e', '--extra-credit-multiplier', metavar='M', help='Multiply the total score by the given value.', type=float, default=None) 
-        
+        parser.add_argument('-e', '--extra-credit-multiplier', metavar='M', help='Multiply the total score by the given value.', type=float, default=None)
+
 
     # argpase is very restrictive - if it doesn't get a test_suite, it prints a robo-generated error message that's not very helpful
     # we catch the case of no arguments given and print a nice error instead
     if len(sys.argv) <= 1:
         parser.print_help()
         sys.exit(1)
-        
+
     args = parser.parse_args()
-    
+
     # apply command line mode override
     if args.mode:
         tester['mode'] = args.mode
     verbose = args.verbose
-    
+
     # figure out the suite(s) to do (or do the special clean mode)
     if args.test_suite == 'ALL':
         suite_names = tester.suites.keys()
     else:
         suite_names = [args.test_suite]
-    
+
     # handle special behavior-changing modes like --clean, etc.:
     if args.clean:
         print("Cleaning up actual+diff files...")
         num_files_removed = tester.clean_suites(suite_names, echo=True)
         print("Files removed: %d" % num_files_removed)
         return # stop here
-        
+
     # actually run the tests!
     test_result_set = tester.run_suites(suite_names)
-    
+
     # extra credit multiplier
     if is_grader and args.extra_credit_multiplier:
         print(TextColors.GREEN + "** Applying the requested extra credit multiplier of %.2f **"%args.extra_credit_multiplier + TextColors.END)
         test_result_set.apply_penalty(args.extra_credit_multiplier)
-    
+
     # generate expected results by "blessing" the results generated just now (rename actual -> expected)
     if args.generate_expected:
         print(TextColors.GREEN + "** Converting actual results to expected! **" + TextColors.END)
         tester.bless_suites(suite_names, echo=True)
         return # stop here
-        
+
     # generate gradescope result json
     if is_grader:
         test_result_set.generate_gradescope_results()
-            
+
         print("Done. Score: %.2f / %.2f" % (test_result_set.get_points(), test_result_set.get_max_points()))
         print("")
 
 if __name__ == "__main__":
     main()
-
