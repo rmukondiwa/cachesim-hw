@@ -7,12 +7,13 @@ public class cachesim {
 
     // Struct describing an access from the trace file. Returned by `traceNextAccess`.
     private static class CacheAccess {
+
         boolean isStore;
         int address;
         int accessSize;
         byte data[];
     }
-    
+
     /**
      * Opens a trace file, given its name. Must be called before `traceNextAccess`,
      * which will begin reading from this file.
@@ -40,7 +41,7 @@ public class cachesim {
      * @return The access as a `cacheAccess` struct.
      */
     public static CacheAccess traceNextAccess() {
-        String[] parts = traceFileScanner.nextLine().strip().split(" ");
+        String[] parts = traceFileScanner.nextLine().strip().split("\\s+");
         CacheAccess result = new CacheAccess();
 
         // Parse address and access size
