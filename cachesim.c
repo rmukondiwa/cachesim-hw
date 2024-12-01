@@ -56,6 +56,7 @@ typedef unsigned char byte;
 byte* initializeMemory(int addressSpaceSize);
 void processLoad (Cache *cache, byte *memory, int address, int accessSize);
 void processStore(Cache *cache, byte *memory, int address, int accessSize, byte *data);
+CacheBlock* findCacheBlock(Cache *cache, int address, int blockSize);
 
 /**
  * Opens a trace file, given its name. Must be called before `traceNextAccess`,
@@ -225,32 +226,35 @@ void processLoad (Cache *cache, byte *memory, int address, int accessSize)
     int blockSize = 32;
     int numSets = cache->numSets;
 
-    //Decompose address
-    int blockOffset = address & (blockSize - 1);
-    int setIndex = (address / blockSize) & (numSets - 1);
-    int tag = address / (blockSize * numSets);
-
-    CacheSet *set = &cache->sets[setIndex];
+    // Find the block in the cache
     CacheBlock *block = NULL;
+// Find the block in the cache
+    block = findCacheBlock(cache, address, blockSize);
 
-    // Check for a cache hit
-    for (int i = 0; i < cache->associativity; i++) {
-        if (set->blocks[i].valid && set->blocks[i].tag == tag) {
-            block = &set->blocks[i];
-            printf("load 0x%x hit\n", address);
-            break;
-        }
-    }
+    if (block) {
+        // Cache hit
+        printf("load 0x%x hit\n", address);
 
-    // Cache miss handling
-    if (!block) {
+        // Extract requested data
+        int blockOffset = address & (blockSize - 1);
+        byte result[8] = {0};
+        memcpy(result, block->data + blockOffset, accessSize);
+
+    } else {
+        // Cache miss
         printf("load 0x%x miss\n", address);
 
-        // Find a block to evict using FIFO
+        // Decompose address
+        int blockOffset = address & (blockSize - 1);
+        int setIndex = (address / blockSize) & (numSets - 1);
+        int tag = address / (blockSize * numSets);
+
+        CacheSet *set = &cache->sets[setIndex];
+
+        // Evict a block if necessary
         int evictIndex = set->fifoI;
         CacheBlock *evictBlock = &set->blocks[evictIndex];
 
-        // Write back if dirty
         if (evictBlock->valid && evictBlock->dirty) {
             int evictAddress = (evictBlock->tag * numSets + setIndex) * blockSize;
             memcpy(&memory[evictAddress], evictBlock->data, blockSize);
@@ -270,37 +274,40 @@ void processLoad (Cache *cache, byte *memory, int address, int accessSize)
         set->fifoI = (set->fifoI + 1) % cache->associativity;
     }
 }
+
 void processStore(Cache *cache, byte *memory, int address, int accessSize, byte *data)
 {
     int blockSize = 32; // Example, replace with actual value
     int numSets = cache->numSets;
 
-    // Decompose address
-    int blockOffset = address & (blockSize - 1);
-    int setIndex = (address / blockSize) & (numSets - 1);
-    int tag = address / (blockSize * numSets);
+    // Find the block in the cache
+    CacheBlock *block = findCacheBlock(cache, address, blockSize);
 
-    CacheSet *set = &cache->sets[setIndex];
-    CacheBlock *block = NULL;
+    if (block) {
+        // Cache hit
+        printf("store 0x%x hit\n", address);
 
-    // Check for a cache hit
-    for (int i = 0; i < cache->associativity; i++) {
-        if (set->blocks[i].valid && set->blocks[i].tag == tag) {
-            block = &set->blocks[i];
-            printf("store 0x%x hit\n", address);
-            break;
-        }
-    }
+        // Update block data
+        int blockOffset = address & (blockSize - 1);
+        memcpy(block->data + blockOffset, data, accessSize);
 
-    // Cache miss handling
-    if (!block) {
+        // Mark block as dirty
+        block->dirty = true;
+    } else {
+        // Cache miss
         printf("store 0x%x miss\n", address);
 
-        // Find a block to evict using FIFO
+        // Decompose address
+        int blockOffset = address & (blockSize - 1);
+        int setIndex = (address / blockSize) & (numSets - 1);
+        int tag = address / (blockSize * numSets);
+
+        CacheSet *set = &cache->sets[setIndex];
+
+        // Evict a block if necessary
         int evictIndex = set->fifoI;
         CacheBlock *evictBlock = &set->blocks[evictIndex];
 
-        // Write back if dirty
         if (evictBlock->valid && evictBlock->dirty) {
             int evictAddress = (evictBlock->tag * numSets + setIndex) * blockSize;
             memcpy(&memory[evictAddress], evictBlock->data, blockSize);
@@ -316,14 +323,37 @@ void processStore(Cache *cache, byte *memory, int address, int accessSize, byte 
         evictBlock->tag = tag;
         memcpy(evictBlock->data, &memory[address - blockOffset], blockSize);
 
+        // Write the new data to the cache
+        memcpy(evictBlock->data + blockOffset, data, accessSize);
+
+        // Mark block as dirty
+        evictBlock->dirty = true;
+
         // Update FIFO index
         set->fifoI = (set->fifoI + 1) % cache->associativity;
+    }
+}
 
-        // Use the new block
-        block = evictBlock;
+CacheBlock* findCacheBlock(Cache *cache, int address, int blockSize)
+{
+    int numSets = cache->numSets;
+
+    // Decompose the address
+    int blockOffset = address & (blockSize - 1);
+    int setIndex = (address / blockSize) & (numSets - 1);
+    int tag = address / (blockSize * numSets);
+
+    // Get the set
+    CacheSet *set = &cache->sets[setIndex];
+
+    // Search for a matching block
+    for (int i = 0; i < cache->associativity; i++) {
+        CacheBlock *block = &set->blocks[i];
+        if (block->valid && block->tag == tag) {
+            return block; // Return the matching block
+        }
     }
 
-    // Write data to cache and mark as dirty
-    memcpy(block->data + blockOffset, data, accessSize);
-    block->dirty = true;
+    // No matching block found
+    return NULL;
 }
