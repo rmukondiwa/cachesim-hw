@@ -1,6 +1,0 @@
-1,2c1,2
-< store 0x0 miss
-< load 0x0 hit deadbeef
----
-> Invalid offset calculated: 0
-> Decomposing Address: 0x0 -> tag=0, index=0, offset=0 (offsetBits=0, indexBits=11)

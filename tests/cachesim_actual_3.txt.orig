@@ -1,2 +1,25 @@
-Invalid offset calculated: 0
-Decomposing Address: 0x0 -> tag=0, index=0, offset=0 (offsetBits=0, indexBits=5)
+load 0x0 miss 00
+store 0x1 hit
+store 0x800 miss
+replacement 0x0 dirty
+store 0x1000 miss
+replacement 0x800 dirty
+load 0x1 miss replacement 0x1000 dirty
+03
+load 0x1002 miss replacement 0x0 clean
+0a00
+store 0x0 miss
+replacement 0x1000 clean
+load 0x801 miss replacement 0x0 dirty
+0700
+load 0x1001 miss replacement 0x800 clean
+0a0a
+load 0x1800 miss replacement 0x1000 clean
+00
+load 0x0 miss replacement 0x1800 clean
+03
+store 0x2000 miss
+replacement 0x0 clean
+load 0x2000 hit 11
+load 0x0 miss replacement 0x2000 dirty
+03

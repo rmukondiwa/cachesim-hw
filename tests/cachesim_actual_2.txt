@@ -1,2 +1,2 @@
-Invalid offset calculated: 0
-Decomposing Address: 0x1 -> tag=0, index=1, offset=0 (offsetBits=0, indexBits=11)
+store 0x1 miss
+load 0x0 hit 00deadbe

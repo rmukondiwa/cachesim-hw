@@ -245,18 +245,29 @@ void processLoad (Cache *cache, byte *memory, int address, int accessSize)
 
     if (block) {
         // Cache hit
-        printf("load 0x%x hit\n", address);
+        printf("load 0x%x hit ", address);
 
-        // Extract requested data
-        int blockOffset = address & (blockSize - 1);
+        // Extract and print the requested data
         byte result[8] = {0};
         memcpy(result, block->data + blockOffset, accessSize);
+        for (int i = 0; i < accessSize; i++) {
+            printf("%02x", result[i]);
+        }
+        printf("\n");
     } else {
         // Cache miss
-        printf("load 0x%x miss\n", address);
+        printf("load 0x%x miss ", address);
 
         // Update cache (load new block)
-        updateCache(cache, memory, address, blockSize, NULL, 0, false);
+        CacheBlock *newBlock = updateCache(cache, memory, address, blockSize, NULL, 0, false);
+
+        // Extract and print the requested data from memory
+        byte result[8] = {0};
+        memcpy(result, &memory[address], accessSize);
+        for (int i = 0; i < accessSize; i++) {
+            printf("%02x", result[i]);
+        }
+        printf("\n");
     }
 }
 
@@ -343,8 +354,10 @@ CacheBlock* evictCacheBlock(Cache *cache, byte *memory, int setIndex, int blockS
     }
 
     // Update FIFO index
-    set->fifoI = (set->fifoI + 1) % cache->associativity;
-
+    set->fifoI += 1;
+    if (set->fifoI >= cache->associativity) {
+        set->fifoI = 0;
+    }
     // Return the evicted block for reuse
     return evictBlock;
 }

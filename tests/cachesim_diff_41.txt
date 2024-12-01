@@ -1,23 +1,12 @@
-1,147c1,2
-< store 0x0 miss
-< load 0x0 hit 63
-< load 0x0 hit 63
-< store 0x0 hit
-< load 0x0 hit 99
-< store 0x400 miss
-< load 0x400 hit 89
-< load 0x0 hit 99
-< load 0x400 hit 89
-< store 0x0 hit
-< load 0x0 hit b5
-< store 0x400 hit
-< load 0x400 hit 78
+14d13
 < replacement 0x0 dirty
-< store 0x800 miss
-< load 0x800 hit a0
+15a15
+> replacement 0x0 dirty
+17d16
 < replacement 0x400 dirty
-< store 0xc00 miss
-< load 0xc00 hit 3a
+18a18
+> replacement 0x400 dirty
+20,28c20,27
 < replacement 0x800 dirty
 < load 0x0 miss b5
 < replacement 0xc00 dirty
@@ -27,29 +16,46 @@
 < replacement 0x400 clean
 < load 0xc00 miss 3a
 < replacement 0x800 clean
-< store 0x0 miss
-< load 0x0 hit c9
+---
+> load 0x0 miss replacement 0x800 dirty
+> b5
+> load 0x400 miss replacement 0xc00 dirty
+> 78
+> load 0x800 miss replacement 0x0 clean
+> a0
+> load 0xc00 miss replacement 0x400 clean
+> 3a
+29a29
+> replacement 0x800 clean
+31d30
 < replacement 0xc00 clean
-< store 0x400 miss
-< load 0x400 hit 11
+32a32
+> replacement 0xc00 clean
+34d33
 < replacement 0x0 dirty
-< store 0x800 miss
-< load 0x800 hit 31
+35a35
+> replacement 0x0 dirty
+37d36
 < replacement 0x400 dirty
-< store 0xc00 miss
-< load 0xc00 hit a4
+38a38
+> replacement 0x400 dirty
+40d39
 < replacement 0x800 dirty
-< store 0x1000 miss
-< load 0x1000 hit 5a
+41a41
+> replacement 0x800 dirty
+43d42
 < replacement 0xc00 dirty
-< store 0x1400 miss
-< load 0x1400 hit 6f
+44a44
+> replacement 0xc00 dirty
+46d45
 < replacement 0x1000 dirty
-< store 0x1800 miss
-< load 0x1800 hit 3a
+47a47
+> replacement 0x1000 dirty
+49d48
 < replacement 0x1400 dirty
-< store 0x1c00 miss
-< load 0x1c00 hit b6
+50a50
+> replacement 0x1400 dirty
+52,68c52,67
 < replacement 0x1800 dirty
 < load 0x0 miss c9
 < replacement 0x1c00 dirty
@@ -67,53 +73,86 @@
 < replacement 0x1400 clean
 < load 0x1c00 miss b6
 < replacement 0x1800 clean
-< store 0x0 miss
-< load 0x0 hit 49
+---
+> load 0x0 miss replacement 0x1800 dirty
+> c9
+> load 0x400 miss replacement 0x1c00 dirty
+> 11
+> load 0x800 miss replacement 0x0 clean
+> 31
+> load 0xc00 miss replacement 0x400 clean
+> a4
+> load 0x1000 miss replacement 0x800 clean
+> 5a
+> load 0x1400 miss replacement 0xc00 clean
+> 6f
+> load 0x1800 miss replacement 0x1000 clean
+> 3a
+> load 0x1c00 miss replacement 0x1400 clean
+> b6
+69a69
+> replacement 0x1800 clean
+71d70
 < replacement 0x1c00 clean
-< store 0x400 miss
-< load 0x400 hit b0
+72a72
+> replacement 0x1c00 clean
+74d73
 < replacement 0x0 dirty
-< store 0x800 miss
-< load 0x800 hit 0f
+75a75
+> replacement 0x0 dirty
+77d76
 < replacement 0x400 dirty
-< store 0xc00 miss
-< load 0xc00 hit 91
+78a78
+> replacement 0x400 dirty
+80d79
 < replacement 0x800 dirty
-< store 0x1000 miss
-< load 0x1000 hit f6
+81a81
+> replacement 0x800 dirty
+83d82
 < replacement 0xc00 dirty
-< store 0x1400 miss
-< load 0x1400 hit 8e
+84a84
+> replacement 0xc00 dirty
+86d85
 < replacement 0x1000 dirty
-< store 0x1800 miss
-< load 0x1800 hit 55
+87a87
+> replacement 0x1000 dirty
+89d88
 < replacement 0x1400 dirty
-< store 0x1c00 miss
-< load 0x1c00 hit f0
+90a90
+> replacement 0x1400 dirty
+92d91
 < replacement 0x1800 dirty
-< store 0x2000 miss
-< load 0x2000 hit 37
+93a93
+> replacement 0x1800 dirty
+95d94
 < replacement 0x1c00 dirty
-< store 0x2400 miss
-< load 0x2400 hit cf
+96a96
+> replacement 0x1c00 dirty
+98d97
 < replacement 0x2000 dirty
-< store 0x2800 miss
-< load 0x2800 hit 52
+99a99
+> replacement 0x2000 dirty
+101d100
 < replacement 0x2400 dirty
-< store 0x2c00 miss
-< load 0x2c00 hit 1f
+102a102
+> replacement 0x2400 dirty
+104d103
 < replacement 0x2800 dirty
-< store 0x3000 miss
-< load 0x3000 hit cc
+105a105
+> replacement 0x2800 dirty
+107d106
 < replacement 0x2c00 dirty
-< store 0x3400 miss
-< load 0x3400 hit c1
+108a108
+> replacement 0x2c00 dirty
+110d109
 < replacement 0x3000 dirty
-< store 0x3800 miss
-< load 0x3800 hit 11
+111a111
+> replacement 0x3000 dirty
+113d112
 < replacement 0x3400 dirty
-< store 0x3c00 miss
-< load 0x3c00 hit 1c
+114a114
+> replacement 0x3400 dirty
+116,147c116,147
 < replacement 0x3800 dirty
 < load 0x0 miss 49
 < replacement 0x3c00 dirty
@@ -147,5 +186,35 @@
 < replacement 0x3400 clean
 < load 0x3c00 miss 1c
 ---
-> Invalid offset calculated: 0
-> Decomposing Address: 0x0 -> tag=0, index=0, offset=0 (offsetBits=0, indexBits=2)
+> load 0x0 miss replacement 0x3800 dirty
+> 49
+> load 0x400 miss replacement 0x3c00 dirty
+> b0
+> load 0x800 miss replacement 0x0 clean
+> 0f
+> load 0xc00 miss replacement 0x400 clean
+> 91
+> load 0x1000 miss replacement 0x800 clean
+> f6
+> load 0x1400 miss replacement 0xc00 clean
+> 8e
+> load 0x1800 miss replacement 0x1000 clean
+> 55
+> load 0x1c00 miss replacement 0x1400 clean
+> f0
+> load 0x2000 miss replacement 0x1800 clean
+> 37
+> load 0x2400 miss replacement 0x1c00 clean
+> cf
+> load 0x2800 miss replacement 0x2000 clean
+> 52
+> load 0x2c00 miss replacement 0x2400 clean
+> 1f
+> load 0x3000 miss replacement 0x2800 clean
+> cc
+> load 0x3400 miss replacement 0x2c00 clean
+> c1
+> load 0x3800 miss replacement 0x3000 clean
+> 11
+> load 0x3c00 miss replacement 0x3400 clean
+> 1c

@@ -1,2 +1,99 @@
-Invalid offset calculated: 0
-Decomposing Address: 0x2899 -> tag=324, index=25, offset=0 (offsetBits=0, indexBits=5)
+store 0x2899 miss
+store 0x2098 miss
+replacement 0x2880 dirty
+store 0x1897 miss
+replacement 0x2080 dirty
+store 0x1096 miss
+replacement 0x1880 dirty
+store 0x895 miss
+replacement 0x1080 dirty
+store 0x94 miss
+replacement 0x880 dirty
+store 0x114f miss
+store 0x110e miss
+store 0x10cd miss
+store 0x108c miss
+replacement 0x80 dirty
+store 0x104b miss
+store 0x100a miss
+store 0x87f miss
+store 0x840 miss
+replacement 0x1040 dirty
+store 0x83f miss
+store 0x800 miss
+replacement 0x1000 dirty
+store 0x7f miss
+replacement 0x860 dirty
+store 0x40 miss
+replacement 0x840 dirty
+store 0x3f miss
+replacement 0x820 dirty
+store 0x0 miss
+replacement 0x800 dirty
+load 0x0 hit 14
+load 0x3f hit 13
+load 0x40 hit 12
+load 0x7f hit 11
+load 0x800 miss replacement 0x0 dirty
+10
+load 0x83f miss replacement 0x20 dirty
+0f
+load 0x840 miss replacement 0x40 dirty
+0e
+load 0x87f miss replacement 0x60 dirty
+0d
+load 0x0 miss replacement 0x800 clean
+14
+load 0x3f miss replacement 0x820 clean
+13
+load 0x40 miss replacement 0x840 clean
+12
+load 0x7f miss replacement 0x860 clean
+11
+load 0x800 miss replacement 0x0 clean
+10
+load 0x83f miss replacement 0x20 clean
+0f
+load 0x840 miss replacement 0x40 clean
+0e
+load 0x87f miss replacement 0x60 clean
+0d
+load 0x100a miss replacement 0x800 clean
+0c
+load 0x104b miss replacement 0x840 clean
+0b
+load 0x108c hit 0a
+load 0x10cd hit 09
+load 0x110e hit 08
+load 0x114f hit 07
+load 0x94 miss replacement 0x1080 dirty
+06
+load 0x895 miss replacement 0x80 clean
+05
+load 0x1096 miss replacement 0x880 clean
+04
+load 0x1897 miss replacement 0x1080 clean
+03
+load 0x2098 miss replacement 0x1880 clean
+02
+load 0x2899 miss replacement 0x2080 clean
+01
+load 0x100a hit 0c
+load 0x104b hit 0b
+load 0x108c miss replacement 0x2880 clean
+0a
+load 0x10cd hit 09
+load 0x110e hit 08
+load 0x114f hit 07
+load 0x94 miss replacement 0x1080 clean
+06
+load 0x895 miss replacement 0x80 clean
+05
+load 0x1096 miss replacement 0x880 clean
+04
+load 0x1897 miss replacement 0x1080 clean
+03
+load 0x2098 miss replacement 0x1880 clean
+02
+load 0x2899 miss replacement 0x2080 clean
+01
