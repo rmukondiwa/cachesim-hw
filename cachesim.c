@@ -55,7 +55,7 @@ void freeCache(Cache *cache);
 typedef unsigned char byte;
 byte* initializeMemory(int addressSpaceSize);
 void processLoad (Cache *cache, byte *memory, int address, int accessSize);
-
+void processStore(Cache *cache, byte *memory, int address, int accessSize, byte *data);
 
 /**
  * Opens a trace file, given its name. Must be called before `traceNextAccess`,
@@ -132,10 +132,13 @@ int main() {
     Cache *cache = NULL;
     initializeCache(cacheSizeKB, associativity, blockSize, &cache);
 
-    // Example loads
-    processLoad(cache, memory, 0x1234, 4); // Miss, loads from memory
-    processLoad(cache, memory, 0x1234, 4); // Hit, retrieves from cache
-    processLoad(cache, memory, 0x5678, 8); // Miss, loads from memory
+    // Example stores
+    byte data1[4] = {0x12, 0x34, 0x56, 0x78};
+    processStore(cache, memory, 0x1234, 4, data1); // Miss, write-allocate
+    processStore(cache, memory, 0x1234, 4, data1); // Hit
+
+    byte data2[8] = {0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff, 0x11, 0x22};
+    processStore(cache, memory, 0x5678, 8, data2); // Miss, write-allocate
 
     // Clean up
     freeCache(cache);
@@ -267,4 +270,61 @@ void processLoad (Cache *cache, byte *memory, int address, int accessSize)
         printf("%02x", result[i]);
     }
     printf("\n");
+}
+void processStore(Cache *cache, byte *memory, int address, int accessSize, byte *data)
+{
+    int blockSize = 32; // Example, replace with actual value
+    int numSets = cache->numSets;
+
+    // Decompose address
+    int blockOffset = address & (blockSize - 1);
+    int setIndex = (address / blockSize) & (numSets - 1);
+    int tag = address / (blockSize * numSets);
+
+    CacheSet *set = &cache->sets[setIndex];
+    CacheBlock *block = NULL;
+
+    // Check for a cache hit
+    for (int i = 0; i < cache->associativity; i++) {
+        if (set->blocks[i].valid && set->blocks[i].tag == tag) {
+            block = &set->blocks[i];
+            printf("store 0x%x hit\n", address);
+            break;
+        }
+    }
+
+    // Cache miss handling
+    if (!block) {
+        printf("store 0x%x miss\n", address);
+
+        // Find a block to evict using FIFO
+        int evictIndex = set->fifoI;
+        CacheBlock *evictBlock = &set->blocks[evictIndex];
+
+        // Write back if dirty
+        if (evictBlock->valid && evictBlock->dirty) {
+            int evictAddress = (evictBlock->tag * numSets + setIndex) * blockSize;
+            memcpy(&memory[evictAddress], evictBlock->data, blockSize);
+            printf("replacement 0x%x dirty\n", evictAddress);
+        } else if (evictBlock->valid) {
+            int evictAddress = (evictBlock->tag * numSets + setIndex) * blockSize;
+            printf("replacement 0x%x clean\n", evictAddress);
+        }
+
+        // Load new block from memory
+        evictBlock->valid = true;
+        evictBlock->dirty = false;
+        evictBlock->tag = tag;
+        memcpy(evictBlock->data, &memory[address - blockOffset], blockSize);
+
+        // Update FIFO index
+        set->fifoI = (set->fifoI + 1) % cache->associativity;
+
+        // Use the new block
+        block = evictBlock;
+    }
+
+    // Write data to cache and mark as dirty
+    memcpy(block->data + blockOffset, data, accessSize);
+    block->dirty = true;
 }
