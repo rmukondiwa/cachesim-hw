@@ -121,35 +121,21 @@ cacheAccess traceNextAccess() {
 // Your code goes here, including an `int main` method.
 
 int main() {
-    // Test parameters
-    int cacheSizeKB = 16;    // 16 KB cache
-    int associativity = 4;   // 4-way set associative
-    int blockSize = 32;      // 32 bytes per block
+    int addressSpaceSize = 16 * 1024 * 1024; // 16 MB address space
+    byte* memory = (byte*)initializeMemory(addressSpaceSize);
 
-    Cache *cache = NULL;
-
-    // Initialize cache
-    initializeCache(cacheSizeKB, associativity, blockSize, &cache);
-
-    // Verify cache properties
-    printf("Cache Properties:\n");
-    printf("Number of sets: %d\n", cache->numSets);
-    printf("Associativity: %d\n", cache->associativity);
-    printf("\n");
-
-    for (int i = 0; i < cache->numSets; i++) {
-        printf("Set %d:\n", i);
-        for (int j = 0; j < cache->associativity; j++) {
-            CacheBlock block = cache->sets[i].blocks[j];
-            printf("  Block %d: valid=%d, dirty=%d, tag=%d, data[0]=%02x\n",
-                   j, block.valid, block.dirty, block.tag, block.data[0]);
+    // Check that memory is initialized to zero
+    for (int i = 0; i < 100; i++) { // Test first 100 bytes
+        if (memory[i] != 0) {
+            printf("Memory initialization failed at index %d\n", i);
+            free(memory);
+            return 1;
         }
-        printf("\n");
     }
+    printf("Memory successfully initialized to zero.\n");
 
-    // Clean up memory
-    freeCache(cache);
-
+    // Clean up
+    free(memory);
     return 0;
 }
 
@@ -200,7 +186,7 @@ void freeCache (Cache *cache)
 byte* initializeMemory(int addressSpaceSize)
 {
     //Allocating memory for the entire address space
-    byte* memory = malloc(addressSpaceSize * sizeof(byte));
+    byte* memory = (byte*) malloc(addressSpaceSize * sizeof(byte));
     if (!memory) 
     {
          fprintf(stderr, "Failed to allocate memory\n");
