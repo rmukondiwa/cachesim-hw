@@ -60,6 +60,7 @@ CacheBlock* findCacheBlock(Cache *cache, int address, int blockSize);
 CacheBlock* evictCacheBlock(Cache *cache, byte *memory, int setIndex, int blockSize);
 CacheBlock* updateCache(Cache *cache, byte *memory, int address, int blockSize, byte *data, int accessSize, bool isStore);
 int log2(int n);
+int extractBits(int value, int start, int count);
 
 /**
  * Opens a trace file, given its name. Must be called before `traceNextAccess`,
@@ -233,9 +234,9 @@ void processLoad (Cache *cache, byte *memory, int address, int accessSize)
     int blockOffsetBits = log2(blockSize);
     int indexBits = log2(numSets);
 
-    // Decompose the address
-    int blockOffset = address & ((1 << blockOffsetBits) - 1);
-    int setIndex = (address >> blockOffsetBits) & ((1 << indexBits) - 1);
+    // Decompose the address using extractBits
+    int blockOffset = extractBits(address, 0, blockOffsetBits);
+    int setIndex = extractBits(address, blockOffsetBits, indexBits);
 
     // Find the block in the cache
     CacheBlock *block = NULL;
@@ -269,8 +270,8 @@ void processStore(Cache *cache, byte *memory, int address, int accessSize, byte 
     int indexBits = log2(numSets);
 
     // Decompose the address
-    int blockOffset = address & ((1 << blockOffsetBits) - 1);
-    int setIndex = (address >> blockOffsetBits) & ((1 << indexBits) - 1);
+    int blockOffset = extractBits(address, 0, blockOffsetBits);
+    int setIndex = extractBits(address, blockOffsetBits, indexBits);
 
     // Find the block in the cache
     CacheBlock *block = findCacheBlock(cache, address, blockSize);
@@ -380,4 +381,9 @@ int log2(int n) {
 int r=0;
 while (n>>=1) r++;
 return r;
+}
+
+int extractBits(int value, int start, int count)
+{
+    return (value >> start) & ((1 << count) - 1);
 }
