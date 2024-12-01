@@ -57,6 +57,7 @@ byte* initializeMemory(int addressSpaceSize);
 void processLoad (Cache *cache, byte *memory, int address, int accessSize);
 void processStore(Cache *cache, byte *memory, int address, int accessSize, byte *data);
 CacheBlock* findCacheBlock(Cache *cache, int address, int blockSize);
+CacheBlock* evictCacheBlock(Cache *cache, byte *memory, int setIndex, int blockSize);
 
 /**
  * Opens a trace file, given its name. Must be called before `traceNextAccess`,
@@ -249,29 +250,14 @@ void processLoad (Cache *cache, byte *memory, int address, int accessSize)
         int setIndex = (address / blockSize) & (numSets - 1);
         int tag = address / (blockSize * numSets);
 
-        CacheSet *set = &cache->sets[setIndex];
-
-        // Evict a block if necessary
-        int evictIndex = set->fifoI;
-        CacheBlock *evictBlock = &set->blocks[evictIndex];
-
-        if (evictBlock->valid && evictBlock->dirty) {
-            int evictAddress = (evictBlock->tag * numSets + setIndex) * blockSize;
-            memcpy(&memory[evictAddress], evictBlock->data, blockSize);
-            printf("replacement 0x%x dirty\n", evictAddress);
-        } else if (evictBlock->valid) {
-            int evictAddress = (evictBlock->tag * numSets + setIndex) * blockSize;
-            printf("replacement 0x%x clean\n", evictAddress);
-        }
+        // Evict a block and reuse it
+        CacheBlock *evictBlock = evictCacheBlock(cache, memory, setIndex, blockSize);
 
         // Load new block from memory
         evictBlock->valid = true;
         evictBlock->dirty = false;
         evictBlock->tag = tag;
         memcpy(evictBlock->data, &memory[address - blockOffset], blockSize);
-
-        // Update FIFO index
-        set->fifoI = (set->fifoI + 1) % cache->associativity;
     }
 }
 
@@ -302,20 +288,8 @@ void processStore(Cache *cache, byte *memory, int address, int accessSize, byte 
         int setIndex = (address / blockSize) & (numSets - 1);
         int tag = address / (blockSize * numSets);
 
-        CacheSet *set = &cache->sets[setIndex];
-
-        // Evict a block if necessary
-        int evictIndex = set->fifoI;
-        CacheBlock *evictBlock = &set->blocks[evictIndex];
-
-        if (evictBlock->valid && evictBlock->dirty) {
-            int evictAddress = (evictBlock->tag * numSets + setIndex) * blockSize;
-            memcpy(&memory[evictAddress], evictBlock->data, blockSize);
-            printf("replacement 0x%x dirty\n", evictAddress);
-        } else if (evictBlock->valid) {
-            int evictAddress = (evictBlock->tag * numSets + setIndex) * blockSize;
-            printf("replacement 0x%x clean\n", evictAddress);
-        }
+        // Evict a block and reuse it
+        CacheBlock *evictBlock = evictCacheBlock(cache, memory, setIndex, blockSize);
 
         // Load new block from memory
         evictBlock->valid = true;
@@ -328,9 +302,6 @@ void processStore(Cache *cache, byte *memory, int address, int accessSize, byte 
 
         // Mark block as dirty
         evictBlock->dirty = true;
-
-        // Update FIFO index
-        set->fifoI = (set->fifoI + 1) % cache->associativity;
     }
 }
 
@@ -356,4 +327,34 @@ CacheBlock* findCacheBlock(Cache *cache, int address, int blockSize)
 
     // No matching block found
     return NULL;
+}
+
+CacheBlock* evictCacheBlock(Cache *cache, byte *memory, int setIndex, int blockSize)
+{
+    CacheSet *set = &cache->sets[setIndex];
+
+    // Identify the block to evict using FIFO
+    int evictIndex = set->fifoI;
+    CacheBlock *evictBlock = &set->blocks[evictIndex];
+
+    // If the block is valid, handle eviction
+    if (evictBlock->valid) {
+        int numSets = cache->numSets;
+        int evictAddress = (evictBlock->tag * numSets + setIndex) * blockSize;
+
+        if (evictBlock->dirty) {
+            // Write back dirty block to memory
+            memcpy(&memory[evictAddress], evictBlock->data, blockSize);
+            printf("replacement 0x%x dirty\n", evictAddress);
+        } else {
+            // Indicate clean block replacement
+            printf("replacement 0x%x clean\n", evictAddress);
+        }
+    }
+
+    // Update FIFO index
+    set->fifoI = (set->fifoI + 1) % cache->associativity;
+
+    // Return the evicted block for reuse
+    return evictBlock;
 }
