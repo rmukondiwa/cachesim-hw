@@ -2,22 +2,22 @@
 triple:          'arm64-apple-darwin'
 binary-path:     cachesim
 relocations:
-  - { offsetInCU: 0x26, offset: 0x26, size: 0x8, addend: 0x0, symName: __Z9traceInitPc, symObjAddr: 0x0, symBinAddr: 0x100002EB8, symSize: 0xE8 }
-  - { offsetInCU: 0x3F, offset: 0x3F, size: 0x8, addend: 0x0, symName: _traceFile, symObjAddr: 0x3330, symBinAddr: 0x100008000, symSize: 0x0 }
-  - { offsetInCU: 0x260, offset: 0x260, size: 0x8, addend: 0x0, symName: _traceLineBuffer, symObjAddr: 0x3338, symBinAddr: 0x100008008, symSize: 0x0 }
-  - { offsetInCU: 0x281, offset: 0x281, size: 0x8, addend: 0x0, symName: _cache, symObjAddr: 0x3378, symBinAddr: 0x100008048, symSize: 0x0 }
-  - { offsetInCU: 0x2F8, offset: 0x2F8, size: 0x8, addend: 0x0, symName: _fifoCounters, symObjAddr: 0x3380, symBinAddr: 0x100008050, symSize: 0x0 }
-  - { offsetInCU: 0x312, offset: 0x312, size: 0x8, addend: 0x0, symName: _blockSize, symObjAddr: 0x3388, symBinAddr: 0x100008058, symSize: 0x0 }
-  - { offsetInCU: 0x327, offset: 0x327, size: 0x8, addend: 0x0, symName: _numSets, symObjAddr: 0x338C, symBinAddr: 0x10000805C, symSize: 0x0 }
-  - { offsetInCU: 0x33C, offset: 0x33C, size: 0x8, addend: 0x0, symName: _associativity, symObjAddr: 0x3390, symBinAddr: 0x100008060, symSize: 0x0 }
-  - { offsetInCU: 0x351, offset: 0x351, size: 0x8, addend: 0x0, symName: _memory, symObjAddr: 0x3394, symBinAddr: 0x100008064, symSize: 0x0 }
-  - { offsetInCU: 0x3E1, offset: 0x3E1, size: 0x8, addend: 0x0, symName: __Z9traceInitPc, symObjAddr: 0x0, symBinAddr: 0x100002EB8, symSize: 0xE8 }
-  - { offsetInCU: 0x409, offset: 0x409, size: 0x8, addend: 0x0, symName: __Z13traceFinishedv, symObjAddr: 0xE8, symBinAddr: 0x100002FA0, symSize: 0xB8 }
-  - { offsetInCU: 0x426, offset: 0x426, size: 0x8, addend: 0x0, symName: __Z15traceNextAccessv, symObjAddr: 0x1A0, symBinAddr: 0x100003058, symSize: 0x1DC }
-  - { offsetInCU: 0x48B, offset: 0x48B, size: 0x8, addend: 0x0, symName: _main, symObjAddr: 0x37C, symBinAddr: 0x100003234, symSize: 0x11C }
-  - { offsetInCU: 0x515, offset: 0x515, size: 0x8, addend: 0x0, symName: __Z16initializeMemoryi, symObjAddr: 0x498, symBinAddr: 0x100003350, symSize: 0x70 }
-  - { offsetInCU: 0x54F, offset: 0x54F, size: 0x8, addend: 0x0, symName: __Z15initializeCacheiiiPP5Cache, symObjAddr: 0x508, symBinAddr: 0x1000033C0, symSize: 0x208 }
-  - { offsetInCU: 0x603, offset: 0x603, size: 0x8, addend: 0x0, symName: __Z12processStoreP5CachePhiiS1_, symObjAddr: 0x710, symBinAddr: 0x1000035C8, symSize: 0x318 }
-  - { offsetInCU: 0x755, offset: 0x755, size: 0x8, addend: 0x0, symName: __Z9freeCacheP5Cache, symObjAddr: 0xA28, symBinAddr: 0x1000038E0, symSize: 0xDC }
-  - { offsetInCU: 0x7B5, offset: 0x7B5, size: 0x8, addend: 0x0, symName: __Z11processLoadP5CachePhii, symObjAddr: 0xB04, symBinAddr: 0x1000039BC, symSize: 0x3B0 }
+  - { offsetInCU: 0x26, offset: 0x26, size: 0x8, addend: 0x0, symName: __Z9traceInitPc, symObjAddr: 0x0, symBinAddr: 0x100002EEC, symSize: 0xE8 }
+  - { offsetInCU: 0x3F, offset: 0x3F, size: 0x8, addend: 0x0, symName: _traceFile, symObjAddr: 0x32C8, symBinAddr: 0x100008000, symSize: 0x0 }
+  - { offsetInCU: 0x260, offset: 0x260, size: 0x8, addend: 0x0, symName: _traceLineBuffer, symObjAddr: 0x32D0, symBinAddr: 0x100008008, symSize: 0x0 }
+  - { offsetInCU: 0x281, offset: 0x281, size: 0x8, addend: 0x0, symName: _cache, symObjAddr: 0x3310, symBinAddr: 0x100008048, symSize: 0x0 }
+  - { offsetInCU: 0x2F8, offset: 0x2F8, size: 0x8, addend: 0x0, symName: _fifoCounters, symObjAddr: 0x3318, symBinAddr: 0x100008050, symSize: 0x0 }
+  - { offsetInCU: 0x312, offset: 0x312, size: 0x8, addend: 0x0, symName: _blockSize, symObjAddr: 0x3320, symBinAddr: 0x100008058, symSize: 0x0 }
+  - { offsetInCU: 0x327, offset: 0x327, size: 0x8, addend: 0x0, symName: _numSets, symObjAddr: 0x3324, symBinAddr: 0x10000805C, symSize: 0x0 }
+  - { offsetInCU: 0x33C, offset: 0x33C, size: 0x8, addend: 0x0, symName: _associativity, symObjAddr: 0x3328, symBinAddr: 0x100008060, symSize: 0x0 }
+  - { offsetInCU: 0x351, offset: 0x351, size: 0x8, addend: 0x0, symName: _memory, symObjAddr: 0x332C, symBinAddr: 0x100008064, symSize: 0x0 }
+  - { offsetInCU: 0x3E1, offset: 0x3E1, size: 0x8, addend: 0x0, symName: __Z9traceInitPc, symObjAddr: 0x0, symBinAddr: 0x100002EEC, symSize: 0xE8 }
+  - { offsetInCU: 0x409, offset: 0x409, size: 0x8, addend: 0x0, symName: __Z13traceFinishedv, symObjAddr: 0xE8, symBinAddr: 0x100002FD4, symSize: 0xB8 }
+  - { offsetInCU: 0x426, offset: 0x426, size: 0x8, addend: 0x0, symName: __Z15traceNextAccessv, symObjAddr: 0x1A0, symBinAddr: 0x10000308C, symSize: 0x1DC }
+  - { offsetInCU: 0x48B, offset: 0x48B, size: 0x8, addend: 0x0, symName: _main, symObjAddr: 0x37C, symBinAddr: 0x100003268, symSize: 0x184 }
+  - { offsetInCU: 0x531, offset: 0x531, size: 0x8, addend: 0x0, symName: __Z16initializeMemoryi, symObjAddr: 0x500, symBinAddr: 0x1000033EC, symSize: 0x70 }
+  - { offsetInCU: 0x56B, offset: 0x56B, size: 0x8, addend: 0x0, symName: __Z15initializeCacheiiiPP5Cache, symObjAddr: 0x570, symBinAddr: 0x10000345C, symSize: 0x208 }
+  - { offsetInCU: 0x61F, offset: 0x61F, size: 0x8, addend: 0x0, symName: __Z12processStoreP5CachePhiiS1_, symObjAddr: 0x778, symBinAddr: 0x100003664, symSize: 0x318 }
+  - { offsetInCU: 0x771, offset: 0x771, size: 0x8, addend: 0x0, symName: __Z11processLoadP5CachePhii, symObjAddr: 0xA90, symBinAddr: 0x10000397C, symSize: 0x2E4 }
+  - { offsetInCU: 0x8A4, offset: 0x8A4, size: 0x8, addend: 0x0, symName: __Z9freeCacheP5Cache, symObjAddr: 0xD74, symBinAddr: 0x100003C60, symSize: 0xDC }
 ...

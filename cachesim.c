@@ -121,30 +121,43 @@ cacheAccess traceNextAccess() {
 
 // Your code goes here, including an `int main` method.
 
-int main() {
-    int addressSpaceSize = 16 * 1024 * 1024; // 16 MB address space
-    byte* memory = (byte*)initializeMemory(addressSpaceSize);
+int main(int argc, char *argv[]) {
+    if (argc != 5)
+    {
+        fprintf(stderr, "Usage: ./cachesim <trace-file> <cache-size-kB> <associativity> <block-size>\n");
+        return EXIT_FAILURE;
+    }
 
-    int cacheSizeKB = 16; // 16 KB cache
-    int associativity = 4;
-    int blockSize = 32;
-    
+    // Parse command-line arguments
+    char *traceFile = argv[1];
+    int cacheSizeKB = atoi(argv[2]);
+    int associativity = atoi(argv[3]);
+    int blockSize = atoi(argv[4]);
+
+    // Initialize cache and memory
     Cache *cache = NULL;
+    byte *memory = initializeMemory(16 * 1024 * 1024); // 16 MB memory
     initializeCache(cacheSizeKB, associativity, blockSize, &cache);
 
-    // Example stores
-    byte data1[4] = {0x12, 0x34, 0x56, 0x78};
-    processStore(cache, memory, 0x1234, 4, data1); // Miss, write-allocate
-    processStore(cache, memory, 0x1234, 4, data1); // Hit
+// Open trace file
+    traceInit(traceFile);
 
-    byte data2[8] = {0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff, 0x11, 0x22};
-    processStore(cache, memory, 0x5678, 8, data2); // Miss, write-allocate
+    // Process trace file instructions
+    while (!traceFinished()) {
+        cacheAccess access = traceNextAccess();
 
-    // Clean up
+        if (access.isStore) {
+            processStore(cache, memory, access.address, access.accessSize, access.data);
+        } else {
+            processLoad(cache, memory, access.address, access.accessSize);
+        }
+    }
+
+    // Cleanup
     freeCache(cache);
     free(memory);
 
-    return 0;
+    return EXIT_SUCCESS;
 }
 
 void initializeCache(int cacheSize, int associativity, int blockSize, Cache **cache)
@@ -255,21 +268,7 @@ void processLoad (Cache *cache, byte *memory, int address, int accessSize)
 
         // Update FIFO index
         set->fifoI = (set->fifoI + 1) % cache->associativity;
-
-        // Use the new block
-        block = evictBlock;
     }
-
-    // Extract requested data
-    byte result[8] = {0};
-    memcpy(result, block->data + blockOffset, accessSize);
-
-    // Print loaded value
-    printf("loaded value: ");
-    for (int i = 0; i < accessSize; i++) {
-        printf("%02x", result[i]);
-    }
-    printf("\n");
 }
 void processStore(Cache *cache, byte *memory, int address, int accessSize, byte *data)
 {
