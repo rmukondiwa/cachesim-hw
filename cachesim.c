@@ -58,6 +58,7 @@ void processLoad (Cache *cache, byte *memory, int address, int accessSize);
 void processStore(Cache *cache, byte *memory, int address, int accessSize, byte *data);
 CacheBlock* findCacheBlock(Cache *cache, int address, int blockSize);
 CacheBlock* evictCacheBlock(Cache *cache, byte *memory, int setIndex, int blockSize);
+CacheBlock* updateCache(Cache *cache, byte *memory, int address, int blockSize, byte *data, int accessSize, bool isStore);
 
 /**
  * Opens a trace file, given its name. Must be called before `traceNextAccess`,
@@ -240,24 +241,12 @@ void processLoad (Cache *cache, byte *memory, int address, int accessSize)
         int blockOffset = address & (blockSize - 1);
         byte result[8] = {0};
         memcpy(result, block->data + blockOffset, accessSize);
-
     } else {
         // Cache miss
         printf("load 0x%x miss\n", address);
 
-        // Decompose address
-        int blockOffset = address & (blockSize - 1);
-        int setIndex = (address / blockSize) & (numSets - 1);
-        int tag = address / (blockSize * numSets);
-
-        // Evict a block and reuse it
-        CacheBlock *evictBlock = evictCacheBlock(cache, memory, setIndex, blockSize);
-
-        // Load new block from memory
-        evictBlock->valid = true;
-        evictBlock->dirty = false;
-        evictBlock->tag = tag;
-        memcpy(evictBlock->data, &memory[address - blockOffset], blockSize);
+        // Update cache (load new block)
+        updateCache(cache, memory, address, blockSize, NULL, 0, false);
     }
 }
 
@@ -283,25 +272,8 @@ void processStore(Cache *cache, byte *memory, int address, int accessSize, byte 
         // Cache miss
         printf("store 0x%x miss\n", address);
 
-        // Decompose address
-        int blockOffset = address & (blockSize - 1);
-        int setIndex = (address / blockSize) & (numSets - 1);
-        int tag = address / (blockSize * numSets);
-
-        // Evict a block and reuse it
-        CacheBlock *evictBlock = evictCacheBlock(cache, memory, setIndex, blockSize);
-
-        // Load new block from memory
-        evictBlock->valid = true;
-        evictBlock->dirty = false;
-        evictBlock->tag = tag;
-        memcpy(evictBlock->data, &memory[address - blockOffset], blockSize);
-
-        // Write the new data to the cache
-        memcpy(evictBlock->data + blockOffset, data, accessSize);
-
-        // Mark block as dirty
-        evictBlock->dirty = true;
+        // Update cache (load new block and write data)
+        updateCache(cache, memory, address, blockSize, data, accessSize, true);
     }
 }
 
@@ -357,4 +329,32 @@ CacheBlock* evictCacheBlock(Cache *cache, byte *memory, int setIndex, int blockS
 
     // Return the evicted block for reuse
     return evictBlock;
+}
+
+CacheBlock* updateCache(Cache *cache, byte *memory, int address, int blockSize, byte *data, int accessSize, bool isStore)
+{
+    int numSets = cache->numSets;
+
+    // Decompose address
+    int blockOffset = address & (blockSize - 1);
+    int setIndex = (address / blockSize) & (numSets - 1);
+    int tag = address / (blockSize * numSets);
+
+    // Evict a block and reuse it
+    CacheBlock *block = evictCacheBlock(cache, memory, setIndex, blockSize);
+
+    // Update block metadata
+    block->valid = true;
+    block->dirty = isStore;  // Only mark as dirty if this is a store operation
+    block->tag = tag;
+
+    // Load the block from memory
+    memcpy(block->data, &memory[address - blockOffset], blockSize);
+
+    // If this is a store operation, write the new data into the block
+    if (isStore) {
+        memcpy(block->data + blockOffset, data, accessSize);
+    }
+
+    return block;
 }
