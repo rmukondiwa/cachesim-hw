@@ -1,0 +1,12 @@
+1,8c1,2
+< load 0x0 miss 00000000
+< load 0x4 miss 00000000
+< load 0x8 miss 00000000
+< load 0xc miss 00000000
+< load 0x10 miss 00000000
+< load 0x14 miss 00000000
+< load 0x18 miss 00000000
+< load 0x1c miss 00000000
+---
+> Invalid offset calculated: 0
+> Decomposing Address: 0x0 -> tag=0, index=0, offset=0 (offsetBits=0, indexBits=11)

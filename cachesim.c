@@ -122,7 +122,10 @@ int main (int argc, char* argv[]) {
     int associativity = atoi(argv[3]);
     int blockSize = atoi(argv[4]);
     numSets = cacheSize * 1024 / (blockSize * associativity); //calculating number of sets
-
+    if ((numSets & (numSets - 1)) != 0 || (blockSize & (blockSize - 1)) != 0) {
+    fprintf(stderr, "numSets and blockSize must be powers of 2\n");
+    exit(EXIT_FAILURE);
+    }
     traceInit(traceFileName);  //initialzing trace file
     initialize();
 
@@ -147,7 +150,7 @@ void initialize()
     if (!fifoCounters) {
     fprintf(stderr, "Failed to allocate memory for FIFO counters\n");
     exit(EXIT_FAILURE);
-}
+    }
     memset(fifoCounters, 0, numSets * sizeof(int));
 
     cache = (CacheBlock**)malloc(numSets * sizeof(CacheBlock*));
@@ -187,12 +190,32 @@ void decomposeAddress(int address, int* tag, int* index, int* offset)
     *tag = address >> (indexBits + offsetBits);
     *index = (address >> offsetBits) & ((1 << indexBits)-1);
     *offset = address & ((1 << offsetBits) - 1);
+
+    printf("Decomposing Address: 0x%x -> tag=%d, index=%d, offset=%d (offsetBits=%d, indexBits=%d)\n",
+           address, *tag, *index, *offset, offsetBits, indexBits);
+
+    if (*index < 0 || *index >= numSets) {
+        fprintf(stderr, "Invalid index calculated: %d\n", *index);
+        exit(EXIT_FAILURE);
+    }
+
+    if (*offset < 0 || *offset >= blockSize) {
+        fprintf(stderr, "Invalid offset calculated: %d\n", *offset);
+        exit(EXIT_FAILURE);
+    }
 }
 
 void processAccess(cacheAccess access)
 {
+    
     int tag, index, offset;
     decomposeAddress(access.address, &tag, &index, &offset);
+
+   if (access.accessSize > blockSize || offset + access.accessSize > blockSize) {
+        fprintf(stderr, "Access size exceeds block size\n");
+        exit(EXIT_FAILURE);
+    }
+
 
     bool hit = false;
     for (int i = 0; i<associativity; i++)
@@ -221,19 +244,23 @@ void processAccess(cacheAccess access)
 
 void handleMiss(cacheAccess access, int tag, int index, int offset)
 {
-    printf("handleMiss: index=%d, tag=%d, offset=%d, replaceIndex=%d\n", 
-           index, tag, offset, fifoCounters[index]);
-
      // Validate the index to avoid out-of-bounds access
     if (index < 0 || index >= numSets) {
         fprintf(stderr, "Invalid index: %d\n", index);
         exit(EXIT_FAILURE);
     }
 
-    int replaceIndex = fifoCounters[index];
-    fifoCounters[index] = (fifoCounters[index]+1) % associativity;
+    if (offset + access.accessSize > blockSize) {
+        fprintf(stderr, "Access size exceeds block size\n");
+        exit(EXIT_FAILURE);
+    }
 
-    printf("Replacing index %d in set %d\n", replaceIndex, index);
+    int replaceIndex = fifoCounters[index];
+
+    fifoCounters[index]++;
+    if (fifoCounters[index] >= associativity) {
+    fifoCounters[index] = 0; // Wrap around when it exceeds associativity
+    }
 
     //fancy evicting address from lower cache stuff
     if (cache[index][replaceIndex].valid)
