@@ -14274,7 +14274,7 @@
 ---
 > store 0xc27064 miss
 > replacement 0x1b2c60 dirty
-4998,5034c9492,9591
+4998,5047c9492,9591
 < load 0x8afe01 hit 4d98f1a400000000
 < store 0xc9 hit
 < load 0xc26065 hit fe0ff80f
@@ -14312,6 +14312,19 @@
 < load 0xfff001 hit 76
 < load 0xff88ca hit e225
 < store 0x1b2002 hit
+< load 0xff9ecb hit 51
+< load 0xff96c9 hit 34
+< load 0xff9e02 hit 320ebcc100000000
+< load 0xb0eca hit 29ed2a2a
+< store 0x8aeac8 hit
+< store 0x600 hit
+< store 0x14cb hit
+< load 0x456cc8 hit e008e3c6bf13daed
+< store 0xb1064 hit
+< load 0x1b2665 hit 04ecad21134377bf
+< store 0xf826ca hit
+< store 0x457203 hit
+< load 0xc278cb hit a3adeea2
 ---
 > load 0x8afe01 miss replacement 0x600 dirty
 > 4d98f1a400000000
@@ -14413,20 +14426,7 @@
 > replacement 0x8ae600 clean
 > load 0xc278cb miss replacement 0x10c0 clean
 > a3adeea2
-5036,5069c9593,9634
-< load 0xff96c9 hit 34
-< load 0xff9e02 hit 320ebcc100000000
-< load 0xb0eca hit 29ed2a2a
-< store 0x8aeac8 hit
-< store 0x600 hit
-< store 0x14cb hit
-< load 0x456cc8 hit e008e3c6bf13daed
-< store 0xb1064 hit
-< load 0x1b2665 hit 04ecad21134377bf
-< store 0xf826ca hit
-< store 0x457203 hit
-< load 0xc278cb hit a3adeea2
-< load 0xff9ecb hit 51
+5049,5069c9593,9634
 < store 0x4576c9 hit
 < load 0x7cfa01 hit 91
 < store 0x456065 hit
@@ -17121,9 +17121,36 @@
 > 0f00
 > load 0x4578c9 miss replacement 0xcc0 clean
 > 49
-5986,5987c11377,11434
+5986,6014c11377,11434
 < load 0xff8ec9 hit 431bf45b
 < store 0xffe603 hit
+< store 0xffec03 hit
+< store 0xfff667 hit
+< load 0x456203 hit a82a2e1bd797880b
+< load 0x8ae0c8 hit 00ec309d
+< load 0xb0403 hit c65c
+< store 0xc26602 hit
+< store 0xffe064 hit
+< store 0xccb hit
+< load 0xfffec9 hit bfd0
+< store 0x467 hit
+< load 0x7cf6c8 hit 00d91a0b90113a3d
+< load 0xfffac9 hit 0e
+< store 0x1b3002 hit
+< load 0x7cfc64 hit 226c9b2f
+< store 0xff8e00 hit
+< load 0xff80c8 hit 0000c29b
+< store 0xc27801 hit
+< load 0xf824ca hit 77867106
+< load 0xa65 hit a6
+< load 0x1b3ac8 hit 6e5316a196defe09
+< load 0x6e0cb hit 8e
+< store 0x457a03 hit
+< load 0x803 hit 7b520c0000000000
+< store 0xf82400 hit
+< load 0xff8a00 hit fe00ec2a00000000
+< store 0x8ae802 hit
+< store 0xffe000 hit
 ---
 > load 0xff8ec9 miss replacement 0x7ceac0 dirty
 > 431bf45b
@@ -17183,34 +17210,7 @@
 > replacement 0xc27c00 dirty
 > store 0xffe000 miss
 > replacement 0x8ae000 clean
-5989,6016c11436,11437
-< store 0xfff667 hit
-< load 0x456203 hit a82a2e1bd797880b
-< load 0x8ae0c8 hit 00ec309d
-< load 0xb0403 hit c65c
-< store 0xc26602 hit
-< store 0xffe064 hit
-< store 0xccb hit
-< load 0xfffec9 hit bfd0
-< store 0x467 hit
-< load 0x7cf6c8 hit 00d91a0b90113a3d
-< load 0xfffac9 hit 0e
-< store 0x1b3002 hit
-< load 0x7cfc64 hit 226c9b2f
-< store 0xff8e00 hit
-< load 0xff80c8 hit 0000c29b
-< store 0xc27801 hit
-< load 0xf824ca hit 77867106
-< load 0xa65 hit a6
-< load 0x1b3ac8 hit 6e5316a196defe09
-< load 0x6e0cb hit 8e
-< store 0x457a03 hit
-< load 0x803 hit 7b520c0000000000
-< store 0xf82400 hit
-< load 0xff8a00 hit fe00ec2a00000000
-< store 0x8ae802 hit
-< store 0xffe000 hit
-< store 0xffec03 hit
+6016c11436,11437
 < store 0x6f066 hit
 ---
 > store 0x6f066 miss
@@ -19964,9 +19964,27 @@
 ---
 > load 0x665 miss replacement 0x7cf660 clean
 > f8
-6964,6965c13248,13287
+6964,6983c13248,13287
 < store 0x7ce464 hit
 < load 0x7cea00 hit 0000
+< store 0x1b2e64 hit
+< load 0xc26e64 hit 2300
+< load 0x7ce265 hit 301f333f
+< load 0x867 hit 3646
+< load 0xb1e02 hit bebeb91f
+< store 0x6f403 hit
+< store 0xffe6cb hit
+< store 0xffe403 hit
+< store 0xc26203 hit
+< load 0x1a03 hit 24ba
+< store 0x1b2c01 hit
+< store 0x456664 hit
+< load 0xc26465 hit 30ba0a4bdb7d8835
+< store 0x1b2267 hit
+< load 0x1b26cb hit 5b
+< store 0xff9e65 hit
+< store 0x6ec03 hit
+< load 0x6f864 hit debe555192763c00
 ---
 > store 0x7ce464 miss
 > replacement 0xf83460 clean
@@ -20008,25 +20026,7 @@
 > replacement 0x6e800 dirty
 > load 0x6f864 miss replacement 0xb0460 clean
 > debe555192763c00
-6967,7005c13289,13330
-< load 0xc26e64 hit 2300
-< load 0x7ce265 hit 301f333f
-< load 0x867 hit 3646
-< load 0xb1e02 hit bebeb91f
-< store 0x6f403 hit
-< store 0xffe6cb hit
-< store 0xffe403 hit
-< store 0xc26203 hit
-< load 0x1a03 hit 24ba
-< store 0x1b2c01 hit
-< store 0x456664 hit
-< load 0xc26465 hit 30ba0a4bdb7d8835
-< store 0x1b2267 hit
-< load 0x1b26cb hit 5b
-< store 0xff9e65 hit
-< store 0x6ec03 hit
-< load 0x6f864 hit debe555192763c00
-< store 0x1b2e64 hit
+6985,7005c13289,13330
 < store 0xf83601 hit
 < load 0x8ae601 hit 38ee5299
 < store 0x8af866 hit
@@ -20931,7 +20931,7 @@
 > 3d3badf4af7b751c
 > store 0xb1601 miss
 > replacement 0xff8200 dirty
-7296,7313c13883,13938
+7296,7323c13883,13938
 < store 0xf826c8 hit
 < store 0xc268cb hit
 < load 0x457a67 hit 77cb31309e6546d5
@@ -20950,6 +20950,16 @@
 < load 0xb0203 hit cc59e40dc584909c
 < store 0xc02 hit
 < load 0xb12c9 hit ae2c3521
+< store 0xb0cca hit
+< store 0x6fa65 hit
+< store 0x457cc9 hit
+< store 0x1600 hit
+< load 0x1b2666 hit ecad21134377bf73
+< load 0xff8ecb hit 4ad00aa0ebfab698
+< load 0xb1465 hit 00000000
+< store 0x6e2c9 hit
+< store 0xff9666 hit
+< load 0xb1201 hit b445d760
 ---
 > store 0xf826c8 miss
 > replacement 0xb12c0 clean
@@ -21007,17 +21017,7 @@
 > replacement 0x8afa60 clean
 > load 0xb1201 miss replacement 0x6ea00 clean
 > b445d760
-7315,7336c13940,13963
-< store 0x6fa65 hit
-< store 0x457cc9 hit
-< store 0x1600 hit
-< load 0x1b2666 hit ecad21134377bf73
-< load 0xff8ecb hit 4ad00aa0ebfab698
-< load 0xb1465 hit 00000000
-< store 0x6e2c9 hit
-< store 0xff9666 hit
-< load 0xb1201 hit b445d760
-< store 0xb0cca hit
+7325,7336c13940,13963
 < load 0xc26e66 hit f66572f4464ce819
 < load 0xc27c00 hit 8abe5567
 < load 0x1b2066 hit e1
@@ -21819,10 +21819,17 @@
 > 3398d2bf1c22b421
 > load 0xf828c8 miss replacement 0xf838c0 clean
 > 00
-7603,7605c14474,14493
+7603,7612c14474,14493
 < store 0xfff402 hit
 < load 0x457264 hit 7413000000000000
 < load 0xc26cca hit 760764f0
+< load 0x8ae6ca hit be
+< load 0x457600 hit 87411986
+< store 0x457465 hit
+< store 0xff8867 hit
+< load 0x667 hit 3ea12705b32c99fe
+< store 0x66 hit
+< store 0xf83867 hit
 ---
 > store 0xfff402 miss
 > replacement 0x8af000 dirty
@@ -21844,14 +21851,7 @@
 > replacement 0x457860 dirty
 > store 0xf83867 miss
 > replacement 0x8aec60 clean
-7607,7615c14495,14498
-< load 0x457600 hit 87411986
-< store 0x457465 hit
-< store 0xff8867 hit
-< load 0x667 hit 3ea12705b32c99fe
-< store 0x66 hit
-< store 0xf83867 hit
-< load 0x8ae6ca hit be
+7614,7615c14495,14498
 < load 0xb1e64 hit da8a17ab
 < store 0x7cf0c8 hit
 ---
@@ -23596,7 +23596,7 @@
 > replacement 0x4564c0 clean
 > store 0x6e067 miss
 > replacement 0xf82060 clean
-8219,8241c15647,15696
+8219,8243c15647,15696
 < store 0x457601 hit
 < store 0x14c8 hit
 < store 0xff8e02 hit
@@ -23620,6 +23620,8 @@
 < load 0xff8cc8 hit 0000d9be6414b02a
 < load 0x16ca hit 635f
 < load 0xff9267 hit 66ba
+< store 0xfff666 hit
+< store 0xfff6ca hit
 ---
 > store 0x457601 miss
 > replacement 0x6fa00 clean
@@ -23671,9 +23673,7 @@
 > replacement 0x1b2260 dirty
 > store 0xfff6ca miss
 > replacement 0x6f6c0 clean
-8243,8277c15698,15763
-< store 0xfff6ca hit
-< store 0xfff666 hit
+8245,8277c15698,15763
 < store 0xb0ec8 hit
 < store 0x457401 hit
 < load 0xf83865 hit a831
@@ -24009,7 +24009,7 @@
 > 1da196de
 > load 0xff9264 miss replacement 0xb1a60 clean
 > 261f0966
-8363,8381c15920,15987
+8363,8396c15920,15987
 < store 0xc01 hit
 < load 0xff9201 hit 6856250000000000
 < store 0x7cfe65 hit
@@ -24029,6 +24029,21 @@
 < load 0x1b3265 hit 29197414
 < load 0xff9c01 hit 6be2ac74
 < load 0xf82000 hit 0088263674cbdc75
+< load 0xc26a66 hit 34
+< store 0x8af202 hit
+< load 0x8afec9 hit 5c58dead
+< store 0x8af265 hit
+< store 0x6f403 hit
+< load 0x7ce267 hit 333f
+< store 0x6eeca hit
+< load 0x1b2264 hit 1c6f
+< store 0x456265 hit
+< store 0xff8403 hit
+< load 0xb1e00 hit 169f
+< store 0xfff602 hit
+< store 0xf83a00 hit
+< load 0xa03 hit a3
+< store 0xf83c02 hit
 ---
 > store 0xc01 miss
 > replacement 0xc26c00 clean
@@ -24098,22 +24113,7 @@
 > a3
 > store 0xf83c02 miss
 > replacement 0x8af000 dirty
-8383,8399c15989,15992
-< store 0x8af202 hit
-< load 0x8afec9 hit 5c58dead
-< store 0x8af265 hit
-< store 0x6f403 hit
-< load 0x7ce267 hit 333f
-< store 0x6eeca hit
-< load 0x1b2264 hit 1c6f
-< store 0x456265 hit
-< store 0xff8403 hit
-< load 0xb1e00 hit 169f
-< store 0xfff602 hit
-< store 0xf83a00 hit
-< load 0xa03 hit a3
-< store 0xf83c02 hit
-< load 0xc26a66 hit 34
+8398,8399c15989,15992
 < load 0x1466 hit 4ef9ffa1
 < load 0xff8acb hit c8dcc021
 ---
@@ -28727,7 +28727,7 @@
 > replacement 0x460 dirty
 > store 0xfffc01 miss
 > replacement 0xf82000 clean
-9990,10010c19029,19094
+9990,10022c19029,19094
 < load 0x1e67 hit f5a3a5d0
 < load 0x456064 hit 4611b3e2
 < store 0x6ecc8 hit
@@ -28749,6 +28749,18 @@
 < load 0x7cf865 hit be
 < store 0xc266ca hit
 < load 0x8af800 hit 00
+< load 0xffee66 hit 0b78
+< store 0xf83e00 hit
+< load 0xc27c66 hit fc60f249
+< load 0x457464 hit fcddf063fb2e91d6
+< store 0xf836cb hit
+< store 0x456864 hit
+< load 0xc26eca hit 23a64d2ef2ca670c
+< load 0x1c01 hit 81b386564e346ddf
+< load 0xf82c64 hit 59f87a0000000000
+< store 0xc26803 hit
+< load 0x6e2ca hit 881d
+< store 0x12c8 hit
 ---
 > load 0x1e67 miss replacement 0x8af260 clean
 > f5a3a5d0
@@ -28816,19 +28828,7 @@
 > 881d
 > store 0x12c8 miss
 > replacement 0xff96c0 clean
-10012,10032c19096,19113
-< store 0xf83e00 hit
-< load 0xc27c66 hit fc60f249
-< load 0x457464 hit fcddf063fb2e91d6
-< store 0xf836cb hit
-< store 0x456864 hit
-< load 0xc26eca hit 23a64d2ef2ca670c
-< load 0x1c01 hit 81b386564e346ddf
-< load 0xf82c64 hit 59f87a0000000000
-< store 0xc26803 hit
-< load 0x6e2ca hit 881d
-< store 0x12c8 hit
-< load 0xffee66 hit 0b78
+10024,10032c19096,19113
 < load 0x6eecb hit 97
 < store 0x6f8c9 hit
 < store 0xb0002 hit
@@ -34170,12 +34170,15 @@
 > replacement 0x7ce600 clean
 > load 0xfff800 miss replacement 0xc27400 clean
 > e73052b8742d875c
-11875,11879c22625,22640
+11875,11882c22625,22640
 < load 0x1603 hit a6452fe5c9000000
 < load 0xc26a65 hit ac
 < store 0x4564c9 hit
 < load 0xf82a66 hit 71
 < load 0xff8002 hit c9
+< store 0x6e464 hit
+< load 0xb1e02 hit 9a
+< load 0x7cf202 hit e9f3999a
 ---
 > load 0x1603 miss replacement 0x6f200 clean
 > a6452fe5c9000000
@@ -34193,10 +34196,7 @@
 > 9a
 > load 0x7cf202 miss replacement 0x7cee00 dirty
 > e9f3999a
-11881,11890c22642,22655
-< load 0xb1e02 hit 9a
-< load 0x7cf202 hit e9f3999a
-< store 0x6e464 hit
+11884,11890c22642,22655
 < store 0xf83e03 hit
 < store 0x7cea00 hit
 < load 0x7cf266 hit 891468fb
@@ -35965,7 +35965,7 @@
 ---
 > load 0xb1467 miss replacement 0x1b2860 clean
 > 7d5cd9fd
-12495,12504c23806,23839
+12495,12511c23806,23839
 < store 0xffe265 hit
 < load 0x6ee65 hit e0710c398173ded6
 < load 0xb18cb hit f4eba86e
@@ -35976,6 +35976,13 @@
 < load 0x1e00 hit 0043bb548c2ec570
 < store 0x6e003 hit
 < load 0x602 hit c74d
+< load 0x6e8c9 hit 0a
+< load 0x6eecb hit fc50
+< store 0x7cee01 hit
+< store 0x6f264 hit
+< load 0xf82a65 hit c0714c48f5516c00
+< load 0xc27acb hit 35028b6f
+< store 0xffe601 hit
 ---
 > store 0xffe265 miss
 > replacement 0xfff260 clean
@@ -36011,14 +36018,7 @@
 > 35028b6f
 > store 0xffe601 miss
 > replacement 0x8ae200 clean
-12506,12556c23841,23928
-< load 0x6eecb hit fc50
-< store 0x7cee01 hit
-< store 0x6f264 hit
-< load 0xf82a65 hit c0714c48f5516c00
-< load 0xc27acb hit 35028b6f
-< store 0xffe601 hit
-< load 0x6e8c9 hit 0a
+12513,12556c23841,23928
 < load 0x7cecca hit 386a000000000000
 < load 0xffe666 hit 66
 < store 0xb1c02 hit
@@ -39751,7 +39751,7 @@
 > f8bfe5ad8abbc1cd
 > load 0x1c66 miss replacement 0x7ce060 dirty
 > 172b534a
-13807,13825c26304,26343
+13807,13826c26304,26343
 < load 0x8aeeca hit 47248580
 < load 0xff8eca hit b2
 < load 0xf82802 hit 0591ece700000000
@@ -39771,6 +39771,7 @@
 < load 0xff8a64 hit 4d6de3c9
 < store 0xc27467 hit
 < load 0x457a01 hit 3ff72aa77d28726f
+< load 0xff80cb hit aed30004
 ---
 > load 0x8aeeca miss replacement 0xff9ec0 clean
 > 47248580
@@ -39812,8 +39813,7 @@
 > 3ff72aa77d28726f
 > load 0xff80cb miss replacement 0x4574c0 dirty
 > aed30004
-13827,13828c26345,26346
-< load 0xff80cb hit aed30004
+13828c26345,26346
 < load 0x457a66 hit 4d71674eb1eaaad0
 ---
 > load 0x457a66 miss replacement 0xc26e60 clean
@@ -50247,7 +50247,7 @@
 ---
 > store 0x6ea64 miss
 > replacement 0xff9a60 clean
-17446,17455c33233,33276
+17446,17467c33233,33276
 < store 0xc27465 hit
 < store 0x6e8ca hit
 < store 0x6ca hit
@@ -50258,6 +50258,18 @@
 < load 0x7ce464 hit 7c64
 < load 0x66 hit e902b4e22ab24d64
 < store 0x7cfa66 hit
+< store 0x1b22cb hit
+< store 0xfff403 hit
+< load 0x1b3c03 hit 29
+< load 0xf82466 hit 44b37cd1
+< load 0x1b3cca hit c2
+< load 0x7ceaca hit bddb
+< load 0xe64 hit 377f892b
+< store 0xf83001 hit
+< store 0xff8ec8 hit
+< load 0x456666 hit fed7de0022d386c4
+< store 0x456402 hit
+< store 0xff98ca hit
 ---
 > store 0xc27465 miss
 > replacement 0xf82060 clean
@@ -50303,19 +50315,7 @@
 > replacement 0xfff000 clean
 > store 0xff98ca miss
 > replacement 0xb0cc0 clean
-17457,17469c33278,33279
-< store 0xfff403 hit
-< load 0x1b3c03 hit 29
-< load 0xf82466 hit 44b37cd1
-< load 0x1b3cca hit c2
-< load 0x7ceaca hit bddb
-< load 0xe64 hit 377f892b
-< store 0xf83001 hit
-< store 0xff8ec8 hit
-< load 0x456666 hit fed7de0022d386c4
-< store 0x456402 hit
-< store 0xff98ca hit
-< store 0x1b22cb hit
+17469c33278,33279
 < store 0xb0c02 hit
 ---
 > store 0xb0c02 miss
@@ -59817,8 +59817,12 @@
 > fdf95592
 > load 0x6f466 miss replacement 0xff8060 dirty
 > 7da408bf52a07ad4
-20759c39543,39552
+20759,20763c39543,39552
 < load 0x4574ca hit 11a9314e
+< store 0xb00c9 hit
+< store 0xf83401 hit
+< store 0xff8664 hit
+< load 0x7ce802 hit 5299b41b
 ---
 > load 0x4574ca miss replacement 0x7cfcc0 clean
 > 11a9314e
@@ -59830,11 +59834,7 @@
 > replacement 0x8ae260 clean
 > load 0x7ce802 miss replacement 0xff9800 dirty
 > 5299b41b
-20761,20768c39554,39561
-< store 0xf83401 hit
-< store 0xff8664 hit
-< load 0x7ce802 hit 5299b41b
-< store 0xb00c9 hit
+20765,20768c39554,39561
 < store 0xc27400 hit
 < load 0xb0066 hit 58
 < store 0xfffacb hit
@@ -63426,7 +63426,7 @@
 ---
 > load 0x7cea00 miss replacement 0xa00 clean
 > adc6
-22004,22016c41919,41966
+22004,22027c41919,41966
 < store 0x8af4cb hit
 < store 0x7cf4c8 hit
 < store 0xb14ca hit
@@ -63440,6 +63440,17 @@
 < load 0x7cf800 hit 07
 < store 0xffe800 hit
 < load 0x8aee01 hit 4a
+< store 0x456c02 hit
+< store 0xfff003 hit
+< load 0xf83c64 hit 45
+< store 0x8af666 hit
+< load 0x6eac8 hit 1d
+< load 0xfff4ca hit 4b5f61f178a28500
+< store 0xff8a66 hit
+< store 0xb0402 hit
+< load 0x6f666 hit 43ae7f5d6fb20000
+< load 0xb1665 hit 77
+< load 0xf83600 hit 5ecc6ec4
 ---
 > store 0x8af4cb miss
 > replacement 0xffe8c0 clean
@@ -63489,18 +63500,7 @@
 > 77
 > load 0xf83600 miss replacement 0x1b3e00 clean
 > 5ecc6ec4
-22018,22031c41968,41973
-< store 0xfff003 hit
-< load 0xf83c64 hit 45
-< store 0x8af666 hit
-< load 0x6eac8 hit 1d
-< load 0xfff4ca hit 4b5f61f178a28500
-< store 0xff8a66 hit
-< store 0xb0402 hit
-< load 0x6f666 hit 43ae7f5d6fb20000
-< load 0xb1665 hit 77
-< load 0xf83600 hit 5ecc6ec4
-< store 0x456c02 hit
+22029,22031c41968,41973
 < load 0x6fa01 hit 7e
 < load 0x6ec01 hit 4e
 < load 0x456064 hit 8d8b
@@ -63948,10 +63948,17 @@
 > e39c
 > store 0x1b2e03 miss
 > replacement 0xf82600 clean
-22184,22186c42263,42282
+22184,22193c42263,42282
 < load 0x8aec01 hit 581a3bc3
 < load 0xff8a67 hit bf7b
 < load 0xb06c8 hit fe167e42
+< load 0x6ea65 hit 01f8a5ca
+< store 0x6ecc9 hit
+< load 0x456e03 hit a0c8
+< load 0x1b2001 hit a80fa560becfb6a7
+< load 0x8afc67 hit b5949864
+< load 0x456603 hit 34
+< load 0x7ceacb hit 0a21f24abe7a9a00
 ---
 > load 0x8aec01 miss replacement 0xfff000 clean
 > 581a3bc3
@@ -63973,14 +63980,7 @@
 > 34
 > load 0x7ceacb miss replacement 0x4562c0 clean
 > 0a21f24abe7a9a00
-22188,22201c42284,42297
-< store 0x6ecc9 hit
-< load 0x456e03 hit a0c8
-< load 0x1b2001 hit a80fa560becfb6a7
-< load 0x8afc67 hit b5949864
-< load 0x456603 hit 34
-< load 0x7ceacb hit 0a21f24abe7a9a00
-< load 0x6ea65 hit 01f8a5ca
+22195,22201c42284,42297
 < load 0xb1066 hit 0344
 < load 0x6f864 hit a8
 < load 0xb1c66 hit 9601afd4
@@ -75449,7 +75449,7 @@
 > replacement 0xfff060 clean
 > load 0x457c67 miss replacement 0x1c60 clean
 > 4b
-26161,26170c49853,49892
+26161,26180c49853,49892
 < load 0x8ae801 hit 5139
 < store 0x7cf464 hit
 < store 0xff84ca hit
@@ -75460,6 +75460,16 @@
 < load 0xc27002 hit 7c36d5c9c5d35d35
 < store 0xb1802 hit
 < load 0xf83c01 hit 49a08bb6
+< store 0xb0401 hit
+< load 0xb0266 hit 3551552dc52dab74
+< store 0x8aec65 hit
+< store 0xff8c03 hit
+< load 0x4560ca hit 5acf
+< store 0xb0067 hit
+< load 0xfff003 hit ad
+< load 0xf82a64 hit d6e8fb3666c4e84f
+< store 0xf834cb hit
+< load 0x6c8 hit 2eb6d433e66e9367
 ---
 > load 0x8ae801 miss replacement 0xc27400 clean
 > 5139
@@ -75501,17 +75511,7 @@
 > replacement 0x1b30c0 clean
 > load 0x6c8 miss replacement 0xff82c0 dirty
 > 2eb6d433e66e9367
-26172,26188c49894,49907
-< load 0xb0266 hit 3551552dc52dab74
-< store 0x8aec65 hit
-< store 0xff8c03 hit
-< load 0x4560ca hit 5acf
-< store 0xb0067 hit
-< load 0xfff003 hit ad
-< load 0xf82a64 hit d6e8fb3666c4e84f
-< store 0xf834cb hit
-< load 0x6c8 hit 2eb6d433e66e9367
-< store 0xb0401 hit
+26182,26188c49894,49907
 < load 0x7cf0cb hit dd63b1cc
 < store 0x1b2a64 hit
 < load 0xff8465 hit 29
@@ -76637,7 +76637,7 @@
 > replacement 0x8ae0c0 dirty
 > load 0x6ec67 miss replacement 0x7cf060 clean
 > 81
-26568,26576c50634,50677
+26568,26589c50634,50677
 < store 0x1b2067 hit
 < store 0x4576cb hit
 < load 0xb1667 hit d5c06ae0
@@ -76647,6 +76647,19 @@
 < store 0x6f400 hit
 < load 0x8aec01 hit d94b0768
 < load 0xf824ca hit 50
+< store 0x6e867 hit
+< store 0x8aecc8 hit
+< load 0xff8002 hit 636b7d7eb39a7e3d
+< store 0xfffc64 hit
+< load 0xb04ca hit 4a
+< load 0x457201 hit ebbb
+< store 0x1b3066 hit
+< load 0xffee00 hit c9
+< load 0xfffac9 hit a9
+< store 0xffe4cb hit
+< load 0x6c8 hit 2eb6
+< load 0x1b2acb hit 7679
+< load 0x8aea02 hit ceed
 ---
 > store 0x1b2067 miss
 > replacement 0xb0c60 dirty
@@ -76692,20 +76705,7 @@
 > 7679
 > load 0x8aea02 miss replacement 0x8af600 clean
 > ceed
-26578,26604c50679,50706
-< store 0x8aecc8 hit
-< load 0xff8002 hit 636b7d7eb39a7e3d
-< store 0xfffc64 hit
-< load 0xb04ca hit 4a
-< load 0x457201 hit ebbb
-< store 0x1b3066 hit
-< load 0xffee00 hit c9
-< load 0xfffac9 hit a9
-< store 0xffe4cb hit
-< load 0x6c8 hit 2eb6
-< load 0x1b2acb hit 7679
-< load 0x8aea02 hit ceed
-< store 0x6e867 hit
+26591,26604c50679,50706
 < load 0x1b3a64 hit 8b2b
 < load 0x7ce4ca hit a616
 < load 0xf836c9 hit 301b
@@ -76749,7 +76749,7 @@
 > 62bc
 > load 0x6f003 miss replacement 0xb1400 clean
 > 16d32f8887cf0000
-26606,26617c50708,50733
+26606,26618c50708,50733
 < store 0xffec01 hit
 < store 0xb0acb hit
 < load 0xf82e64 hit 90c92a0fc40cfcc1
@@ -76762,6 +76762,7 @@
 < load 0xc26e65 hit fabbdd0cc36f2e04
 < load 0x7cfa03 hit 53
 < store 0x4564c9 hit
+< load 0xe65 hit 5f7828df
 ---
 > store 0xffec01 miss
 > replacement 0xc27c00 dirty
@@ -76789,8 +76790,7 @@
 > replacement 0xf824c0 clean
 > load 0xe65 miss replacement 0x260 dirty
 > 5f7828df
-26619,26629c50735,50754
-< load 0xe65 hit 5f7828df
+26620,26629c50735,50754
 < store 0x457064 hit
 < load 0x457803 hit fcc3bc45914d47f1
 < load 0x4574c8 hit fa
@@ -84269,7 +84269,7 @@
 ---
 > load 0x8afc65 miss replacement 0x7cf460 clean
 > 232c23a4
-29213,29223c55669,55702
+29213,29229c55669,55702
 < load 0xff8e00 hit 34
 < load 0xb0a00 hit 163a3ac3f2c4389d
 < store 0x1b3ec9 hit
@@ -84281,6 +84281,12 @@
 < load 0x7ce866 hit 964ba7d3
 < store 0xff9e67 hit
 < load 0xffe803 hit 8d
+< load 0x456ac9 hit 2fc803754062b879
+< store 0xb1800 hit
+< load 0xfff864 hit d4631c5e
+< load 0xff90ca hit 288f9425
+< store 0xc27ac9 hit
+< store 0x7cfe03 hit
 ---
 > load 0xff8e00 miss replacement 0xb1a00 clean
 > 34
@@ -84316,13 +84322,7 @@
 > replacement 0xc272c0 clean
 > store 0x7cfe03 miss
 > replacement 0xf83200 clean
-29225,29259c55704,55761
-< store 0xb1800 hit
-< load 0xfff864 hit d4631c5e
-< load 0xff90ca hit 288f9425
-< store 0xc27ac9 hit
-< store 0x7cfe03 hit
-< load 0x456ac9 hit 2fc803754062b879
+29231,29259c55704,55761
 < load 0xc27a66 hit 8e8793e5
 < load 0xb1e66 hit ab
 < store 0x6e466 hit
@@ -86300,7 +86300,7 @@
 > replacement 0x16c0 dirty
 > load 0xb0cc9 miss replacement 0x6f0c0 dirty
 > 773b893a
-29913,29933c57012,57095
+29913,29954c57012,57095
 < store 0x456801 hit
 < load 0x12ca hit b7703e2a221fab66
 < store 0xff88cb hit
@@ -86322,6 +86322,27 @@
 < load 0x8ae8cb hit 19
 < store 0xff8403 hit
 < load 0xb1cc9 hit 4f69824f
+< store 0x8af8c8 hit
+< store 0xfffe67 hit
+< load 0xffe267 hit ce25
+< load 0x8ae465 hit 14f3e4c7
+< load 0xc64 hit 9c
+< load 0x7cea64 hit 5e
+< load 0xfff603 hit 63
+< load 0xffeec9 hit edf66bfb
+< store 0xff8001 hit
+< load 0xc27001 hit 1e99f1bb95b011c5
+< load 0x4576ca hit 9a758a80
+< load 0xb0867 hit da783b0aea6e3335
+< store 0x6fe67 hit
+< load 0x457c67 hit 5b
+< store 0x1b2403 hit
+< load 0x7cf264 hit ba5b9f96
+< load 0x8ae066 hit 83c1
+< load 0xffe666 hit f1b325c4217d6339
+< load 0xc27202 hit ebfc
+< load 0xc26a66 hit 02f4
+< load 0x456c01 hit b9
 ---
 > store 0x456801 miss
 > replacement 0x1b2400 clean
@@ -86407,28 +86428,7 @@
 > 02f4
 > load 0x456c01 miss replacement 0x456800 dirty
 > b9
-29935,29970c57097,57126
-< store 0xfffe67 hit
-< load 0xffe267 hit ce25
-< load 0x8ae465 hit 14f3e4c7
-< load 0xc64 hit 9c
-< load 0x7cea64 hit 5e
-< load 0xfff603 hit 63
-< load 0xffeec9 hit edf66bfb
-< store 0xff8001 hit
-< load 0xc27001 hit 1e99f1bb95b011c5
-< load 0x4576ca hit 9a758a80
-< load 0xb0867 hit da783b0aea6e3335
-< store 0x6fe67 hit
-< load 0x457c67 hit 5b
-< store 0x1b2403 hit
-< load 0x7cf264 hit ba5b9f96
-< load 0x8ae066 hit 83c1
-< load 0xffe666 hit f1b325c4217d6339
-< load 0xc27202 hit ebfc
-< load 0xc26a66 hit 02f4
-< load 0x456c01 hit b9
-< store 0x8af8c8 hit
+29956,29970c57097,57126
 < load 0x1400 hit b8686550d9adb8f6
 < store 0x1ac8 hit
 < store 0xc26000 hit
@@ -88314,7 +88314,7 @@
 > d9128b62
 > load 0x1b2aca miss replacement 0xb16c0 dirty
 > a806895b2c7c6b27
-30603,30616c58340,58413
+30603,30639c58340,58413
 < store 0xc26003 hit
 < store 0xf83201 hit
 < load 0xf830ca hit 93d2
@@ -88329,6 +88329,29 @@
 < load 0x8aea00 hit 2805
 < store 0xf82ac9 hit
 < store 0xfff866 hit
+< store 0x1b2466 hit
+< load 0x456665 hit bcb4039f6e581dc7
+< store 0xff9a65 hit
+< load 0xf82a67 hit babe136e995be000
+< store 0xb1400 hit
+< load 0xff9c65 hit 8aaf80b8
+< store 0xb1203 hit
+< load 0xf826cb hit 63833de2
+< load 0x8ae602 hit 393877ae0a2c03b3
+< load 0x456002 hit 400f
+< load 0xffe065 hit be1a04d554796a80
+< load 0xff96ca hit 7bac
+< load 0x7cf2ca hit a0
+< store 0xc26200 hit
+< load 0x8afa00 hit 42c3
+< load 0x7cf0c9 hit 59102bdfb1cca2e2
+< load 0x1b24c8 hit 1c44
+< store 0x864 hit
+< load 0x7cf6c8 hit 93edcb3284944dff
+< store 0xc268c9 hit
+< load 0xfff2c8 hit ddda312d
+< store 0xf83201 hit
+< load 0xff9e03 hit 7d376bec
 ---
 > store 0xc26003 miss
 > replacement 0x7cfc00 dirty
@@ -88404,30 +88427,7 @@
 > replacement 0x456600 clean
 > load 0xff9e03 miss replacement 0xf83600 clean
 > 7d376bec
-30618,30641c58415,58416
-< load 0x456665 hit bcb4039f6e581dc7
-< store 0xff9a65 hit
-< load 0xf82a67 hit babe136e995be000
-< store 0xb1400 hit
-< load 0xff9c65 hit 8aaf80b8
-< store 0xb1203 hit
-< load 0xf826cb hit 63833de2
-< load 0x8ae602 hit 393877ae0a2c03b3
-< load 0x456002 hit 400f
-< load 0xffe065 hit be1a04d554796a80
-< load 0xff96ca hit 7bac
-< load 0x7cf2ca hit a0
-< store 0xc26200 hit
-< load 0x8afa00 hit 42c3
-< load 0x7cf0c9 hit 59102bdfb1cca2e2
-< load 0x1b24c8 hit 1c44
-< store 0x864 hit
-< load 0x7cf6c8 hit 93edcb3284944dff
-< store 0xc268c9 hit
-< load 0xfff2c8 hit ddda312d
-< store 0xf83201 hit
-< load 0xff9e03 hit 7d376bec
-< store 0x1b2466 hit
+30641c58415,58416
 < load 0x1e02 hit ed
 ---
 > load 0x1e02 miss replacement 0x457600 dirty
@@ -89818,11 +89818,22 @@
 > replacement 0x7ce460 dirty
 > store 0xc26cc9 miss
 > replacement 0x8ae0c0 clean
-31121,31124c59332,59361
+31121,31135c59332,59361
 < load 0xb1665 hit 5deb140f
 < store 0xfff867 hit
 < store 0x10c9 hit
 < load 0xffea67 hit de
+< store 0x7ce864 hit
+< load 0xff90cb hit c8644b8a
+< load 0x1b2400 hit e87858eab5089813
+< store 0xb02c9 hit
+< store 0xc272c8 hit
+< load 0xfff666 hit 99a4
+< load 0x8ae4c8 hit 89
+< load 0x7ceeca hit e9b542e0b9818cc1
+< store 0xffe2ca hit
+< load 0x4560c8 hit 1feeb0f0
+< store 0xff80c8 hit
 ---
 > load 0xb1665 miss replacement 0x1660 dirty
 > 5deb140f
@@ -89854,18 +89865,7 @@
 > 1feeb0f0
 > store 0xff80c8 miss
 > replacement 0x1b3cc0 dirty
-31126,31151c59363,59392
-< load 0xff90cb hit c8644b8a
-< load 0x1b2400 hit e87858eab5089813
-< store 0xb02c9 hit
-< store 0xc272c8 hit
-< load 0xfff666 hit 99a4
-< load 0x8ae4c8 hit 89
-< load 0x7ceeca hit e9b542e0b9818cc1
-< store 0xffe2ca hit
-< load 0x4560c8 hit 1feeb0f0
-< store 0xff80c8 hit
-< store 0x7ce864 hit
+31137,31151c59363,59392
 < store 0xff8601 hit
 < store 0xfffecb hit
 < store 0x665 hit
@@ -101699,7 +101699,7 @@
 > replacement 0xff8c60 dirty
 > store 0x8af867 miss
 > replacement 0xb1c60 clean
-35234,35246c67162,67189
+35234,35247c67162,67189
 < load 0xb1864 hit 4dd12d17
 < load 0x6f402 hit 2bd4
 < store 0x6fe02 hit
@@ -101713,6 +101713,7 @@
 < load 0xc26c65 hit 3fceb009
 < load 0x7cfec9 hit d9020733
 < store 0xc27acb hit
+< load 0x1b36ca hit a7c7
 ---
 > load 0xb1864 miss replacement 0x6f860 dirty
 > 4dd12d17
@@ -101742,8 +101743,7 @@
 > replacement 0x6fec0 dirty
 > load 0x1b36ca miss replacement 0xac0 clean
 > a7c7
-35248,35253c67191,67200
-< load 0x1b36ca hit a7c7
+35249,35253c67191,67200
 < store 0xf82cc9 hit
 < load 0x456065 hit df6c9fb9ce43faac
 < load 0x8af2c9 hit 9d076acadc69e165
@@ -105148,7 +105148,7 @@
 > replacement 0xb06c0 clean
 > load 0x8ae4c9 miss replacement 0x8afcc0 dirty
 > 6691
-36428,36438c69441,69476
+36428,36445c69441,69476
 < load 0x457c01 hit 0888
 < load 0xf834ca hit bb347cc7
 < store 0xf822cb hit
@@ -105160,6 +105160,13 @@
 < load 0xc274c9 hit 2a9675aa
 < load 0x6e664 hit e6fdb02d70e36e1a
 < load 0x8af400 hit fe
+< load 0x7cf4cb hit f88d7d734cd08745
+< load 0x7ce267 hit 5c691cf6
+< store 0xc26e67 hit
+< store 0xb1602 hit
+< store 0x1e02 hit
+< store 0xff9601 hit
+< store 0x1b3ac9 hit
 ---
 > load 0x457c01 miss replacement 0x0 dirty
 > 0888
@@ -105197,14 +105204,7 @@
 > replacement 0xff8600 dirty
 > store 0x1b3ac9 miss
 > replacement 0xf832c0 dirty
-36440,36449c69478,69483
-< load 0x7ce267 hit 5c691cf6
-< store 0xc26e67 hit
-< store 0xb1602 hit
-< store 0x1e02 hit
-< store 0xff9601 hit
-< store 0x1b3ac9 hit
-< load 0x7cf4cb hit f88d7d734cd08745
+36447,36449c69478,69483
 < load 0xfff6c8 hit ff2e9458
 < load 0x6e8ca hit 37779c1167dbf9d5
 < store 0x1b3203 hit
@@ -109378,9 +109378,11 @@
 > replacement 0x1b3060 clean
 > load 0xffe264 miss replacement 0x8afa60 dirty
 > 9b
-37896,37897c72233,72240
+37896,37899c72233,72240
 < load 0x203 hit b1c7
 < store 0x1e67 hit
+< store 0x7ce866 hit
+< load 0xfff267 hit bedd21c266090000
 ---
 > load 0x203 miss replacement 0x6ee00 clean
 > b1c7
@@ -109390,9 +109392,7 @@
 > replacement 0x6fc60 dirty
 > load 0xfff267 miss replacement 0x7ce660 dirty
 > bedd21c266090000
-37899,37919c72242,72279
-< load 0xfff267 hit bedd21c266090000
-< store 0x7ce866 hit
+37901,37919c72242,72279
 < store 0x456465 hit
 < load 0xf83402 hit 86f9486538ff22c9
 < store 0xf83065 hit
@@ -109471,7 +109471,7 @@
 > faa06c49
 > load 0xc65 miss replacement 0x7ce860 dirty
 > d6181fac
-37928,37940c72294,72387
+37928,37974c72294,72387
 < load 0x8aee00 hit 86d8
 < store 0x6ee00 hit
 < store 0x7cec02 hit
@@ -109485,6 +109485,40 @@
 < load 0x457603 hit 05
 < store 0x6e802 hit
 < store 0x457864 hit
+< load 0x1b3666 hit 0d248d5b0d793eea
+< load 0xf83a01 hit f26f7172c6d6ae27
+< store 0x1b3866 hit
+< load 0x7cf403 hit 861c3fbf6d5de9b9
+< store 0xb04ca hit
+< load 0xf820c9 hit ca0f
+< store 0x8af264 hit
+< store 0x8aeac9 hit
+< load 0x401 hit c758
+< load 0x7ce600 hit ddaf5709
+< load 0x456c65 hit 90b61e45498f9576
+< load 0x1b3064 hit 144324f6
+< load 0xb08ca hit e1f7
+< load 0xf83203 hit 2165fd01
+< load 0x4560ca hit 5f76
+< load 0x1b2066 hit 6693b4cf
+< load 0xc272cb hit 59ab9a0e
+< load 0x6e666 hit b02d
+< store 0xf83e66 hit
+< load 0xa00 hit 675f
+< store 0xc26a66 hit
+< load 0xf824c8 hit 52f90363
+< load 0xff8a01 hit af201148
+< load 0x8ae003 hit f649
+< store 0xff9602 hit
+< load 0x7ceac8 hit 261b
+< load 0x1e03 hit 64ea
+< load 0xb0a65 hit 92c2
+< load 0x7cf202 hit d6169ecf252787ae
+< load 0xffe665 hit 1536b29cceb3afc7
+< load 0x1cca hit 4a77eb0ace6272b0
+< store 0x7ce466 hit
+< load 0x7cf802 hit 7f
+< load 0x1b2c65 hit 4b01d1bd1cd0d6e6
 ---
 > load 0x8aee00 miss replacement 0xf82200 clean
 > 86d8
@@ -109580,41 +109614,7 @@
 > 7f
 > load 0x1b2c65 miss replacement 0x860 dirty
 > 4b01d1bd1cd0d6e6
-37942,37977c72389,72392
-< load 0xf83a01 hit f26f7172c6d6ae27
-< store 0x1b3866 hit
-< load 0x7cf403 hit 861c3fbf6d5de9b9
-< store 0xb04ca hit
-< load 0xf820c9 hit ca0f
-< store 0x8af264 hit
-< store 0x8aeac9 hit
-< load 0x401 hit c758
-< load 0x7ce600 hit ddaf5709
-< load 0x456c65 hit 90b61e45498f9576
-< load 0x1b3064 hit 144324f6
-< load 0xb08ca hit e1f7
-< load 0xf83203 hit 2165fd01
-< load 0x4560ca hit 5f76
-< load 0x1b2066 hit 6693b4cf
-< load 0xc272cb hit 59ab9a0e
-< load 0x6e666 hit b02d
-< store 0xf83e66 hit
-< load 0xa00 hit 675f
-< store 0xc26a66 hit
-< load 0xf824c8 hit 52f90363
-< load 0xff8a01 hit af201148
-< load 0x8ae003 hit f649
-< store 0xff9602 hit
-< load 0x7ceac8 hit 261b
-< load 0x1e03 hit 64ea
-< load 0xb0a65 hit 92c2
-< load 0x7cf202 hit d6169ecf252787ae
-< load 0xffe665 hit 1536b29cceb3afc7
-< load 0x1cca hit 4a77eb0ace6272b0
-< store 0x7ce466 hit
-< load 0x7cf802 hit 7f
-< load 0x1b2c65 hit 4b01d1bd1cd0d6e6
-< load 0x1b3666 hit 0d248d5b0d793eea
+37976,37977c72389,72392
 < load 0xb0eca hit fe5d0a6d
 < store 0xc26c02 hit
 ---
@@ -114697,7 +114697,7 @@
 > f60c6d1c4aa78e6c
 > store 0xff86c8 miss
 > replacement 0x8af6c0 dirty
-39738,39754c75745,75784
+39738,39757c75745,75784
 < store 0xfff4cb hit
 < store 0x8af867 hit
 < load 0x457867 hit 4ae5fc6a25421b8e
@@ -114715,6 +114715,9 @@
 < store 0x4560ca hit
 < load 0x7cec66 hit de
 < load 0xffee01 hit 4baa2a66
+< store 0xc26a01 hit
+< load 0x8ae8c8 hit 6452
+< store 0x6e2c9 hit
 ---
 > store 0xfff4cb miss
 > replacement 0x18c0 clean
@@ -114756,10 +114759,7 @@
 > 6452
 > store 0x6e2c9 miss
 > replacement 0x1b22c0 clean
-39756,39775c75786,75819
-< load 0x8ae8c8 hit 6452
-< store 0x6e2c9 hit
-< store 0xc26a01 hit
+39759,39775c75786,75819
 < load 0x400 hit f1ea
 < store 0x7ce8ca hit
 < store 0x8ae0ca hit
@@ -125538,7 +125538,7 @@
 ---
 > load 0xf834cb miss replacement 0xffecc0 clean
 > f412e0e2a399a85b
-43490,43496c82901,82990
+43490,43534c82901,82990
 < store 0xff8c67 hit
 < load 0x800 hit 0ec59a44
 < store 0xc274ca hit
@@ -125546,6 +125546,44 @@
 < store 0xcb hit
 < store 0x7cf0ca hit
 < load 0xb0e65 hit e8c7a4d4cff3b1ca
+< store 0x1b3465 hit
+< load 0xfffac9 hit d7
+< store 0x8afe00 hit
+< store 0x7ce6ca hit
+< load 0xb0666 hit 93828760
+< load 0x4576cb hit 8b73023b1c511d9d
+< load 0x7cfc01 hit 82f7355a6be6ae3f
+< store 0x456600 hit
+< load 0xb1a64 hit ec55859b
+< load 0xc26865 hit 90caf611
+< load 0xf83c64 hit 3926
+< load 0x7cfec8 hit 74ace7b2982765c1
+< store 0xf826c9 hit
+< store 0x8aeec9 hit
+< load 0xfff6c9 hit 825f23d0
+< store 0xff8802 hit
+< load 0xffeaca hit 9f1a
+< load 0x1b2665 hit 398e379b3dc8ca35
+< load 0xff8664 hit f8ff
+< store 0x2c8 hit
+< load 0xb0ecb hit 991fe6225dc555ca
+< store 0xf82ecb hit
+< load 0x1b3667 hit 6da5
+< load 0x456802 hit c71c
+< store 0xfffa01 hit
+< load 0xff9c00 hit 8e25
+< store 0x1b2000 hit
+< store 0xc26664 hit
+< store 0x7cea00 hit
+< store 0xb1c64 hit
+< load 0x8afe64 hit 6a
+< load 0x457465 hit b2
+< load 0x7cfcc9 hit 777bb5e3
+< load 0x6f465 hit 3031
+< load 0x6fac8 hit f0c734db
+< load 0xc27266 hit 96649511
+< store 0xf83465 hit
+< store 0x7ce466 hit
 ---
 > store 0xff8c67 miss
 > replacement 0xc26860 dirty
@@ -125637,45 +125675,7 @@
 > replacement 0xff8c60 dirty
 > store 0x7ce466 miss
 > replacement 0x1b3860 clean
-43498,43538c82992,82997
-< load 0xfffac9 hit d7
-< store 0x8afe00 hit
-< store 0x7ce6ca hit
-< load 0xb0666 hit 93828760
-< load 0x4576cb hit 8b73023b1c511d9d
-< load 0x7cfc01 hit 82f7355a6be6ae3f
-< store 0x456600 hit
-< load 0xb1a64 hit ec55859b
-< load 0xc26865 hit 90caf611
-< load 0xf83c64 hit 3926
-< load 0x7cfec8 hit 74ace7b2982765c1
-< store 0xf826c9 hit
-< store 0x8aeec9 hit
-< load 0xfff6c9 hit 825f23d0
-< store 0xff8802 hit
-< load 0xffeaca hit 9f1a
-< load 0x1b2665 hit 398e379b3dc8ca35
-< load 0xff8664 hit f8ff
-< store 0x2c8 hit
-< load 0xb0ecb hit 991fe6225dc555ca
-< store 0xf82ecb hit
-< load 0x1b3667 hit 6da5
-< load 0x456802 hit c71c
-< store 0xfffa01 hit
-< load 0xff9c00 hit 8e25
-< store 0x1b2000 hit
-< store 0xc26664 hit
-< store 0x7cea00 hit
-< store 0xb1c64 hit
-< load 0x8afe64 hit 6a
-< load 0x457465 hit b2
-< load 0x7cfcc9 hit 777bb5e3
-< load 0x6f465 hit 3031
-< load 0x6fac8 hit f0c734db
-< load 0xc27266 hit 96649511
-< store 0xf83465 hit
-< store 0x7ce466 hit
-< store 0x1b3465 hit
+43536,43538c82992,82997
 < load 0xfffe66 hit 3002
 < store 0x7ceacb hit
 < load 0x4562cb hit f29c7632
@@ -130403,9 +130403,25 @@
 ---
 > load 0xf82e01 miss replacement 0xb0a00 clean
 > 661982aa
-45168,45169c86112,86147
+45168,45185c86112,86147
 < store 0xc264c8 hit
 < load 0x6fa64 hit 4bdaae1d318212ed
+< store 0x6f665 hit
+< store 0x8ae667 hit
+< store 0x7ce2c9 hit
+< load 0x456c65 hit 28971b45498f9576
+< load 0x1b24c9 hit 6e7b
+< store 0x466 hit
+< load 0x457c01 hit 70d9f65c
+< load 0x6e003 hit caef2e057e5c891a
+< load 0x8ae4c8 hit 5f9a49daed1aaa45
+< load 0x12ca hit e53c96b8
+< store 0xf83e66 hit
+< load 0x6e864 hit edfbb354f4e0f8a0
+< store 0xc26e64 hit
+< load 0x1b2cca hit 6b5aeb2a85fdc983
+< load 0x7cfc00 hit 1482
+< load 0xffe667 hit f753
 ---
 > store 0xc264c8 miss
 > replacement 0xffe8c0 clean
@@ -130443,23 +130459,7 @@
 > 1482
 > load 0xffe667 miss replacement 0xc27e60 clean
 > f753
-45171,45199c86149,86174
-< store 0x8ae667 hit
-< store 0x7ce2c9 hit
-< load 0x456c65 hit 28971b45498f9576
-< load 0x1b24c9 hit 6e7b
-< store 0x466 hit
-< load 0x457c01 hit 70d9f65c
-< load 0x6e003 hit caef2e057e5c891a
-< load 0x8ae4c8 hit 5f9a49daed1aaa45
-< load 0x12ca hit e53c96b8
-< store 0xf83e66 hit
-< load 0x6e864 hit edfbb354f4e0f8a0
-< store 0xc26e64 hit
-< load 0x1b2cca hit 6b5aeb2a85fdc983
-< load 0x7cfc00 hit 1482
-< load 0xffe667 hit f753
-< store 0x6f665 hit
+45187,45199c86149,86174
 < load 0x7cfeca hit 91216ef165c15cb5
 < store 0xc27acb hit
 < store 0xff9cca hit
@@ -134917,8 +134917,16 @@
 > 9210
 > load 0x1b3202 miss replacement 0xff8e00 clean
 > 399c7d86cb85e5aa
-46722c89093,89110
+46722,46730c89093,89110
 < load 0x6eec9 hit 9e
+< load 0x18c8 hit ffb583ad4fe5f815
+< load 0xff9ecb hit 3c2c
+< load 0x7cf4cb hit 5e
+< load 0xff9800 hit 4fca4e01
+< store 0xff8e00 hit
+< load 0xb1c02 hit 09a5570b
+< load 0xfff264 hit fa
+< store 0xffecc8 hit
 ---
 > load 0x6eec9 miss replacement 0x1b3ac0 dirty
 > 9e
@@ -134938,15 +134946,7 @@
 > fa
 > store 0xffecc8 miss
 > replacement 0x8af8c0 dirty
-46724,46739c89112,89127
-< load 0xff9ecb hit 3c2c
-< load 0x7cf4cb hit 5e
-< load 0xff9800 hit 4fca4e01
-< store 0xff8e00 hit
-< load 0xb1c02 hit 09a5570b
-< load 0xfff264 hit fa
-< store 0xffecc8 hit
-< load 0x18c8 hit ffb583ad4fe5f815
+46732,46739c89112,89127
 < store 0x7ce2c9 hit
 < store 0x6e601 hit
 < load 0xff8c67 hit 0e2d6258
@@ -146810,11 +146810,47 @@
 ---
 > store 0x6e402 miss
 > replacement 0x456000 clean
-50846,50849c96945,97024
+50846,50885c96945,97024
 < load 0x6e867 hit ca8c
 < store 0xfff265 hit
 < load 0xc26465 hit 886c
 < load 0x10c8 hit b3bad809
+< store 0xfff467 hit
+< load 0x7cfa03 hit 21f6
+< load 0x7cfa64 hit ad34
+< store 0x456802 hit
+< load 0xc27ac9 hit 7e6174ff
+< store 0x7ceac8 hit
+< load 0xb1400 hit 804e0723
+< load 0x1665 hit db85
+< store 0xf83066 hit
+< load 0x8ae066 hit e4
+< load 0xf82802 hit 50
+< store 0xffee03 hit
+< store 0xc27a01 hit
+< store 0x7cfe02 hit
+< store 0x7cf064 hit
+< load 0xffee65 hit 9f58
+< load 0x7cfaca hit 8b
+< load 0xffe264 hit 7c85db01
+< load 0xb0667 hit 8f
+< load 0x6e466 hit 0f
+< store 0xc278cb hit
+< store 0xff9864 hit
+< store 0x1b2800 hit
+< load 0xf83aca hit af
+< load 0xb0201 hit e239
+< store 0xb0c66 hit
+< load 0x8aee01 hit fb44bb002318af68
+< store 0x8ae2ca hit
+< load 0xb0864 hit 2931
+< load 0x8aeec8 hit a8
+< load 0x6eec8 hit 7221492a65a28c63
+< load 0xffe603 hit 5fea
+< load 0xff9667 hit 18466b2a
+< store 0x456667 hit
+< store 0xffe000 hit
+< load 0x8ae600 hit 8abe8851
 ---
 > load 0x6e867 miss replacement 0xb0c60 clean
 > ca8c
@@ -146896,43 +146932,7 @@
 > replacement 0x456400 dirty
 > load 0x8ae600 miss replacement 0x1b2a00 clean
 > 8abe8851
-50851,50933c97026,97119
-< load 0x7cfa03 hit 21f6
-< load 0x7cfa64 hit ad34
-< store 0x456802 hit
-< load 0xc27ac9 hit 7e6174ff
-< store 0x7ceac8 hit
-< load 0xb1400 hit 804e0723
-< load 0x1665 hit db85
-< store 0xf83066 hit
-< load 0x8ae066 hit e4
-< load 0xf82802 hit 50
-< store 0xffee03 hit
-< store 0xc27a01 hit
-< store 0x7cfe02 hit
-< store 0x7cf064 hit
-< load 0xffee65 hit 9f58
-< load 0x7cfaca hit 8b
-< load 0xffe264 hit 7c85db01
-< load 0xb0667 hit 8f
-< load 0x6e466 hit 0f
-< store 0xc278cb hit
-< store 0xff9864 hit
-< store 0x1b2800 hit
-< load 0xf83aca hit af
-< load 0xb0201 hit e239
-< store 0xb0c66 hit
-< load 0x8aee01 hit fb44bb002318af68
-< store 0x8ae2ca hit
-< load 0xb0864 hit 2931
-< load 0x8aeec8 hit a8
-< load 0x6eec8 hit 7221492a65a28c63
-< load 0xffe603 hit 5fea
-< load 0xff9667 hit 18466b2a
-< store 0x456667 hit
-< store 0xffe000 hit
-< load 0x8ae600 hit 8abe8851
-< store 0xfff467 hit
+50887,50933c97026,97119
 < load 0x8af2cb hit e839ecd42beea48f
 < load 0x1b3667 hit f74998fc
 < load 0x7ce064 hit d2
@@ -147925,7 +147925,7 @@
 > a5eadbc5
 > store 0xffe801 miss
 > replacement 0xf82000 dirty
-51228,51251c97680,97737
+51228,51256c97680,97737
 < load 0xf834cb hit 8ab6e0e2
 < load 0xf82801 hit 9650145b
 < store 0xff8eca hit
@@ -147950,6 +147950,11 @@
 < store 0xc272cb hit
 < load 0x1b32c9 hit 92ed0e59
 < store 0xc26001 hit
+< load 0x8af2ca hit 91e839ecd42beea4
+< load 0x1002 hit 25132dbc
+< store 0x1b2264 hit
+< store 0xff9c67 hit
+< store 0x456465 hit
 ---
 > load 0xf834cb miss replacement 0xffe4c0 dirty
 > 8ab6e0e2
@@ -148009,12 +148014,7 @@
 > replacement 0xf83060 dirty
 > store 0x456465 miss
 > replacement 0xff8860 dirty
-51253,51260c97739,97744
-< load 0x1002 hit 25132dbc
-< store 0x1b2264 hit
-< store 0xff9c67 hit
-< store 0x456465 hit
-< load 0x8af2ca hit 91e839ecd42beea4
+51258,51260c97739,97744
 < load 0x1b2200 hit 6270494ac81bf5b8
 < load 0x1b2a02 hit 79a14aa0
 < store 0xb00ca hit
@@ -156394,7 +156394,7 @@
 > 30
 > store 0xa65 miss
 > replacement 0x1b2e60 clean
-54151,54158c103264,103279
+54151,54170c103264,103279
 < store 0x7ce666 hit
 < load 0x7cec02 hit 0413ba3f
 < load 0x457003 hit 3b10cded6acb1bdd
@@ -156403,6 +156403,18 @@
 < store 0xf828cb hit
 < load 0x6f267 hit 5d
 < load 0xecb hit 08a757e98ec70edd
+< store 0x8ae067 hit
+< load 0x7cf001 hit cb11a6d2c4c7e9c7
+< store 0x457466 hit
+< load 0xf82065 hit da0f24f640954559
+< load 0x1b2400 hit ecfdaa9b409e3e8d
+< store 0x1e66 hit
+< store 0x1b3e01 hit
+< load 0x1202 hit e6
+< store 0x1b3603 hit
+< store 0x801 hit
+< load 0xff8c64 hit 752b
+< store 0xff8465 hit
 ---
 > store 0x7ce666 miss
 > replacement 0xf82e60 dirty
@@ -156420,19 +156432,7 @@
 > 5d
 > load 0xecb miss replacement 0x6eec0 clean
 > 08a757e98ec70edd
-54160,54186c103281,103334
-< load 0x7cf001 hit cb11a6d2c4c7e9c7
-< store 0x457466 hit
-< load 0xf82065 hit da0f24f640954559
-< load 0x1b2400 hit ecfdaa9b409e3e8d
-< store 0x1e66 hit
-< store 0x1b3e01 hit
-< load 0x1202 hit e6
-< store 0x1b3603 hit
-< store 0x801 hit
-< load 0xff8c64 hit 752b
-< store 0xff8465 hit
-< store 0x8ae067 hit
+54172,54186c103281,103334
 < load 0x7ceacb hit 73
 < load 0xc264cb hit 9c
 < load 0xff92c8 hit 7ff2
@@ -156903,10 +156903,14 @@
 > replacement 0xf83060 clean
 > store 0xff86ca miss
 > replacement 0x7cfac0 clean
-54329,54331c103603,103616
+54329,54335c103603,103616
 < load 0x8afacb hit 3098a21299ab47ec
 < load 0x6f4c8 hit 89e9
 < load 0x7cec03 hit 13ba3f07
+< load 0x6eec8 hit 3e98
+< store 0x456ec9 hit
+< store 0xff9067 hit
+< load 0xc266c8 hit 091c734a
 ---
 > load 0x8afacb miss replacement 0xc262c0 clean
 > 3098a21299ab47ec
@@ -156922,11 +156926,7 @@
 > replacement 0xc27060 clean
 > load 0xc266c8 miss replacement 0xc27ec0 clean
 > 091c734a
-54333,54348c103618,103641
-< store 0x456ec9 hit
-< store 0xff9067 hit
-< load 0xc266c8 hit 091c734a
-< load 0x6eec8 hit 3e98
+54337,54348c103618,103641
 < store 0x6ea65 hit
 < load 0xc26864 hit e1ecdbb611cb3d2c
 < store 0x7cf865 hit
@@ -157427,9 +157427,10 @@
 > fc90
 > load 0x6fa64 miss replacement 0x6fe60 dirty
 > 4bc99a59
-54508,54509c103948,103953
+54508,54510c103948,103953
 < load 0x8aec65 hit dcc4e536
 < load 0xc26601 hit fe7634ef
+< store 0xac9 hit
 ---
 > load 0x8aec65 miss replacement 0x8ae860 clean
 > dcc4e536
@@ -157437,8 +157438,7 @@
 > fe7634ef
 > store 0xac9 miss
 > replacement 0xc266c0 dirty
-54511,54518c103955,103968
-< store 0xac9 hit
+54512,54518c103955,103968
 < load 0xf82803 hit 3fee
 < store 0xf83603 hit
 < load 0xb1803 hit 44526327
@@ -160052,8 +160052,10 @@
 > 1608dc91
 > store 0xb1667 miss
 > replacement 0x7ce260 dirty
-55417c105678,105683
+55417,55419c105678,105683
 < store 0xfffc01 hit
+< load 0x6ec67 hit d174cf61
+< load 0x7cf4c9 hit 056d9529
 ---
 > store 0xfffc01 miss
 > replacement 0xb1800 dirty
@@ -160061,9 +160063,7 @@
 > d174cf61
 > load 0x7cf4c9 miss replacement 0x1b2cc0 dirty
 > 056d9529
-55419,55422c105685,105688
-< load 0x7cf4c9 hit 056d9529
-< load 0x6ec67 hit d174cf61
+55421,55422c105685,105688
 < store 0xffe4c8 hit
 < load 0xb1c03 hit 7fdd
 ---
@@ -171796,7 +171796,7 @@
 > 0772d08bc15461ea
 > store 0x6c8 miss
 > replacement 0x7cf2c0 clean
-59473,59506c113414,113537
+59473,59534c113414,113537
 < load 0x8ae203 hit a6cff3366fbc7d35
 < store 0x456801 hit
 < store 0xc27403 hit
@@ -171831,6 +171831,34 @@
 < load 0x8af064 hit dda0f9169a390215
 < store 0x456003 hit
 < load 0xf826c8 hit 12
+< load 0x7cfc65 hit 5e33
+< store 0xb0201 hit
+< load 0x1b3201 hit e7
+< load 0x1b2464 hit c945
+< store 0x4578c8 hit
+< store 0xf830ca hit
+< load 0x7cf202 hit eabd1596c2296fdc
+< store 0xffe667 hit
+< load 0xff8a65 hit 12
+< load 0x6e0c9 hit 29ef
+< store 0x1b3400 hit
+< load 0xb0003 hit 24
+< store 0x8ae0c9 hit
+< store 0xc27ec9 hit
+< store 0xb1c03 hit
+< load 0x6e6c9 hit 0dfada07
+< load 0x456a65 hit dec5e5fc
+< store 0xf83803 hit
+< load 0x4572cb hit 2fcebb16456e2c3b
+< store 0xa01 hit
+< load 0xff9664 hit ade0
+< load 0xffeec8 hit e77b7601d0b66e0c
+< load 0x403 hit a1e6969579529996
+< load 0x1464 hit 95922b59a568485d
+< load 0xffe400 hit 4b2531ad
+< store 0xff9e00 hit
+< load 0xff84c8 hit 31c44b769ded2456
+< store 0xb0465 hit
 ---
 > load 0x8ae203 miss replacement 0x6ea00 dirty
 > a6cff3366fbc7d35
@@ -171956,35 +171984,7 @@
 > 31c44b769ded2456
 > store 0xb0465 miss
 > replacement 0x8ae860 clean
-59508,59539c113539,113546
-< store 0xb0201 hit
-< load 0x1b3201 hit e7
-< load 0x1b2464 hit c945
-< store 0x4578c8 hit
-< store 0xf830ca hit
-< load 0x7cf202 hit eabd1596c2296fdc
-< store 0xffe667 hit
-< load 0xff8a65 hit 12
-< load 0x6e0c9 hit 29ef
-< store 0x1b3400 hit
-< load 0xb0003 hit 24
-< store 0x8ae0c9 hit
-< store 0xc27ec9 hit
-< store 0xb1c03 hit
-< load 0x6e6c9 hit 0dfada07
-< load 0x456a65 hit dec5e5fc
-< store 0xf83803 hit
-< load 0x4572cb hit 2fcebb16456e2c3b
-< store 0xa01 hit
-< load 0xff9664 hit ade0
-< load 0xffeec8 hit e77b7601d0b66e0c
-< load 0x403 hit a1e6969579529996
-< load 0x1464 hit 95922b59a568485d
-< load 0xffe400 hit 4b2531ad
-< store 0xff9e00 hit
-< load 0xff84c8 hit 31c44b769ded2456
-< store 0xb0465 hit
-< load 0x7cfc65 hit 5e33
+59536,59539c113539,113546
 < store 0xfffaca hit
 < load 0xc27a65 hit 7b
 < store 0x6ee01 hit
@@ -173061,8 +173061,13 @@
 > replacement 0x6fe60 dirty
 > store 0xf832cb miss
 > replacement 0xac0 dirty
-59912c114246,114257
+59912,59917c114246,114257
 < load 0x7cfc01 hit 723b
+< store 0x457402 hit
+< load 0x8afe02 hit 94a1dc04
+< load 0x6e6c8 hit f40d
+< store 0xfffc67 hit
+< load 0xec8 hit 8a97b63d0fd5ffee
 ---
 > load 0x7cfc01 miss replacement 0xb1c00 clean
 > 723b
@@ -173076,12 +173081,7 @@
 > replacement 0xc26860 clean
 > load 0xec8 miss replacement 0x6eac0 dirty
 > 8a97b63d0fd5ffee
-59914,59924c114259,114270
-< load 0x8afe02 hit 94a1dc04
-< load 0x6e6c8 hit f40d
-< store 0xfffc67 hit
-< load 0xec8 hit 8a97b63d0fd5ffee
-< store 0x457402 hit
+59919,59924c114259,114270
 < store 0xf836c8 hit
 < load 0xff98ca hit d0
 < load 0x1b3800 hit 5a65
@@ -176170,7 +176170,7 @@
 > replacement 0xc264c0 dirty
 > load 0xb0cc9 miss replacement 0x7ce4c0 dirty
 > dc
-60984,60998c116293,116326
+60984,61000c116293,116326
 < store 0x1b2ccb hit
 < load 0x6fe65 hit 23
 < load 0x7ce400 hit db01
@@ -176186,6 +176186,8 @@
 < store 0xf83866 hit
 < load 0x6e201 hit 3927c6df38bc56a9
 < load 0xb0201 hit 6aa2013e05a789a0
+< store 0x467 hit
+< load 0xb1667 hit 79
 ---
 > store 0x1b2ccb miss
 > replacement 0xc26cc0 clean
@@ -176221,9 +176223,6 @@
 > replacement 0x8af860 clean
 > load 0xb1667 miss replacement 0xc26e60 clean
 > 79
-61000,61001d116327
-< load 0xb1667 hit 79
-< store 0x467 hit
 61003,61018c116329,116360
 < load 0x1b2c66 hit 4534
 < load 0x7cfe65 hit 1131
@@ -178670,9 +178669,33 @@
 > 96e05638
 > load 0xb1203 miss replacement 0x1b2a00 dirty
 > 6f66
-61848,61849c117944,117995
+61848,61873c117944,117995
 < load 0x1b2667 hit f3
 < store 0x6f864 hit
+< store 0xb02c9 hit
+< load 0xff88c9 hit 16e8
+< store 0x1b3002 hit
+< load 0xc26e64 hit 8bd3a3c2dc2a3170
+< load 0xfff2c9 hit d2
+< load 0x1b2eca hit eadf97a32f42b70b
+< load 0xc264c9 hit 7031217c
+< load 0xfff8c9 hit f3c8
+< load 0xffec01 hit 732a
+< load 0x8af466 hit caea947d
+< load 0x8af4c8 hit 58c54f38
+< load 0xb1a67 hit 424f4d21333ad49a
+< store 0xfff401 hit
+< load 0x8af8c9 hit 79
+< load 0x6ec64 hit 22
+< store 0xb00c8 hit
+< load 0x8afe67 hit 8b
+< load 0x456e01 hit ff76
+< store 0xb0aca hit
+< load 0x16ca hit 25ed
+< load 0xf83e02 hit 8761af75
+< store 0x1b3c02 hit
+< store 0xff9e65 hit
+< store 0xb0201 hit
 ---
 > load 0x1b2667 miss replacement 0x7cf260 dirty
 > f3
@@ -178726,31 +178749,7 @@
 > replacement 0x1b2e60 dirty
 > store 0xb0201 miss
 > replacement 0xff8200 dirty
-61851,61876c117997,118000
-< load 0xff88c9 hit 16e8
-< store 0x1b3002 hit
-< load 0xc26e64 hit 8bd3a3c2dc2a3170
-< load 0xfff2c9 hit d2
-< load 0x1b2eca hit eadf97a32f42b70b
-< load 0xc264c9 hit 7031217c
-< load 0xfff8c9 hit f3c8
-< load 0xffec01 hit 732a
-< load 0x8af466 hit caea947d
-< load 0x8af4c8 hit 58c54f38
-< load 0xb1a67 hit 424f4d21333ad49a
-< store 0xfff401 hit
-< load 0x8af8c9 hit 79
-< load 0x6ec64 hit 22
-< store 0xb00c8 hit
-< load 0x8afe67 hit 8b
-< load 0x456e01 hit ff76
-< store 0xb0aca hit
-< load 0x16ca hit 25ed
-< load 0xf83e02 hit 8761af75
-< store 0x1b3c02 hit
-< store 0xff9e65 hit
-< store 0xb0201 hit
-< store 0xb02c9 hit
+61875,61876c117997,118000
 < load 0x6ecc9 hit 1db41c34
 < load 0xb1c01 hit 091a
 ---
@@ -181462,8 +181461,20 @@
 ---
 > load 0x456201 miss replacement 0xb0e00 dirty
 > e0
-62816c119782,119807
+62816,62828c119782,119807
 < load 0xfff801 hit d330
+< store 0xc26802 hit
+< load 0x7cf266 hit 7903e78b
+< load 0xf838c9 hit 1dd09b39
+< store 0xb1401 hit
+< load 0xc274c8 hit 694bc048
+< store 0xc26267 hit
+< load 0x403 hit 0e28647579529996
+< load 0xff8800 hit 8b059943
+< store 0xc260cb hit
+< store 0x1401 hit
+< load 0x16c8 hit e58e
+< load 0x456803 hit 89
 ---
 > load 0xfff801 miss replacement 0xb1800 clean
 > d330
@@ -181491,19 +181502,7 @@
 > e58e
 > load 0x456803 miss replacement 0xb0c00 clean
 > 89
-62818,62831c119809,119812
-< load 0x7cf266 hit 7903e78b
-< load 0xf838c9 hit 1dd09b39
-< store 0xb1401 hit
-< load 0xc274c8 hit 694bc048
-< store 0xc26267 hit
-< load 0x403 hit 0e28647579529996
-< load 0xff8800 hit 8b059943
-< store 0xc260cb hit
-< store 0x1401 hit
-< load 0x16c8 hit e58e
-< load 0x456803 hit 89
-< store 0xc26802 hit
+62830,62831c119809,119812
 < store 0x7cfe00 hit
 < store 0xf83602 hit
 ---
@@ -185274,7 +185273,7 @@
 > 74
 > load 0xc27201 miss replacement 0x1200 clean
 > 57
-64140,64198c122298,122415
+64140,64155c122298,122427
 < load 0x456cc8 hit 906f4043
 < load 0xb1e67 hit 63
 < load 0x6f867 hit 94d6c739
@@ -185291,49 +185290,6 @@
 < store 0xb0a00 hit
 < load 0x6ee02 hit 49748617
 < store 0x7cf803 hit
-< load 0x8af200 hit 41
-< store 0xf82c67 hit
-< load 0x7ce400 hit db1f
-< store 0x7cec64 hit
-< load 0xb14c8 hit 69e44b8c
-< load 0x65 hit c1463181da3309fc
-< load 0xf82ac8 hit 8f6f
-< store 0x1cca hit
-< store 0xc27acb hit
-< load 0x456a01 hit 5f2f9d30
-< store 0xf82e66 hit
-< load 0xb1002 hit 1289d77f96b1d636
-< load 0x466 hit 962e8470d47c7a3b
-< load 0xff9c01 hit e7
-< store 0x457a00 hit
-< load 0xb0264 hit 8a
-< store 0xb0e03 hit
-< store 0x7ce0c8 hit
-< load 0xc268c9 hit 6826803b668e3b60
-< store 0x6e6c9 hit
-< store 0xc26ec8 hit
-< store 0xffe801 hit
-< load 0xc27400 hit 5359
-< load 0x1b3802 hit e5
-< load 0x457400 hit 6de372f9
-< store 0x7cfcc9 hit
-< store 0xc26a65 hit
-< load 0x7ce264 hit 510b
-< load 0xf83a01 hit d39ca4824d33d58b
-< load 0xff96ca hit 947e
-< store 0xff9e01 hit
-< load 0x1b2866 hit b471
-< load 0x8aea64 hit cb9c
-< load 0xff8c00 hit 9e8426b2
-< load 0x7ce866 hit c5801d3ad64f5fa7
-< load 0x7cfe01 hit 95ebbce6cde0dc53
-< load 0x6ea64 hit 8b0092c2
-< load 0x8aec02 hit 05dd
-< store 0xf83600 hit
-< load 0xf83c01 hit 4b03
-< load 0xff92ca hit 6c40
-< store 0x7cee66 hit
-< load 0x7cfc01 hit 6bc8103b
 ---
 > load 0x456cc8 miss replacement 0x4570c0 clean
 > 906f4043
@@ -185453,17 +185409,10 @@
 > replacement 0xb0660 clean
 > load 0x7cfc01 miss replacement 0xff9c00 clean
 > 6bc8103b
-64200c122417,122418
-< load 0x6f801 hit 1ef7277d
----
+> store 0x456a00 hit
 > load 0x6f801 miss replacement 0xffe800 dirty
 > 1ef7277d
-64202,64205c122420,122427
-< load 0xffeec9 hit 48
-< load 0x6e266 hit 8ee2
-< store 0xf83a64 hit
-< store 0xff8c64 hit
----
+> load 0xb0267 hit 1d2f0e39
 > load 0xffeec9 miss replacement 0x8aeec0 dirty
 > 48
 > load 0x6e266 miss replacement 0xb1e60 clean
@@ -185472,7 +185421,57 @@
 > replacement 0xf82e60 dirty
 > store 0xff8c64 miss
 > replacement 0x6f860 clean
-64207,64213c122429,122442
+64157,64213c122429,122442
+< store 0xf82c67 hit
+< load 0x7ce400 hit db1f
+< store 0x7cec64 hit
+< load 0xb14c8 hit 69e44b8c
+< load 0x65 hit c1463181da3309fc
+< load 0xf82ac8 hit 8f6f
+< store 0x1cca hit
+< store 0xc27acb hit
+< load 0x456a01 hit 5f2f9d30
+< store 0xf82e66 hit
+< load 0xb1002 hit 1289d77f96b1d636
+< load 0x466 hit 962e8470d47c7a3b
+< load 0xff9c01 hit e7
+< store 0x457a00 hit
+< load 0xb0264 hit 8a
+< store 0xb0e03 hit
+< store 0x7ce0c8 hit
+< load 0xc268c9 hit 6826803b668e3b60
+< store 0x6e6c9 hit
+< store 0xc26ec8 hit
+< store 0xffe801 hit
+< load 0xc27400 hit 5359
+< load 0x1b3802 hit e5
+< load 0x457400 hit 6de372f9
+< store 0x7cfcc9 hit
+< store 0xc26a65 hit
+< load 0x7ce264 hit 510b
+< load 0xf83a01 hit d39ca4824d33d58b
+< load 0xff96ca hit 947e
+< store 0xff9e01 hit
+< load 0x1b2866 hit b471
+< load 0x8aea64 hit cb9c
+< load 0xff8c00 hit 9e8426b2
+< load 0x7ce866 hit c5801d3ad64f5fa7
+< load 0x7cfe01 hit 95ebbce6cde0dc53
+< load 0x6ea64 hit 8b0092c2
+< load 0x8aec02 hit 05dd
+< store 0xf83600 hit
+< load 0xf83c01 hit 4b03
+< load 0xff92ca hit 6c40
+< store 0x7cee66 hit
+< load 0x7cfc01 hit 6bc8103b
+< store 0x456a00 hit
+< load 0x6f801 hit 1ef7277d
+< load 0xb0267 hit 1d2f0e39
+< load 0xffeec9 hit 48
+< load 0x6e266 hit 8ee2
+< store 0xf83a64 hit
+< store 0xff8c64 hit
+< load 0x8af200 hit 41
 < load 0xc26cc9 hit c02e35b6
 < store 0x6e003 hit
 < store 0x1a03 hit
@@ -191810,7 +191809,7 @@
 > 904988806df438ab
 > load 0x1b2c64 miss replacement 0x1b2060 dirty
 > b064af18
-66408,66416c126613,126630
+66408,66430c126613,126630
 < store 0x6e467 hit
 < load 0x1c02 hit 6125c795
 < store 0xb0864 hit
@@ -191820,6 +191819,20 @@
 < store 0xffeeca hit
 < load 0xc26eca hit 3bfd5f9c
 < load 0xff94c9 hit 4567e84f8e7a2de9
+< load 0xb0a02 hit 5516b08b
+< store 0x1b3ec9 hit
+< load 0x7cecc9 hit 374edc451c1b52e8
+< load 0xc26e02 hit 5e
+< load 0xc26c03 hit a0
+< load 0x7cfc64 hit 1b4d
+< load 0x8afe02 hit dfa104f8
+< load 0x457c65 hit 9ab45912ac572f1a
+< load 0x6eac9 hit 2cd1a58d5d7cfa48
+< store 0x1e66 hit
+< load 0xff8a01 hit 6d409f51
+< store 0xf83cca hit
+< store 0xb1267 hit
+< load 0xff9a67 hit e203
 ---
 > store 0x6e467 miss
 > replacement 0xfff060 dirty
@@ -191839,21 +191852,7 @@
 > 3bfd5f9c
 > load 0xff94c9 miss replacement 0x4574c0 clean
 > 4567e84f8e7a2de9
-66418,66446c126632,126689
-< store 0x1b3ec9 hit
-< load 0x7cecc9 hit 374edc451c1b52e8
-< load 0xc26e02 hit 5e
-< load 0xc26c03 hit a0
-< load 0x7cfc64 hit 1b4d
-< load 0x8afe02 hit dfa104f8
-< load 0x457c65 hit 9ab45912ac572f1a
-< load 0x6eac9 hit 2cd1a58d5d7cfa48
-< store 0x1e66 hit
-< load 0xff8a01 hit 6d409f51
-< store 0xf83cca hit
-< store 0xb1267 hit
-< load 0xff9a67 hit e203
-< load 0xb0a02 hit 5516b08b
+66432,66446c126632,126689
 < load 0xb0665 hit 9f8674c3
 < load 0x1b28cb hit 6cfd3f7b8887bf5c
 < store 0xf83403 hit
@@ -196746,7 +196745,7 @@
 > a4
 > load 0x6fc01 miss replacement 0x7ce400 clean
 > dcdcf708e94c604f
-68114,68123c129861,129902
+68114,68134c129861,129902
 < load 0x8aeac8 hit bf0c0bd0677af00a
 < store 0x7ce6ca hit
 < load 0xb08c8 hit 95
@@ -196757,6 +196756,17 @@
 < store 0x1b32ca hit
 < store 0x8ae201 hit
 < load 0xc26201 hit 6ff2ef91
+< store 0x7cfa00 hit
+< store 0x6f665 hit
+< load 0x6fec9 hit 21
+< load 0xb0001 hit 43
+< store 0xf82267 hit
+< load 0x6fe01 hit 1d
+< load 0xa02 hit 1a59
+< load 0xff8c00 hit 9e84
+< load 0xff8c66 hit 0fadbb4e63aa7542
+< store 0xff88ca hit
+< load 0x7cf600 hit ee8b
 ---
 > load 0x8aeac8 miss replacement 0xc26ac0 dirty
 > bf0c0bd0677af00a
@@ -196800,18 +196810,7 @@
 > replacement 0xffe4c0 clean
 > load 0x7cf600 miss replacement 0x8aee00 clean
 > ee8b
-68125,68140c129904,129913
-< store 0x6f665 hit
-< load 0x6fec9 hit 21
-< load 0xb0001 hit 43
-< store 0xf82267 hit
-< load 0x6fe01 hit 1d
-< load 0xa02 hit 1a59
-< load 0xff8c00 hit 9e84
-< load 0xff8c66 hit 0fadbb4e63aa7542
-< store 0xff88ca hit
-< load 0x7cf600 hit ee8b
-< store 0x7cfa00 hit
+68136,68140c129904,129913
 < load 0xc266cb hit acc063be
 < store 0xffe267 hit
 < store 0xb1201 hit
@@ -197273,7 +197272,7 @@
 > ee
 > load 0x6e0c8 miss replacement 0x8ae8c0 clean
 > daa49e65
-68299,68316c130209,130244
+68299,68324c130209,130244
 < load 0xff9603 hit d45b
 < load 0x6f201 hit 2cc9
 < store 0xc260c8 hit
@@ -197292,6 +197291,14 @@
 < store 0x18cb hit
 < load 0xf83401 hit 1ca596ec1d02d10a
 < store 0x1b28c8 hit
+< store 0xf822ca hit
+< store 0xc276c8 hit
+< load 0xb1401 hit ee7d
+< load 0x8ae8c8 hit 0ed9
+< store 0xff9aca hit
+< store 0x1b2cc8 hit
+< store 0x6f265 hit
+< load 0xb0c03 hit f9
 ---
 > load 0xff9603 miss replacement 0xff8200 clean
 > d45b
@@ -197329,15 +197336,7 @@
 > 1ca596ec1d02d10a
 > store 0x1b28c8 miss
 > replacement 0x7cecc0 dirty
-68318,68334c130246,130279
-< store 0xc276c8 hit
-< load 0xb1401 hit ee7d
-< load 0x8ae8c8 hit 0ed9
-< store 0xff9aca hit
-< store 0x1b2cc8 hit
-< store 0x6f265 hit
-< load 0xb0c03 hit f9
-< store 0xf822ca hit
+68326,68334c130246,130279
 < store 0xc27e01 hit
 < load 0xb0cc8 hit 0aaf07e3
 < store 0x6f4c8 hit
@@ -202793,8 +202792,16 @@
 ---
 > store 0xff9067 miss
 > replacement 0xfff860 clean
-70215c133851,133868
+70215,70223c133851,133868
 < load 0xc27c03 hit f2022e73d6b5fed8
+< store 0xc26664 hit
+< store 0xfffac9 hit
+< load 0xff9803 hit ef3cfc1b
+< load 0xffea02 hit 56324d9e645d3ed3
+< store 0x7ce666 hit
+< load 0x1b2c03 hit 739f9f47
+< load 0xfff401 hit ecc70b1e
+< load 0xb1cc8 hit b578
 ---
 > load 0xc27c03 miss replacement 0x6e800 clean
 > f2022e73d6b5fed8
@@ -202814,15 +202821,7 @@
 > ecc70b1e
 > load 0xb1cc8 miss replacement 0xff88c0 clean
 > b578
-70217,70225c133870,133871
-< store 0xfffac9 hit
-< load 0xff9803 hit ef3cfc1b
-< load 0xffea02 hit 56324d9e645d3ed3
-< store 0x7ce666 hit
-< load 0x1b2c03 hit 739f9f47
-< load 0xfff401 hit ecc70b1e
-< load 0xb1cc8 hit b578
-< store 0xc26664 hit
+70225c133870,133871
 < load 0x7ce802 hit 3a5435c232053035
 ---
 > load 0x7ce802 miss replacement 0xfff800 clean
@@ -211048,7 +211047,7 @@
 > 021c9d43
 > store 0x1b36c9 miss
 > replacement 0x456ac0 dirty
-73077,73084c139296,139321
+73077,73089c139296,139321
 < load 0xb0064 hit 8b
 < load 0x7cfec8 hit 21
 < load 0xc27867 hit 28
@@ -211057,6 +211056,11 @@
 < store 0x8aee67 hit
 < load 0xfff2c9 hit ea0b
 < load 0xffe466 hit 7bee8b40
+< load 0x1b3c65 hit 3d32b420
+< load 0x8ae066 hit f97e44b6
+< store 0xc270cb hit
+< store 0xff9a01 hit
+< store 0x8ae8c9 hit
 ---
 > load 0xb0064 miss replacement 0x1b3060 dirty
 > 8b
@@ -211084,12 +211088,7 @@
 > replacement 0x1b3e00 clean
 > store 0x8ae8c9 miss
 > replacement 0xc26cc0 dirty
-73086,73092c139323,139326
-< load 0x8ae066 hit f97e44b6
-< store 0xc270cb hit
-< store 0xff9a01 hit
-< store 0x8ae8c9 hit
-< load 0x1b3c65 hit 3d32b420
+73091,73092c139323,139326
 < store 0x4574ca hit
 < store 0x7cfe65 hit
 ---
@@ -215523,7 +215522,7 @@
 > replacement 0x1400 dirty
 > store 0xffe001 miss
 > replacement 0x7cf800 clean
-74630,74650c142248,142311
+74630,74661c142248,142311
 < load 0x6fe67 hit eb
 < load 0x456066 hit 1cd3be4b08c054e3
 < load 0x8ae0c8 hit 3a9fe648
@@ -215545,6 +215544,17 @@
 < store 0x6fc67 hit
 < load 0x8ae4c9 hit f30f3d4d27330078
 < store 0x8afec9 hit
+< store 0x8afe65 hit
+< load 0x6f0cb hit a20200e2
+< load 0xf83a03 hit 93
+< load 0xfff003 hit 41bc7170df45edb7
+< store 0x7cf402 hit
+< load 0xa65 hit a207d210
+< load 0xcb hit a3e6
+< load 0xf822ca hit 3d
+< load 0x1b3265 hit 154d
+< load 0x1803 hit 90
+< load 0xf826cb hit 9f
 ---
 > load 0x6fe67 miss replacement 0xf82e60 dirty
 > eb
@@ -215610,18 +215620,7 @@
 > 90
 > load 0xf826cb miss replacement 0xff9ac0 clean
 > 9f
-74652,74664c142313,142316
-< load 0x6f0cb hit a20200e2
-< load 0xf83a03 hit 93
-< load 0xfff003 hit 41bc7170df45edb7
-< store 0x7cf402 hit
-< load 0xa65 hit a207d210
-< load 0xcb hit a3e6
-< load 0xf822ca hit 3d
-< load 0x1b3265 hit 154d
-< load 0x1803 hit 90
-< load 0xf826cb hit 9f
-< store 0x8afe65 hit
+74663,74664c142313,142316
 < load 0xc27403 hit a6
 < store 0x1b3402 hit
 ---
@@ -218420,8 +218419,18 @@
 > 2dfbb282b70be4b1
 > store 0x14ca miss
 > replacement 0xb14c0 dirty
-75632c144155,144176
+75632,75642c144155,144176
 < store 0x12ca hit
+< store 0x1e65 hit
+< store 0x456267 hit
+< store 0x1b2266 hit
+< store 0xc26800 hit
+< load 0x1b2e03 hit 5312
+< load 0x8aea03 hit dad3
+< store 0xff92c8 hit
+< load 0x6ea03 hit 48
+< load 0x7ce803 hit b3
+< load 0xf82002 hit 63fff4e6
 ---
 > store 0x12ca miss
 > replacement 0xfff2c0 clean
@@ -218445,17 +218454,7 @@
 > b3
 > load 0xf82002 miss replacement 0x6f000 clean
 > 63fff4e6
-75634,75651c144178,144193
-< store 0x456267 hit
-< store 0x1b2266 hit
-< store 0xc26800 hit
-< load 0x1b2e03 hit 5312
-< load 0x8aea03 hit dad3
-< store 0xff92c8 hit
-< load 0x6ea03 hit 48
-< load 0x7ce803 hit b3
-< load 0xf82002 hit 63fff4e6
-< store 0x1e65 hit
+75644,75651c144178,144193
 < load 0x457003 hit cd
 < store 0xfff064 hit
 < store 0x7cfa65 hit
@@ -220673,7 +220672,7 @@
 > replacement 0xb1260 clean
 > load 0xb1465 miss replacement 0x1860 dirty
 > 82
-76408,76453c145640,145783
+76408,76479c145640,145783
 < load 0xff90c9 hit b686
 < store 0x1664 hit
 < store 0x1b2066 hit
@@ -220720,6 +220719,32 @@
 < store 0x8afc01 hit
 < store 0x456467 hit
 < load 0xb0603 hit 2e
+< load 0x6f603 hit 34d1
+< store 0x8af000 hit
+< load 0x7cfec9 hit 8c7dcdb4
+< load 0xff8465 hit 7629254cae631c72
+< store 0xc264cb hit
+< load 0xff9665 hit 55
+< store 0xc27267 hit
+< load 0x1a03 hit 6973
+< load 0xb0acb hit 9453a7f2
+< store 0xb1867 hit
+< load 0x456c03 hit d66b1faa
+< load 0x6ee66 hit e73f4419
+< store 0xb0066 hit
+< load 0xff9802 hit 844a9a4060310f5d
+< load 0x6fa01 hit c3b5c328
+< load 0x457ccb hit 9414
+< store 0x6fe67 hit
+< load 0xfff2cb hit da0c
+< load 0x7cec03 hit 07ff2f81
+< load 0x7cf601 hit b3a9d97fbdce796c
+< load 0xb0666 hit 8943bd724275d970
+< load 0xffe6cb hit 2ff4797d
+< store 0xff9a67 hit
+< load 0xf82ac9 hit 60ead958
+< load 0xb0867 hit 85e69e72519dd935
+< load 0x456402 hit 89059d6167ce4408
 ---
 > load 0xff90c9 miss replacement 0x1b34c0 dirty
 > b686
@@ -220865,33 +220890,7 @@
 > 85e69e72519dd935
 > load 0x456402 miss replacement 0x1b3400 clean
 > 89059d6167ce4408
-76455,76489c145785,145802
-< store 0x8af000 hit
-< load 0x7cfec9 hit 8c7dcdb4
-< load 0xff8465 hit 7629254cae631c72
-< store 0xc264cb hit
-< load 0xff9665 hit 55
-< store 0xc27267 hit
-< load 0x1a03 hit 6973
-< load 0xb0acb hit 9453a7f2
-< store 0xb1867 hit
-< load 0x456c03 hit d66b1faa
-< load 0x6ee66 hit e73f4419
-< store 0xb0066 hit
-< load 0xff9802 hit 844a9a4060310f5d
-< load 0x6fa01 hit c3b5c328
-< load 0x457ccb hit 9414
-< store 0x6fe67 hit
-< load 0xfff2cb hit da0c
-< load 0x7cec03 hit 07ff2f81
-< load 0x7cf601 hit b3a9d97fbdce796c
-< load 0xb0666 hit 8943bd724275d970
-< load 0xffe6cb hit 2ff4797d
-< store 0xff9a67 hit
-< load 0xf82ac9 hit 60ead958
-< load 0xb0867 hit 85e69e72519dd935
-< load 0x456402 hit 89059d6167ce4408
-< load 0x6f603 hit 34d1
+76481,76489c145785,145802
 < load 0xb14c8 hit 58
 < load 0x2 hit 32
 < load 0x1b2ecb hit 86f4
@@ -221372,7 +221371,7 @@
 ---
 > store 0xb16ca miss
 > replacement 0xb1ec0 dirty
-76646,76653c146101,146118
+76646,76654c146101,146118
 < store 0xff8a01 hit
 < load 0x456065 hit 8f5ec721
 < store 0x1b28c9 hit
@@ -221381,6 +221380,7 @@
 < store 0x7cea00 hit
 < load 0xf834cb hit bf
 < store 0xf828c9 hit
+< store 0x8aeec9 hit
 ---
 > store 0xff8a01 miss
 > replacement 0xfffe00 dirty
@@ -221400,8 +221400,7 @@
 > replacement 0x6fcc0 dirty
 > store 0x8aeec9 miss
 > replacement 0x6c0 dirty
-76655,76668c146120,146145
-< store 0x8aeec9 hit
+76656,76668c146120,146145
 < store 0x8afa66 hit
 < load 0x6e264 hit 7f
 < store 0x7cfccb hit
@@ -234531,10 +234530,16 @@
 > d1948a5a
 > load 0x4572cb miss replacement 0xfffac0 clean
 > 4e
-81205,81207c154789,154806
+81205,81213c154789,154806
 < store 0x6f466 hit
 < load 0xff9cca hit df0507efde08f976
 < load 0xc276ca hit 7e29
+< store 0xf82665 hit
+< store 0xf820c9 hit
+< load 0xf82a67 hit 69a413c40404aa00
+< load 0xfff6c8 hit 73
+< store 0xfffc00 hit
+< load 0xb02ca hit 0c38a1f3
 ---
 > store 0x6f466 miss
 > replacement 0xb0060 clean
@@ -234554,13 +234559,7 @@
 > replacement 0xf83c00 dirty
 > load 0xb02ca miss replacement 0x8afac0 clean
 > 0c38a1f3
-81209,81258c154808,154895
-< store 0xf820c9 hit
-< load 0xf82a67 hit 69a413c40404aa00
-< load 0xfff6c8 hit 73
-< store 0xfffc00 hit
-< load 0xb02ca hit 0c38a1f3
-< store 0xf82665 hit
+81215,81258c154808,154895
 < store 0x1b2a03 hit
 < store 0xff8c00 hit
 < store 0xff80cb hit
@@ -240550,13 +240549,19 @@
 > ecb1
 > load 0xff8400 miss replacement 0xc27400 clean
 > 91f3
-83279,83284c158760,158783
+83279,83290c158760,158783
 < store 0x1864 hit
 < load 0xf828c9 hit 1a92ca6ad5af4ae6
 < load 0x1b3aca hit f2
 < load 0x8aeeca hit ce
 < store 0xff8666 hit
 < store 0x4566ca hit
+< load 0xb0667 hit 864a64f775d97090
+< store 0xb0c02 hit
+< store 0x8af8cb hit
+< load 0xc26001 hit e5
+< load 0xfff467 hit 9743
+< store 0x456401 hit
 ---
 > store 0x1864 miss
 > replacement 0xf82860 clean
@@ -240582,13 +240587,6 @@
 > 9743
 > store 0x456401 miss
 > replacement 0x400 clean
-83286,83291d158784
-< store 0xb0c02 hit
-< store 0x8af8cb hit
-< load 0xc26001 hit e5
-< load 0xfff467 hit 9743
-< store 0x456401 hit
-< load 0xb0667 hit 864a64f775d97090
 83293,83294c158786,158789
 < load 0x2 hit d0f1
 < store 0x1b3e67 hit
@@ -243782,7 +243780,7 @@
 > 2eccab91174d2a5c
 > load 0x8ae003 miss replacement 0xffe000 dirty
 > 451df40217e30034
-84396,84450c160890,161015
+84396,84458c160890,161015
 < load 0xc27665 hit b9e0
 < store 0xfffe01 hit
 < store 0xc00 hit
@@ -243838,6 +243836,14 @@
 < store 0x1264 hit
 < store 0x1467 hit
 < load 0xff8aca hit 28cdfe387079c127
+< load 0x1b2203 hit 44fe43e7f434919e
+< load 0x1b3001 hit aeb09265cf55dde0
+< load 0x6f0ca hit 16
+< load 0xf83601 hit 0931
+< store 0x7cfe67 hit
+< load 0x6ee66 hit c1736b06
+< store 0xb1e66 hit
+< store 0x457067 hit
 ---
 > load 0xc27665 miss replacement 0x457660 dirty
 > b9e0
@@ -243965,15 +243971,7 @@
 > replacement 0xfff660 dirty
 > store 0x457067 miss
 > replacement 0x7cfc60 clean
-84452,84460c161017,161018
-< load 0x1b3001 hit aeb09265cf55dde0
-< load 0x6f0ca hit 16
-< load 0xf83601 hit 0931
-< store 0x7cfe67 hit
-< load 0x6ee66 hit c1736b06
-< store 0xb1e66 hit
-< store 0x457067 hit
-< load 0x1b2203 hit 44fe43e7f434919e
+84460c161017,161018
 < load 0x6f667 hit a15f1936
 ---
 > load 0x6f667 miss replacement 0xc26660 dirty
@@ -251478,7 +251476,7 @@
 > replacement 0xc27cc0 clean
 > store 0x457665 miss
 > replacement 0xf82a60 dirty
-87058,87073c165966,165997
+87058,87100c165966,166048
 < load 0xf828cb hit 8e7659e74ae64267
 < store 0x6e802 hit
 < load 0xb1002 hit 22
@@ -251495,6 +251493,33 @@
 < load 0xc262c9 hit ccf5
 < load 0x8af201 hit 4d
 < load 0x7ce2c9 hit 810b87445aa5f8e9
+< store 0x7ce2c8 hit
+< load 0x8ae0c9 hit 171213f7
+< load 0x1b2265 hit 90a833582aa8ad2d
+< store 0x8aee64 hit
+< store 0xb1064 hit
+< load 0x8af6c8 hit 33a552e2
+< load 0x8aecc8 hit e3
+< load 0x1265 hit cdb86aec
+< store 0xc26664 hit
+< load 0xff84c8 hit 3f620dc2
+< store 0x6e003 hit
+< load 0xac8 hit 18
+< load 0x7ce400 hit d9b12eda
+< store 0xc27e02 hit
+< load 0x8ae066 hit 56af
+< load 0xf83ac8 hit fe
+< load 0x66 hit 3369
+< load 0x1a66 hit 243a
+< store 0xca hit
+< store 0xfff400 hit
+< load 0xb10cb hit 4f24d1b8
+< store 0xf83a64 hit
+< load 0xc27800 hit cba8
+< store 0x7cf0c8 hit
+< load 0xb0801 hit 3d
+< store 0xb1e01 hit
+< store 0xff98ca hit
 ---
 > load 0xf828cb miss replacement 0xc270c0 clean
 > 8e7659e74ae64267
@@ -251528,20 +251553,7 @@
 > 4d
 > load 0x7ce2c9 miss replacement 0xff86c0 dirty
 > 810b87445aa5f8e9
-87075,87086c165999,166022
-< load 0x8ae0c9 hit 171213f7
-< load 0x1b2265 hit 90a833582aa8ad2d
-< store 0x8aee64 hit
-< store 0xb1064 hit
-< load 0x8af6c8 hit 33a552e2
-< load 0x8aecc8 hit e3
-< load 0x1265 hit cdb86aec
-< store 0xc26664 hit
-< load 0xff84c8 hit 3f620dc2
-< store 0x6e003 hit
-< load 0xac8 hit 18
-< load 0x7ce400 hit d9b12eda
----
+> store 0x7ce2c8 hit
 > load 0x8ae0c9 miss replacement 0x456cc0 clean
 > 171213f7
 > load 0x1b2265 miss replacement 0x7cee60 dirty
@@ -251566,20 +251578,8 @@
 > 18
 > load 0x7ce400 miss replacement 0x8ae400 clean
 > d9b12eda
-87089,87100c166025,166048
-< load 0xf83ac8 hit fe
-< load 0x66 hit 3369
-< load 0x1a66 hit 243a
-< store 0xca hit
-< store 0xfff400 hit
-< load 0xb10cb hit 4f24d1b8
-< store 0xf83a64 hit
-< load 0xc27800 hit cba8
-< store 0x7cf0c8 hit
-< load 0xb0801 hit 3d
-< store 0xb1e01 hit
-< store 0xff98ca hit
----
+> store 0xc27e02 hit
+> load 0x8ae066 hit 56af
 > load 0xf83ac8 miss replacement 0x6f2c0 clean
 > fe
 > load 0x66 miss replacement 0xffe060 dirty
@@ -254082,7 +254082,7 @@
 > replacement 0x457e60 dirty
 > store 0x6f8c8 miss
 > replacement 0xf824c0 clean
-87959,87982c167683,167746
+87959,87990c167683,167746
 < load 0x6ea01 hit 7c1d
 < load 0xff9cc9 hit 31
 < load 0xc26ec8 hit 62b4
@@ -254107,6 +254107,14 @@
 < store 0xf828c9 hit
 < load 0x7ce200 hit fa
 < load 0x456666 hit 41426c6b4545c414
+< store 0x1b28c9 hit
+< store 0x7cf2ca hit
+< store 0xc26cca hit
+< store 0x4578c9 hit
+< load 0x6f0c9 hit 0c
+< load 0x4cb hit 6db8926ed077b324
+< store 0x7cea00 hit
+< load 0x6c8 hit a441e089
 ---
 > load 0x6ea01 miss replacement 0x1200 clean
 > 7c1d
@@ -254172,15 +254180,7 @@
 > replacement 0xb1200 clean
 > load 0x6c8 miss replacement 0xffe2c0 dirty
 > a441e089
-87984,88006c167748,167777
-< store 0x7cf2ca hit
-< store 0xc26cca hit
-< store 0x4578c9 hit
-< load 0x6f0c9 hit 0c
-< load 0x4cb hit 6db8926ed077b324
-< store 0x7cea00 hit
-< load 0x6c8 hit a441e089
-< store 0x1b28c9 hit
+87992,88006c167748,167777
 < load 0x1b3ac9 hit 717c
 < store 0xf82401 hit
 < load 0x456866 hit 28
@@ -254727,10 +254727,28 @@
 > b2b1931db4703ece
 > load 0x456e65 miss replacement 0xf82660 clean
 > 6105a2e9eb604ee9
-88184,88186c168109,168150
+88184,88204c168109,168150
 < store 0x8af665 hit
 < load 0x457e03 hit f5
 < load 0x6fe67 hit 50cb97db
+< store 0xf82c65 hit
+< load 0x7ce265 hit cf123c2e
+< load 0xc26e02 hit e621
+< load 0x16c8 hit cf3d0f58
+< store 0x6f865 hit
+< load 0xb0803 hit 416d2442
+< load 0x8afc01 hit c5790031
+< store 0xffee00 hit
+< store 0x7ce201 hit
+< store 0xffe801 hit
+< store 0xc26203 hit
+< load 0xc27267 hit d3ed0fdc
+< load 0x457a00 hit 7699de22
+< store 0x1264 hit
+< store 0xb12cb hit
+< store 0x7cf403 hit
+< load 0x6fac9 hit 560b9b37
+< store 0xff9a01 hit
 ---
 > store 0x8af665 miss
 > replacement 0x8ae260 clean
@@ -254774,25 +254792,7 @@
 > 560b9b37
 > store 0xff9a01 miss
 > replacement 0xfffa00 clean
-88188,88215c168152,168171
-< load 0x7ce265 hit cf123c2e
-< load 0xc26e02 hit e621
-< load 0x16c8 hit cf3d0f58
-< store 0x6f865 hit
-< load 0xb0803 hit 416d2442
-< load 0x8afc01 hit c5790031
-< store 0xffee00 hit
-< store 0x7ce201 hit
-< store 0xffe801 hit
-< store 0xc26203 hit
-< load 0xc27267 hit d3ed0fdc
-< load 0x457a00 hit 7699de22
-< store 0x1264 hit
-< store 0xb12cb hit
-< store 0x7cf403 hit
-< load 0x6fac9 hit 560b9b37
-< store 0xff9a01 hit
-< store 0xf82c65 hit
+88206,88215c168152,168171
 < load 0x456002 hit e3f7
 < load 0x6ecc9 hit a5
 < store 0x8af865 hit
@@ -260691,7 +260691,7 @@
 > replacement 0x7cfec0 clean
 > load 0xc264c8 miss replacement 0x8ae8c0 clean
 > 7d1e
-90249,90266c172040,172111
+90249,90284c172040,172111
 < load 0x8af402 hit e458e9a923a4f472
 < load 0x7cfc67 hit 255133b7952e73f4
 < store 0xffea03 hit
@@ -260710,6 +260710,24 @@
 < load 0x457266 hit 4d
 < load 0xf82a65 hit 37af
 < load 0x1b3c00 hit 328ac471
+< load 0x1b3a66 hit 32cf
+< load 0x7ce864 hit 6490ba81
+< load 0xf83467 hit 93f8e7cc4a72536a
+< load 0x1c03 hit 36
+< load 0xb1203 hit aa84faa1
+< load 0x1b3664 hit bc5548570dc91a0e
+< load 0x7cea00 hit c41bbab4
+< load 0xb16c9 hit 62846aea
+< load 0x1b24c9 hit b3233b3ed055e5ef
+< load 0x6c8 hit a441e089
+< store 0x456ecb hit
+< load 0x1b2603 hit 3b
+< store 0x6e802 hit
+< load 0x1b3465 hit 1000
+< store 0x1b3867 hit
+< store 0xf82e01 hit
+< store 0x1b3267 hit
+< load 0x67 hit 8686aa5f1b929d3a
 ---
 > load 0x8af402 miss replacement 0x6f800 clean
 > e458e9a923a4f472
@@ -260783,23 +260801,14 @@
 > replacement 0xb0e60 dirty
 > load 0x67 miss replacement 0xb0c60 clean
 > 8686aa5f1b929d3a
-90268,90283c172113,172126
-< load 0x7ce864 hit 6490ba81
-< load 0xf83467 hit 93f8e7cc4a72536a
-< load 0x1c03 hit 36
-< load 0xb1203 hit aa84faa1
-< load 0x1b3664 hit bc5548570dc91a0e
-< load 0x7cea00 hit c41bbab4
-< load 0xb16c9 hit 62846aea
-< load 0x1b24c9 hit b3233b3ed055e5ef
-< load 0x6c8 hit a441e089
-< store 0x456ecb hit
-< load 0x1b2603 hit 3b
-< store 0x6e802 hit
-< load 0x1b3465 hit 1000
-< store 0x1b3867 hit
-< store 0xf82e01 hit
-< store 0x1b3267 hit
+90286,90292c172113,172126
+< store 0xc266ca hit
+< store 0xf83e02 hit
+< store 0xff9067 hit
+< store 0xfffc02 hit
+< load 0x8ae8c8 hit cfd6811854e50760
+< store 0x267 hit
+< load 0xfff402 hit ce31dc9de7db4efc
 ---
 > store 0xc266ca miss
 > replacement 0xff92c0 clean
@@ -260815,16 +260824,7 @@
 > replacement 0xb1a60 clean
 > load 0xfff402 miss replacement 0x457400 dirty
 > ce31dc9de7db4efc
-90285,90294c172128,172129
-< load 0x1b3a66 hit 32cf
-< store 0xc266ca hit
-< store 0xf83e02 hit
-< store 0xff9067 hit
-< store 0xfffc02 hit
-< load 0x8ae8c8 hit cfd6811854e50760
-< store 0x267 hit
-< load 0xfff402 hit ce31dc9de7db4efc
-< load 0x67 hit 8686aa5f1b929d3a
+90294c172128,172129
 < load 0x456ccb hit d8
 ---
 > load 0x456ccb miss replacement 0x1b3cc0 clean
@@ -262167,7 +262167,7 @@
 > replacement 0x456cc0 clean
 > store 0xc27664 miss
 > replacement 0x1b3e60 clean
-90764,90774c173015,173096
+90764,90804c173015,173096
 < store 0x7cf666 hit
 < load 0xc26e01 hit 9c
 < load 0x457266 hit b62c
@@ -262179,6 +262179,36 @@
 < load 0x456467 hit 112f29ec8cf6b67c
 < store 0xc276ca hit
 < load 0x6e467 hit 7c802171
+< store 0x8ae4c9 hit
+< load 0xf82a65 hit 37af2a9afb000104
+< load 0x7ce267 hit dd802cdaf743ea40
+< load 0x1b3c67 hit 8816523dc61b400e
+< load 0x6ec67 hit 6ca13c98
+< store 0xffe202 hit
+< store 0xfffcca hit
+< store 0xfffe00 hit
+< load 0xf82e66 hit b9
+< load 0x1b2603 hit 3b861b8a15fd5afe
+< store 0xfffe67 hit
+< load 0x6eac9 hit 56
+< store 0xffeec8 hit
+< store 0x7cea01 hit
+< load 0x456c01 hit 8ac0
+< store 0xb1a66 hit
+< store 0xff90c9 hit
+< load 0xa03 hit b8c2
+< load 0xf83ec8 hit a428a6e3
+< load 0xf820ca hit 13
+< load 0xc27c00 hit c8
+< store 0x8afcc9 hit
+< store 0x7ceecb hit
+< store 0x1b3ccb hit
+< store 0xc26403 hit
+< load 0xf83e64 hit 5a
+< store 0x1e01 hit
+< load 0xffe002 hit 10
+< store 0xc26a64 hit
+< load 0xb1ec8 hit cf
 ---
 > store 0x7cf666 miss
 > replacement 0x8af660 dirty
@@ -262262,37 +262292,7 @@
 > replacement 0x7cf660 dirty
 > load 0xb1ec8 miss replacement 0x1b2ec0 dirty
 > cf
-90776,90806c173098,173099
-< load 0xf82a65 hit 37af2a9afb000104
-< load 0x7ce267 hit dd802cdaf743ea40
-< load 0x1b3c67 hit 8816523dc61b400e
-< load 0x6ec67 hit 6ca13c98
-< store 0xffe202 hit
-< store 0xfffcca hit
-< store 0xfffe00 hit
-< load 0xf82e66 hit b9
-< load 0x1b2603 hit 3b861b8a15fd5afe
-< store 0xfffe67 hit
-< load 0x6eac9 hit 56
-< store 0xffeec8 hit
-< store 0x7cea01 hit
-< load 0x456c01 hit 8ac0
-< store 0xb1a66 hit
-< store 0xff90c9 hit
-< load 0xa03 hit b8c2
-< load 0xf83ec8 hit a428a6e3
-< load 0xf820ca hit 13
-< load 0xc27c00 hit c8
-< store 0x8afcc9 hit
-< store 0x7ceecb hit
-< store 0x1b3ccb hit
-< store 0xc26403 hit
-< load 0xf83e64 hit 5a
-< store 0x1e01 hit
-< load 0xffe002 hit 10
-< store 0xc26a64 hit
-< load 0xb1ec8 hit cf
-< store 0x8ae4c9 hit
+90806c173098,173099
 < store 0xff94ca hit
 ---
 > store 0xff94ca miss
@@ -262728,13 +262728,20 @@
 > replacement 0xff9e00 dirty
 > load 0x8af064 miss replacement 0x8af460 clean
 > a542
-90957,90962c173385,173410
+90957,90969c173385,173410
 < store 0xe65 hit
 < store 0x7cfc67 hit
 < load 0x8ae602 hit 276b
 < store 0x457065 hit
 < store 0xffe602 hit
 < load 0xfff266 hit b6c135cc
+< store 0x7ce066 hit
+< load 0x8afe67 hit fe53
+< load 0x8ae066 hit 96
+< load 0xb1cc8 hit d65c
+< load 0xf82267 hit b190aca0de5c6ef4
+< store 0x6f465 hit
+< load 0x6f202 hit 858d0affe60b7795
 ---
 > store 0xe65 miss
 > replacement 0x7cfe60 clean
@@ -262762,14 +262769,7 @@
 > replacement 0x1060 clean
 > load 0x6f202 miss replacement 0xffea00 dirty
 > 858d0affe60b7795
-90964,90976c173412,173423
-< load 0x8afe67 hit fe53
-< load 0x8ae066 hit 96
-< load 0xb1cc8 hit d65c
-< load 0xf82267 hit b190aca0de5c6ef4
-< store 0x6f465 hit
-< load 0x6f202 hit 858d0affe60b7795
-< store 0x7ce066 hit
+90971,90976c173412,173423
 < load 0xf83601 hit d73e03e49fe42e2f
 < load 0x7ce866 hit ea61
 < load 0xc27e64 hit cac436b532161907
@@ -266202,7 +266202,7 @@
 ---
 > load 0xb10c8 miss replacement 0xb00c0 dirty
 > cd4346d3
-92159,92167c175679,175702
+92159,92170c175679,175702
 < store 0x1acb hit
 < load 0xf82a67 hit 58
 < load 0xffeccb hit e9
@@ -266212,6 +266212,9 @@
 < store 0x6ca hit
 < load 0xf834c9 hit 74d2c90d06c2e68c
 < load 0x8af6c8 hit 33
+< store 0x8afcca hit
+< load 0x8ae000 hit ee
+< load 0xfffaca hit c4
 ---
 > store 0x1acb miss
 > replacement 0x8ae6c0 clean
@@ -266237,10 +266240,7 @@
 > ee
 > load 0xfffaca miss replacement 0x7cf2c0 clean
 > c4
-92169,92187c175704,175735
-< load 0x8ae000 hit ee
-< load 0xfffaca hit c4
-< store 0x8afcca hit
+92172,92187c175704,175735
 < load 0xc27402 hit a9637462065e4d60
 < load 0x6ec01 hit 53aab528e2ab625c
 < store 0xb1865 hit
@@ -270409,7 +270409,7 @@
 > 28b50430
 > load 0x456601 miss replacement 0x1600 clean
 > 07
-93611,93623c178448,178537
+93611,93655c178448,178537
 < store 0x8ae002 hit
 < load 0xff94cb hit e59d
 < store 0x1b20cb hit
@@ -270423,6 +270423,38 @@
 < load 0xf830c8 hit f5f5e96d589e01e9
 < load 0xc26464 hit 08
 < load 0x1a02 hit 982d
+< store 0xc272cb hit
+< load 0xfff6cb hit a642410d
+< load 0x1a64 hit 0144e0fe
+< store 0x1b3264 hit
+< load 0x4566ca hit 717f
+< load 0xb1c65 hit c363
+< load 0xff9403 hit 16760648b9fb48ec
+< load 0x201 hit d4
+< load 0xff9067 hit a88b771c
+< store 0xff9e64 hit
+< store 0xf82e65 hit
+< load 0x7ce064 hit ab
+< load 0xf82a64 hit 8828c7739a5d37eb
+< load 0xf83267 hit 6b
+< load 0xc26264 hit e03765a47bbca467
+< load 0x456ec9 hit 360a
+< load 0xf83a67 hit f06651c2
+< store 0x4560ca hit
+< load 0x6f002 hit 6620
+< store 0x1b2003 hit
+< load 0xf824c9 hit 7f29
+< load 0x6f0c8 hit 00
+< store 0x6f203 hit
+< load 0x1800 hit 80
+< load 0x6f4cb hit 1a
+< load 0x7ce465 hit 99
+< store 0xff86c9 hit
+< load 0xffea65 hit 581e
+< store 0x456202 hit
+< store 0xc26c67 hit
+< store 0xf826cb hit
+< load 0xf83467 hit 1c64
 ---
 > store 0x8ae002 miss
 > replacement 0x800 clean
@@ -270514,39 +270546,7 @@
 > replacement 0x6eec0 clean
 > load 0xf83467 miss replacement 0x6f460 dirty
 > 1c64
-93625,93659c178539,178544
-< load 0xfff6cb hit a642410d
-< load 0x1a64 hit 0144e0fe
-< store 0x1b3264 hit
-< load 0x4566ca hit 717f
-< load 0xb1c65 hit c363
-< load 0xff9403 hit 16760648b9fb48ec
-< load 0x201 hit d4
-< load 0xff9067 hit a88b771c
-< store 0xff9e64 hit
-< store 0xf82e65 hit
-< load 0x7ce064 hit ab
-< load 0xf82a64 hit 8828c7739a5d37eb
-< load 0xf83267 hit 6b
-< load 0xc26264 hit e03765a47bbca467
-< load 0x456ec9 hit 360a
-< load 0xf83a67 hit f06651c2
-< store 0x4560ca hit
-< load 0x6f002 hit 6620
-< store 0x1b2003 hit
-< load 0xf824c9 hit 7f29
-< load 0x6f0c8 hit 00
-< store 0x6f203 hit
-< load 0x1800 hit 80
-< load 0x6f4cb hit 1a
-< load 0x7ce465 hit 99
-< store 0xff86c9 hit
-< load 0xffea65 hit 581e
-< store 0x456202 hit
-< store 0xc26c67 hit
-< store 0xf826cb hit
-< load 0xf83467 hit 1c64
-< store 0xc272cb hit
+93657,93659c178539,178544
 < store 0x16c8 hit
 < store 0xb0c02 hit
 < store 0x1b2c03 hit

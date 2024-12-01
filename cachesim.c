@@ -159,8 +159,7 @@ int main(int argc, char *argv[]) {
     }
 
     // Cleanup
-    freeCache(cache);
-    free(memory);
+
 
     return EXIT_SUCCESS;
 }
@@ -197,17 +196,7 @@ void initializeCache(int cacheSize, int associativity, int blockSize, Cache **ca
     }
 }
 
-void freeCache (Cache *cache)
-{
-    for (int i = 0; i < cache->numSets; i++) {
-        for (int j = 0; j < cache->associativity; j++) {
-            free(cache->sets[i].blocks[j].data); // Free block data
-        }
-        free(cache->sets[i].blocks); // Free blocks in set
-    }
-    free(cache->sets); // Free sets array
-    free(cache);       // Free cache struct
-}
+
 
 byte* initializeMemory(int addressSpaceSize)
 {

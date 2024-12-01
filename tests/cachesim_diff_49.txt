@@ -1989,8 +1989,10 @@
 > 9684ea00
 922d1230
 < replacement 0xa600 dirty
-924c1232,1238
+924,926c1232,1238
 < load 0x80cb hit 00
+< load 0xa866 hit 00
+< load 0x2a66 hit 150c3bc0
 ---
 > replacement 0x8600 clean
 > load 0x80cb miss replacement 0x84c0 dirty
@@ -1999,9 +2001,7 @@
 > 00
 > load 0x2a66 miss replacement 0xa260 dirty
 > 150c3bc0
-926,931c1240,1245
-< load 0x2a66 hit 150c3bc0
-< load 0xa866 hit 00
+928,931c1240,1245
 < store 0x812f hit
 < load 0x2865 hit 0000
 < replacement 0x6400 dirty
@@ -2241,7 +2241,17 @@
 ---
 > load 0xa466 miss replacement 0x460 dirty
 > 0000000000000000
-1030a1380,1391
+1031,1039c1380,1391
+< load 0x492f hit 99a9
+< replacement 0x200 clean
+< load 0xa201 miss b8e2
+< load 0x666 hit eab83ea139000000
+< replacement 0x0 dirty
+< load 0x2064 miss cd7d151e00000000
+< replacement 0x8200 clean
+< load 0x2265 miss 00
+< store 0x8a67 hit
+---
 > load 0x492f miss replacement 0x2520 clean
 > 99a9
 > load 0xa201 miss replacement 0xa00 clean
@@ -2254,16 +2264,6 @@
 > 00
 > store 0x8a67 miss
 > replacement 0x4a60 clean
-1032,1040d1392
-< replacement 0x200 clean
-< load 0xa201 miss b8e2
-< load 0x666 hit eab83ea139000000
-< replacement 0x0 dirty
-< load 0x2064 miss cd7d151e00000000
-< replacement 0x8200 clean
-< load 0x2265 miss 00
-< store 0x8a67 hit
-< load 0x492f hit 99a9
 1043,1048c1395,1402
 < store 0x4a02 hit
 < store 0x612c hit
@@ -2787,11 +2787,15 @@
 > 0000
 > load 0x452d miss replacement 0x2520 dirty
 > ff
-1278,1281c1709,1722
+1278,1285c1709,1722
 < store 0x8003 hit
 < replacement 0x4a00 dirty
 < load 0x8aca miss 09d172d5
 < store 0x6b2f hit
+< store 0x60c9 hit
+< load 0xaac8 hit ee00a4ff
+< load 0x2a64 hit 3221150c
+< store 0x2a00 hit
 ---
 > store 0x8003 miss
 > replacement 0xa000 clean
@@ -2807,11 +2811,7 @@
 > 3221150c
 > store 0x2a00 miss
 > replacement 0x8200 clean
-1283,1287c1724,1725
-< load 0xaac8 hit ee00a4ff
-< load 0x2a64 hit 3221150c
-< store 0x2a00 hit
-< store 0x60c9 hit
+1287c1724,1725
 < load 0x26c9 hit 0000000000000000
 ---
 > load 0x26c9 miss replacement 0xa6c0 clean

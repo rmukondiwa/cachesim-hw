@@ -1477,14 +1477,14 @@
 ---
 > store 0x603 miss
 > replacement 0x200 clean
-712a1075,1078
+713,714c1075,1078
+< load 0xa866 hit 00
+< load 0x2a66 hit 150c3bc0
+---
 > load 0xa866 miss replacement 0x8860 dirty
 > 00
 > load 0x2a66 miss replacement 0x8260 dirty
 > 150c3bc0
-714,715d1079
-< load 0x2a66 hit 150c3bc0
-< load 0xa866 hit 00
 717,718c1081,1084
 < load 0x2865 hit 0000
 < load 0x24c9 hit 28fddd08b1e4308d
