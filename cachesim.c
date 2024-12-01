@@ -9,7 +9,7 @@
 // we define a new "byte" type, which internally is just an (unsigned) char.
 typedef unsigned char byte;
 
-// Struct describing an access from the trace file. Returned by `traceNextAccess`.
+// Struct describing an access from the trace file. Returned by traceNextAccess.
 typedef struct {
     bool isStore;
     int address;
@@ -35,11 +35,11 @@ typedef struct {
     int associativity;
 } Cache;
 
-// The trace file being read. Set by `traceInit`.
+// The trace file being read. Set by traceInit.
 FILE * traceFile = NULL;
 
 // The last line read from the trace file. Shouldn't need to access directly,
-// this is used internally by `traceFinished` and `traceNextAccess`.
+// this is used internally by traceFinished and traceNextAccess.
 char traceLineBuffer[64] = {0};
 
 CacheBlock** cache = NULL;
@@ -63,7 +63,7 @@ int log2(int n);
 int extractBits(int value, int start, int count);
 
 /**
- * Opens a trace file, given its name. Must be called before `traceNextAccess`,
+ * Opens a trace file, given its name. Must be called before traceNextAccess,
  * which will begin reading from this file.
  * @param filename: the name of the trace file to open
  */
@@ -82,18 +82,18 @@ void traceInit(char * filename) {
  * @return true if the trace file is complete, false if there's more to read.
  */
 bool traceFinished() {
-    assert(traceFile != NULL); // Must have initialized the file with `traceInit`
+    assert(traceFile != NULL); // Must have initialized the file with traceInit
     if (traceLineBuffer[0]) {
         // If there's a line buffered, it can be read.
         return false;
     }
-    // Otherwise, read a new line into the buffer, and return `true` if the read fails.
+    // Otherwise, read a new line into the buffer, and return true if the read fails.
     return fgets(traceLineBuffer, 64, traceFile) == NULL;
 }
 
 /**
- * Read the next access in the trace. Errors if `traceFinished() == true`.
- * @return The access as a `cacheAccess` struct.
+ * Read the next access in the trace. Errors if traceFinished() == true.
+ * @return The access as a cacheAccess struct.
  */
 cacheAccess traceNextAccess() {
     // Error if the trace is finished. This will also populate the line buffer,
@@ -124,7 +124,7 @@ cacheAccess traceNextAccess() {
     return result;
 }
 
-// Your code goes here, including an `int main` method.
+// Your code goes here, including an int main method.
 
 int main(int argc, char *argv[]) {
     if (argc != 5)
@@ -243,6 +243,8 @@ void processLoad (Cache *cache, byte *memory, int address, int accessSize)
 // Find the block in the cache
     block = findCacheBlock(cache, address, blockSize);
 
+    char replacementMessage[64] = ""; // Buffer for replacement message
+
     if (block) {
         // Cache hit
         printf("load 0x%x hit ", address);
@@ -268,6 +270,10 @@ void processLoad (Cache *cache, byte *memory, int address, int accessSize)
             printf("%02x", result[i]);
         }
         printf("\n");
+        // Print the replacement message after loaded data
+        if (replacementMessage[0] != '\0') {
+            printf("%s\n", replacementMessage);
+        }
     }
 }
 
@@ -287,6 +293,8 @@ void processStore(Cache *cache, byte *memory, int address, int accessSize, byte 
     // Find the block in the cache
     CacheBlock *block = findCacheBlock(cache, address, blockSize);
 
+    char replacementMessage[64] = ""; // Buffer for replacement message
+
     if (block) {
         // Cache hit
         printf("store 0x%x hit\n", address);
@@ -303,6 +311,11 @@ void processStore(Cache *cache, byte *memory, int address, int accessSize, byte 
 
         // Update cache (load new block and write data)
         updateCache(cache, memory, address, blockSize, data, accessSize, true);
+
+        // Print the replacement message after cache update
+        if (replacementMessage[0] != '\0') {
+            printf("%s\n", replacementMessage);
+        }
     }
 }
 
@@ -354,10 +367,8 @@ CacheBlock* evictCacheBlock(Cache *cache, byte *memory, int setIndex, int blockS
     }
 
     // Update FIFO index
-    set->fifoI += 1;
-    if (set->fifoI >= cache->associativity) {
-        set->fifoI = 0;
-    }
+    set->fifoI = (set->fifoI + 1 < cache->associativity) ? set->fifoI + 1 : 0;
+
     // Return the evicted block for reuse
     return evictBlock;
 }
