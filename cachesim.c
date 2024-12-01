@@ -54,6 +54,7 @@ void initializeCache(int cacheSizeKB, int associativity, int blockSize, Cache **
 void freeCache(Cache *cache);
 typedef unsigned char byte;
 byte* initializeMemory(int addressSpaceSize);
+void processLoad (Cache *cache, byte *memory, int address, int accessSize);
 
 
 /**
@@ -124,18 +125,22 @@ int main() {
     int addressSpaceSize = 16 * 1024 * 1024; // 16 MB address space
     byte* memory = (byte*)initializeMemory(addressSpaceSize);
 
-    // Check that memory is initialized to zero
-    for (int i = 0; i < 100; i++) { // Test first 100 bytes
-        if (memory[i] != 0) {
-            printf("Memory initialization failed at index %d\n", i);
-            free(memory);
-            return 1;
-        }
-    }
-    printf("Memory successfully initialized to zero.\n");
+    int cacheSizeKB = 16; // 16 KB cache
+    int associativity = 4;
+    int blockSize = 32;
+    
+    Cache *cache = NULL;
+    initializeCache(cacheSizeKB, associativity, blockSize, &cache);
+
+    // Example loads
+    processLoad(cache, memory, 0x1234, 4); // Miss, loads from memory
+    processLoad(cache, memory, 0x1234, 4); // Hit, retrieves from cache
+    processLoad(cache, memory, 0x5678, 8); // Miss, loads from memory
 
     // Clean up
+    freeCache(cache);
     free(memory);
+
     return 0;
 }
 
@@ -197,4 +202,69 @@ byte* initializeMemory(int addressSpaceSize)
     memset(memory, 0, addressSpaceSize);
 
     return memory;
+}
+
+void processLoad (Cache *cache, byte *memory, int address, int accessSize)
+{
+    int blockSize = 32;
+    int numSets = cache->numSets;
+
+    //Decompose address
+    int blockOffset = address & (blockSize - 1);
+    int setIndex = (address / blockSize) & (numSets - 1);
+    int tag = address / (blockSize * numSets);
+
+    CacheSet *set = &cache->sets[setIndex];
+    CacheBlock *block = NULL;
+
+    // Check for a cache hit
+    for (int i = 0; i < cache->associativity; i++) {
+        if (set->blocks[i].valid && set->blocks[i].tag == tag) {
+            block = &set->blocks[i];
+            printf("load 0x%x hit\n", address);
+            break;
+        }
+    }
+
+    // Cache miss handling
+    if (!block) {
+        printf("load 0x%x miss\n", address);
+
+        // Find a block to evict using FIFO
+        int evictIndex = set->fifoI;
+        CacheBlock *evictBlock = &set->blocks[evictIndex];
+
+        // Write back if dirty
+        if (evictBlock->valid && evictBlock->dirty) {
+            int evictAddress = (evictBlock->tag * numSets + setIndex) * blockSize;
+            memcpy(&memory[evictAddress], evictBlock->data, blockSize);
+            printf("replacement 0x%x dirty\n", evictAddress);
+        } else if (evictBlock->valid) {
+            int evictAddress = (evictBlock->tag * numSets + setIndex) * blockSize;
+            printf("replacement 0x%x clean\n", evictAddress);
+        }
+
+        // Load new block from memory
+        evictBlock->valid = true;
+        evictBlock->dirty = false;
+        evictBlock->tag = tag;
+        memcpy(evictBlock->data, &memory[address - blockOffset], blockSize);
+
+        // Update FIFO index
+        set->fifoI = (set->fifoI + 1) % cache->associativity;
+
+        // Use the new block
+        block = evictBlock;
+    }
+
+    // Extract requested data
+    byte result[8] = {0};
+    memcpy(result, block->data + blockOffset, accessSize);
+
+    // Print loaded value
+    printf("loaded value: ");
+    for (int i = 0; i < accessSize; i++) {
+        printf("%02x", result[i]);
+    }
+    printf("\n");
 }
