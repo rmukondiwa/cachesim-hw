@@ -1,41 +1,57 @@
-14c14
+5a6
+> replacement 0x2880 dirty
+6a8
+> replacement 0x2080 dirty
+8a11
+> replacement 0x1880 dirty
+12a16
+> replacement 0x1080 dirty
+14c18
 < store 0x840 hit
 ---
 > store 0x840 miss
-16c16,17
+16c20,21
 < store 0x800 hit
 ---
 > store 0x800 miss
-> replacement 0x2880 dirty
-18c19
+> replacement 0x880 dirty
+18c23,24
 < store 0x40 hit
 ---
 > store 0x40 miss
-20c21,22
+> replacement 0x1140 dirty
+20c26,27
 < store 0x0 hit
 ---
 > store 0x0 miss
-> replacement 0x2080 dirty
-47,48c49,52
-< load 0x2098 hit 02
-< load 0x2899 hit 01
----
-> load 0x2098 miss replacement 0x1880 dirty
-> 02
-> load 0x2899 miss replacement 0x1080 dirty
-> 01
-51c55,56
+> replacement 0x80 dirty
+39c46
 < load 0x108c hit 0a
 ---
-> load 0x108c miss replacement 0x880 dirty
-> 0a
-56c61,62
+> load 0x108c miss 0a
+42,44c49,52
+< load 0x114f hit 07
+< load 0x94 hit 06
 < load 0x895 hit 05
 ---
-> load 0x895 miss replacement 0x80 dirty
-> 05
-58c64,65
+> load 0x114f miss 07
+> load 0x94 miss 06
+> replacement 0x1100 dirty
+> load 0x895 miss 05
+46,49c54,59
 < load 0x1897 hit 03
+< load 0x2098 hit 02
+< load 0x2899 hit 01
+< load 0x100a hit 0c
 ---
-> load 0x1897 miss replacement 0x1100 dirty
-> 03
+> load 0x1897 miss 03
+> replacement 0x1000 dirty
+> load 0x2098 miss 02
+> load 0x2899 miss 01
+> replacement 0x800 dirty
+> load 0x100a miss 0c
+53c63,64
+< load 0x110e hit 08
+---
+> load 0x110e miss 08
+> replacement 0x0 dirty

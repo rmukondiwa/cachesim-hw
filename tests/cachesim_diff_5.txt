@@ -1,10 +1,16 @@
-12d11
-< replacement 0x0 dirty
-13a13
+5c5,6
+< load 0x1 hit 03
+---
 > replacement 0x0 dirty
-15,16c15,16
+> load 0x1 miss 03
+10a12
+> replacement 0x800 dirty
+12d13
+< replacement 0x0 dirty
+13a15
+> replacement 0x1000 dirty
+15,16c17
 < replacement 0x800 dirty
 < load 0x0 miss 03
 ---
-> load 0x0 miss replacement 0x800 dirty
-> 03
+> load 0x0 hit 03

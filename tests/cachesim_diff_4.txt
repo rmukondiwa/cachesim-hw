@@ -1,30 +1,25 @@
-4d3
+10d9
+< replacement 0x1000 dirty
+12c11
 < replacement 0x0 dirty
-6,7c5,7
-< replacement 0x800 dirty
-< load 0x1 miss 03
+---
+> replacement 0x1000 dirty
+14c13
+< replacement 0x800 clean
 ---
 > replacement 0x0 dirty
-> load 0x1 miss replacement 0x800 dirty
-> 03
-10,18c10,17
-< replacement 0x1000 dirty
-< load 0x801 miss 0700
-< replacement 0x0 dirty
-< load 0x1001 miss 0a0a
-< replacement 0x800 clean
-< load 0x1800 miss 00
+16c15
 < replacement 0x1000 clean
-< load 0x0 miss 03
+---
+> replacement 0x800 clean
+18c17
 < replacement 0x1800 clean
 ---
-> load 0x801 miss replacement 0x1000 dirty
-> 0700
-> load 0x1001 miss replacement 0x0 dirty
-> 0a0a
-> load 0x1800 miss replacement 0x800 clean
-> 00
-> load 0x0 miss replacement 0x1000 clean
-> 03
+> replacement 0x1000 clean
 19a19
+> replacement 0x0 clean
+21c21,22
+< load 0x0 hit 03
+---
+> load 0x0 miss 03
 > replacement 0x1800 clean
