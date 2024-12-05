@@ -1,4 +1,0 @@
-9c9
-< store 0x10 miss
----
-> store 0x10 hit

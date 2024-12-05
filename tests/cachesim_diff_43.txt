@@ -1,118 +1,96 @@
-30a31
-> replacement 0x0 dirty
-32a34
-> replacement 0x400 dirty
-34a37
-> replacement 0x800 dirty
-36a40
-> replacement 0xc00 dirty
-38,44c42,51
-< load 0x0 hit c9
-< load 0x400 hit 11
-< load 0x800 hit 31
-< load 0xc00 hit a4
-< load 0x1000 hit 5a
-< load 0x1400 hit 6f
-< load 0x1800 hit 3a
----
-> load 0x0 miss c9
-> load 0x400 miss 11
-> replacement 0x1000 dirty
-> load 0x800 miss 31
-> load 0xc00 miss a4
-> replacement 0x1400 dirty
-> load 0x1000 miss 5a
-> load 0x1400 miss 6f
-> replacement 0x1800 dirty
-> load 0x1800 miss 3a
-62d68
+62d61
 < replacement 0x0 dirty
-63a70
+63a63
 > replacement 0x0 dirty
-65d71
+65d64
 < replacement 0x400 dirty
-67d72
-< load 0x2400 hit cf
-68a74
-> load 0x2400 hit cf
-69a76
-> replacement 0x1000 dirty
-71d77
+66a66
+> replacement 0x400 dirty
+68d67
+< replacement 0x800 dirty
+69a69
+> replacement 0x800 dirty
+71d70
 < replacement 0xc00 dirty
-72a79
-> replacement 0x1800 dirty
-74d80
+72a72
+> replacement 0xc00 dirty
+74d73
 < replacement 0x1000 dirty
-75a82
-> replacement 0x2000 dirty
-77d83
+75a75
+> replacement 0x1000 dirty
+77d76
 < replacement 0x1400 dirty
-78a85
-> replacement 0x2400 dirty
-80d86
+78a78
+> replacement 0x1400 dirty
+80d79
 < replacement 0x1800 dirty
-81a88
-> replacement 0x2800 dirty
-83d89
+81a81
+> replacement 0x1800 dirty
+83d82
 < replacement 0x1c00 dirty
-84a91
-> replacement 0x2c00 dirty
-86d92
+84a84
+> replacement 0x1c00 dirty
+86d85
 < replacement 0x2000 dirty
-88,90c94,95
+88c87
 < replacement 0x2400 dirty
-< load 0x400 miss b0
+---
+> replacement 0x2000 dirty
+90c89
 < replacement 0x2800 dirty
 ---
-> replacement 0x1c00 dirty
-> load 0x400 hit b0
-92,93d96
+> replacement 0x2400 dirty
+92c91
 < replacement 0x2c00 dirty
-< load 0xc00 miss 91
-94a98
-> load 0xc00 hit 91
-96,98c100,101
+---
+> replacement 0x2800 dirty
+94c93
+< replacement 0x3000 dirty
+---
+> replacement 0x2c00 dirty
+96c95
 < replacement 0x3400 dirty
-< load 0x1400 miss 8e
+---
+> replacement 0x3000 dirty
+98c97
 < replacement 0x3800 dirty
 ---
-> replacement 0x400 dirty
-> load 0x1400 hit 8e
-100c103
+> replacement 0x3400 dirty
+100c99
 < replacement 0x3c00 dirty
 ---
-> replacement 0x3400 dirty
-102c105
+> replacement 0x3800 dirty
+102c101
 < replacement 0x0 clean
 ---
-> replacement 0xc00 dirty
-104c107
+> replacement 0x3c00 dirty
+104c103
 < replacement 0x400 clean
 ---
-> replacement 0x3800 dirty
-106c109
+> replacement 0x0 clean
+106c105
 < replacement 0x800 clean
 ---
-> replacement 0x1400 dirty
-108c111
+> replacement 0x400 clean
+108c107
 < replacement 0xc00 clean
 ---
-> replacement 0x3c00 dirty
-110c113
+> replacement 0x800 clean
+110c109
 < replacement 0x1000 clean
 ---
-> replacement 0x0 clean
-112c115
+> replacement 0xc00 clean
+112c111
 < replacement 0x1400 clean
 ---
-> replacement 0x800 clean
-114c117
+> replacement 0x1000 clean
+114c113
 < replacement 0x1800 clean
 ---
-> replacement 0x1000 clean
-116c119
+> replacement 0x1400 clean
+116c115
 < replacement 0x1c00 clean
 ---
 > replacement 0x1800 clean
-117a121
+117a117
 > replacement 0x1c00 clean

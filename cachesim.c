@@ -10,7 +10,6 @@
 // we define a new "byte" type, which internally is just an (unsigned) char.
 typedef unsigned char byte;
 
-
 // Struct describing an access from the trace file. Returned by traceNextAccess.
 typedef struct {
    bool isStore;
@@ -38,6 +37,7 @@ typedef struct {
    CacheSet *sets;
    int numSets;
    int associativity;
+   int blockSize;
 } Cache;
 
 
@@ -50,7 +50,7 @@ FILE * traceFile = NULL;
 char traceLineBuffer[64] = {0};
 
 
-CacheBlock** cache = NULL;
+//CacheBlock** cache = NULL;
 int* fifoCounters = NULL;
 int blockSize = 0;
 int numSets = 0;
@@ -61,7 +61,6 @@ byte memory[1 << 24] = {0}; //16MB memory
 //Functions
 void initializeCache(int cacheSizeKB, int associativity, int blockSize, Cache **cache);
 void freeCache(Cache *cache);
-typedef unsigned char byte;
 byte* initializeMemory(int addressSpaceSize);
 void processLoad (Cache *cache, byte *memory, int address, int accessSize);
 void processStore(Cache *cache, byte *memory, int address, int accessSize, byte *data);
@@ -141,8 +140,6 @@ cacheAccess traceNextAccess() {
 
 
 // Your code goes here, including an int main method.
-
-
 int main(int argc, char *argv[]) {
    if (argc != 5)
    {
@@ -179,13 +176,6 @@ int main(int argc, char *argv[]) {
            processLoad(cache, memory, access.address, access.accessSize);
        }
    }
-
-
-   // Cleanup
-
-
-
-
    return EXIT_SUCCESS;
 }
 
@@ -202,6 +192,8 @@ void initializeCache(int cacheSize, int associativity, int blockSize, Cache **ca
    *cache = (Cache *)malloc(sizeof(Cache));
    (*cache)->numSets = numSets;
    (*cache)->associativity = associativity;
+   (*cache)->blockSize = blockSize; // Set blockSize
+
 
 
    //Allocating memory for sets
@@ -252,7 +244,7 @@ byte* initializeMemory(int addressSpaceSize)
 
 void processLoad (Cache *cache, byte *memory, int address, int accessSize)
 {
-   int blockSize = 32;
+   int blockSize = cache->blockSize;
    int numSets = cache->numSets;
 
 
@@ -313,7 +305,7 @@ void processLoad (Cache *cache, byte *memory, int address, int accessSize)
 
 void processStore(Cache *cache, byte *memory, int address, int accessSize, byte *data)
 {
-   int blockSize = 32; // Example, replace with actual value
+   int blockSize = cache->blockSize; // Example, replace with actual value
    int numSets = cache->numSets;
 
 
@@ -340,7 +332,7 @@ void processStore(Cache *cache, byte *memory, int address, int accessSize, byte 
 
 
        // Update block data
-       int blockOffset = address & (blockSize - 1);
+      int blockOffset = address & (blockSize - 1);
        memcpy(block->data + blockOffset, data, accessSize);
 
 
@@ -349,17 +341,16 @@ void processStore(Cache *cache, byte *memory, int address, int accessSize, byte 
    } else {
        // Cache miss
        printf("store 0x%x miss\n", address);
-       CacheBlock *newBlock = evictCacheBlock(cache, memory, setIndex, blockSize, replacementMessage);
-
+       //CacheBlock *newBlock = evictCacheBlock(cache, memory, setIndex, blockSize, replacementMessage);
 
        // Update cache (load new block and write data)
        updateCache(cache, memory, address, blockSize, data, accessSize, true, replacementMessage);
 
 
        // Print the replacement message after cache update
-       if (replacementMessage[0] != '\0') {
-           printf("%s\n", replacementMessage);
-       }
+        if (replacementMessage[0] != '\0') {
+            printf("%s\n", replacementMessage);
+        }
    }
 }
 

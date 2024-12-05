@@ -1,2796 +1,1204 @@
-10c10
-< store 0x8000 hit
----
-> store 0x8000 miss
-12a13
-> replacement 0x800 clean
-17a19
-> replacement 0x8000 dirty
-24d25
+24d23
 < replacement 0x0 dirty
-26c27
+26c25
 < replacement 0x8000 dirty
 ---
-> replacement 0xc0 dirty
-27a29
-> replacement 0xa800 clean
-29,30c31,34
-< load 0x82c8 hit 00
-< store 0xa2cb hit
----
-> load 0x82c8 miss 00
-> replacement 0xaac0 clean
-> store 0xa2cb miss
-> replacement 0x2c0 dirty
-32a37
-> replacement 0x6600 clean
-34a40
-> replacement 0xa000 dirty
-35a42
-> replacement 0x4120 clean
-37d43
+> replacement 0x0 dirty
+27a27
+> replacement 0x8000 dirty
+37d36
 < replacement 0x6000 dirty
-42,44c48,54
-< load 0x28c8 hit 00
-< store 0x2ca hit
-< store 0x2466 hit
----
-> replacement 0x6400 dirty
-> load 0x28c8 miss 00
-> replacement 0x60c0 dirty
-> store 0x2ca miss
-> replacement 0x82c0 clean
-> store 0x2466 miss
-> replacement 0x2860 clean
-47,48c57,58
-< load 0x24cb hit 00000000
+38a38
+> replacement 0x6000 dirty
+48d47
 < replacement 0xa000 dirty
----
-> load 0x24cb miss 00000000
-> replacement 0x4c0 clean
-49a60
-> replacement 0x0 clean
-52,53c63,66
-< store 0xaa65 hit
-< load 0x64c9 hit 00
----
-> replacement 0x520 clean
-> store 0xaa65 miss
-> load 0x64c9 miss 00
-> replacement 0x20c0 clean
-54a68
-> replacement 0x4320 dirty
-55a70
-> replacement 0xa120 dirty
-57,58c72,74
-< load 0x4465 hit 0000
-< load 0x6400 hit 00
----
-> load 0x4465 miss 0000
-> load 0x6400 miss 00
-> replacement 0x2400 clean
-60c76
+49a49
+> replacement 0xa000 dirty
+60d59
 < replacement 0x8200 dirty
----
-> replacement 0x8260 dirty
-61a78
-> replacement 0xa2c0 dirty
-63,65c80,85
-< load 0x6ca hit 00
-< load 0x866 hit 0000000000000000
-< load 0x6200 hit 0000000000000000
----
-> load 0x6ca miss 00
-> replacement 0x22c0 dirty
-> load 0x866 miss 0000000000000000
-> replacement 0x4860 dirty
-> load 0x6200 miss 0000000000000000
-> replacement 0x600 clean
-67,68c87,91
-< load 0x4865 hit 0000b34f00000000
-< load 0xa2cb hit 5e
----
-> replacement 0x2520 dirty
-> load 0x4865 miss 0000b34f00000000
-> replacement 0x8060 dirty
-> load 0xa2cb miss 5e
-> replacement 0x2c0 dirty
-70,73c93,98
-< load 0x2001 hit 00
-< load 0x2203 hit 00000000
-< store 0x4ac8 hit
+61a61
+> replacement 0x8200 dirty
+73d72
 < replacement 0xa200 dirty
----
-> replacement 0x720 clean
-> load 0x2001 miss 00
-> load 0x2203 miss 00000000
-> replacement 0x4600 dirty
-> store 0x4ac8 miss
-> replacement 0x62c0 dirty
-76c101
+74a74
+> replacement 0xa200 dirty
+76d75
 < replacement 0xa800 clean
----
-> replacement 0xa2c0 clean
-78c103
+78c77
 < replacement 0x500 clean
 ---
-> replacement 0x28c0 clean
-80,81c105,107
-< load 0x265 hit 0000000000000000
+> replacement 0xa800 clean
+79a79
+> replacement 0x500 clean
+81d80
 < replacement 0x6600 clean
----
-> replacement 0x6920 dirty
-> load 0x265 miss 0000000000000000
-> replacement 0xaa60 dirty
-82a109
-> replacement 0x4a00 dirty
-87,88c114,116
-< load 0x2402 hit 00
+82a82
+> replacement 0x6600 clean
+88d87
 < replacement 0x400 clean
----
-> replacement 0x2660 dirty
-> load 0x2402 miss 00
-> replacement 0x4400 dirty
-90,91c118,120
-< store 0x3 hit
+89a89
+> replacement 0x400 clean
+91d90
 < replacement 0xaa00 dirty
----
-> replacement 0x4460 clean
-> store 0x3 miss
-> replacement 0x6400 clean
-92a122
-> replacement 0x4ac0 dirty
-94,95c124,128
-< store 0x72d hit
-< load 0x2864 hit 00
----
-> replacement 0xab20 clean
-> store 0x72d miss
-> replacement 0x320 clean
-> load 0x2864 miss 00
-> replacement 0x860 clean
-97c130
+92a92
+> replacement 0xaa00 dirty
+97d96
 < replacement 0x600 clean
----
-> replacement 0xa520 clean
-99,100c132,134
-< load 0x26c9 hit 0000000000000000
+98a98
+> replacement 0x600 clean
+100d99
 < replacement 0x4a00 dirty
----
-> replacement 0x4260 clean
-> load 0x26c9 miss 0000000000000000
-> replacement 0x6c0 clean
-101a136
-> replacement 0x8ac0 dirty
-103,104c138,140
-< load 0x32e hit 0000000000000000
+101a101
+> replacement 0x4a00 dirty
+104d103
 < replacement 0x2000 clean
----
-> replacement 0x8b20 dirty
-> load 0x32e miss 0000000000000000
-> replacement 0xa720 dirty
-105a142
-> replacement 0x4860 clean
-108c145,146
-< load 0x6464 hit 00
----
-> load 0x6464 miss 00
-> replacement 0x2460 dirty
-111,112c149,150
-< load 0x62c8 hit b702
-< replacement 0x8a00 dirty
----
-> replacement 0x720 dirty
-> load 0x62c8 miss b702
-114,116c152,156
-< load 0x4401 hit 16
-< store 0x60ca hit
-< replacement 0x0 dirty
----
-> replacement 0x26c0 clean
-> load 0x4401 miss 16
+105a105
 > replacement 0x2000 clean
-> store 0x60ca miss
-> replacement 0x64c0 clean
-117a158
-> replacement 0x8460 dirty
-119,121c160
+112d111
+< replacement 0x8a00 dirty
+113a113
+> replacement 0x8a00 dirty
+116d115
+< replacement 0x0 dirty
+117a117
+> replacement 0x0 dirty
+119d118
 < replacement 0x4000 clean
-< load 0x1 miss 0000bc65
+121c120
 < replacement 0x200 dirty
 ---
-> load 0x1 hit 0000bc65
-122a162
-> replacement 0xaac0 clean
-124c164
+> replacement 0x4000 clean
+122a122
+> replacement 0x200 dirty
+124d123
 < replacement 0x800 clean
----
-> replacement 0x8120 dirty
-126c166,168
-< store 0xaac8 hit
----
-> replacement 0x2400 clean
-> store 0xaac8 miss
-> replacement 0x2ac0 dirty
-130,131c172,175
-< store 0x8401 hit
-< load 0x8003 hit 00000000
----
-> store 0x8401 miss
-> replacement 0x0 dirty
-> load 0x8003 miss 00000000
-> replacement 0x4400 clean
-133d176
+125a125
+> replacement 0x800 clean
+133d132
 < replacement 0x6400 dirty
-134a178
-> replacement 0x2860 clean
-138,139c182,183
-< load 0x2ac9 hit 22
+134a134
+> replacement 0x6400 dirty
+139d138
 < replacement 0x2200 dirty
----
-> load 0x2ac9 miss 22
-> replacement 0x4ac0 dirty
-141c185,187
-< load 0xa264 hit 00000000
----
-> replacement 0xa2c0 clean
-> load 0xa264 miss 00000000
-> replacement 0x260 clean
-143d188
+140a140
+> replacement 0x2200 dirty
+143d142
 < replacement 0x6200 dirty
-144a190
+144a144
 > replacement 0x6200 dirty
-146,148c192,196
-< store 0xa72d hit
-< store 0x264 hit
+148d147
 < replacement 0x6000 dirty
----
-> replacement 0x2b20 dirty
-> store 0xa72d miss
-> replacement 0x320 clean
-> store 0x264 miss
-> replacement 0x6a60 dirty
-150c198,200
-< load 0x692c hit e0cd3314
----
-> replacement 0x8060 clean
-> load 0x692c miss e0cd3314
-> replacement 0x4520 dirty
-152c202,203
-< load 0x26ca hit 0000000000000000
----
-> load 0x26ca miss 0000000000000000
-> replacement 0x62c0 clean
-154c205,206
-< load 0x2a67 hit 00000000
----
-> load 0x2a67 miss 00000000
-> replacement 0xa660 clean
-156,157c208,211
-< load 0x8b2f hit a0
-< load 0x88c9 hit 0000000000000000
----
-> load 0x8b2f miss a0
-> replacement 0x4b20 dirty
-> load 0x88c9 miss 0000000000000000
-> replacement 0x40c0 dirty
-159,161c213,216
-< load 0x80cb hit 00
-< load 0x44ca hit 0000
+149a149
+> replacement 0x6000 dirty
+161d160
 < replacement 0x2500 dirty
----
-> load 0x80cb miss 00
-> replacement 0x68c0 dirty
-> load 0x44ca miss 0000
-> replacement 0x24c0 clean
-163c218
+163c162
 < replacement 0x4600 dirty
 ---
-> replacement 0x8520 dirty
-165,171c220,229
-< load 0x84c9 hit 00
-< load 0xa0c8 hit 0000
+> replacement 0x2500 dirty
+164a164
+> replacement 0x4600 dirty
+167d166
 < replacement 0x8000 clean
-< store 0x6000 miss
-< load 0x4a66 hit 0000
-< store 0x32e hit
+168a168
+> replacement 0x8000 clean
+171d170
 < replacement 0xa000 clean
----
-> replacement 0xaac0 dirty
-> load 0x84c9 miss 00
-> replacement 0x60c0 dirty
-> load 0xa0c8 miss 0000
-> replacement 0x88c0 clean
-> store 0x6000 hit
-> load 0x4a66 miss 0000
-> replacement 0xa260 clean
-> store 0x32e miss
-> replacement 0x2720 dirty
-173,174c231,233
-< store 0x4a02 hit
+172a172
+> replacement 0xa000 clean
+174d173
 < replacement 0x2800 clean
----
-> replacement 0x80c0 clean
-> store 0x4a02 miss
-> replacement 0xa200 dirty
-175a235
-> replacement 0x84c0 clean
-176a237
-> replacement 0x2920 dirty
-178c239
+175a175
+> replacement 0x2800 clean
+178d177
 < replacement 0x0 clean
----
-> replacement 0xa720 dirty
-180c241
+180c179
 < replacement 0x6a00 dirty
 ---
-> replacement 0x6460 clean
-182,183c243,244
-< load 0x2666 hit b5
+> replacement 0x0 clean
+181a181
+> replacement 0x6a00 dirty
+183d182
 < replacement 0x2600 dirty
----
-> replacement 0x200 clean
-> load 0x2666 miss b5
-184a246
-> replacement 0x260 dirty
-186c248,250
-< store 0x452f hit
----
-> replacement 0x8b20 clean
-> store 0x452f miss
-> replacement 0x6920 clean
-188,189c252,254
-< load 0x2cb hit c7
+184a184
+> replacement 0x2600 dirty
+189d188
 < replacement 0x4800 dirty
----
-> replacement 0x8920 clean
-> load 0x2cb miss c7
-> replacement 0x2ac0 clean
-191,192c256,258
-< load 0x6667 hit 00000000
+190a190
+> replacement 0x4800 dirty
+192d191
 < replacement 0x4300 dirty
----
-> replacement 0xa060 clean
-> load 0x6667 miss 00000000
-> replacement 0x2a60 clean
-194,195c260,262
-< load 0x272c hit 001b1bfeb8000000
+193a193
+> replacement 0x4300 dirty
+195d194
 < replacement 0x300 dirty
----
-> replacement 0x8720 dirty
-> load 0x272c miss 001b1bfeb8000000
-> replacement 0x320 dirty
-197,199c264,268
-< store 0x40cb hit
-< store 0x6067 hit
+196a196
+> replacement 0x300 dirty
+199d198
 < replacement 0xa300 clean
----
-> replacement 0x2320 clean
-> store 0x40cb miss
-> replacement 0x20c0 clean
-> store 0x6067 miss
-> replacement 0x4060 clean
-201,203c270,271
+201c200
 < replacement 0x4200 clean
-< store 0x2203 miss
+---
+> replacement 0xa300 clean
+203c202
 < replacement 0x2a00 dirty
 ---
-> replacement 0x6320 clean
-> store 0x2203 hit
-205,208c273,279
-< load 0x4b2d hit d5
-< store 0xaa02 hit
-< store 0x88c9 hit
+> replacement 0x4200 clean
+204a204
+> replacement 0x2a00 dirty
+208d207
 < replacement 0x8500 dirty
----
-> replacement 0x26c0 clean
-> load 0x4b2d miss d5
-> replacement 0x2720 clean
-> store 0xaa02 miss
-> replacement 0x4a00 dirty
-> store 0x88c9 miss
-> replacement 0x8c0 dirty
-210,213c281,284
+210c209
 < replacement 0x4000 dirty
-< load 0xa0ca miss 00
-< load 0x68ca hit 0000
-< replacement 0x2400 dirty
 ---
-> replacement 0x6120 clean
-> load 0xa0ca hit 00
-> load 0x68ca miss 0000
-> replacement 0xa0c0 clean
-215c286
+> replacement 0x8500 dirty
+211a211
+> replacement 0x4000 dirty
+213d212
+< replacement 0x2400 dirty
+215c214
 < replacement 0x8600 dirty
 ---
-> replacement 0x8800 clean
-217c288
+> replacement 0x2400 dirty
+217c216
 < replacement 0xa600 clean
----
-> replacement 0x2c0 clean
-219,220c290,292
-< store 0x80c9 hit
-< replacement 0x6600 clean
----
-> replacement 0xa00 dirty
-> store 0x80c9 miss
-> replacement 0x44c0 clean
-222c294
-< replacement 0xa200 clean
----
-> replacement 0x4a60 clean
-224c296
-< replacement 0xab00 clean
----
-> replacement 0x2660 clean
-226,227c298,300
-< store 0x8801 hit
-< replacement 0x4400 dirty
----
-> replacement 0xa320 clean
-> store 0x8801 miss
-> replacement 0x8400 dirty
-229,230c302,304
-< store 0x4ac9 hit
-< replacement 0x6900 dirty
----
-> replacement 0x6400 clean
-> store 0x4ac9 miss
-> replacement 0x6ac0 dirty
-231a306
-> replacement 0x4520 dirty
-233,234c308,309
-< load 0xa801 hit 00000000
-< replacement 0x2300 clean
----
-> load 0xa801 miss 00000000
-> replacement 0x6000 dirty
-236c311
-< replacement 0x4100 clean
----
-> replacement 0x8320 clean
-237a313
-> replacement 0x6520 clean
-241,244c317,322
-< load 0x8403 hit ed15
-< store 0x6465 hit
-< store 0x632c hit
-< replacement 0x8400 dirty
----
-> load 0x8403 miss ed15
-> replacement 0x8800 dirty
-> store 0x6465 miss
-> replacement 0xa860 clean
-> store 0x632c miss
-> replacement 0xb20 clean
-246,247c324,326
-< load 0xb2e hit 00000000
-< replacement 0x6800 dirty
----
-> replacement 0xa460 clean
-> load 0xb2e miss 00000000
-> replacement 0x4320 dirty
-249c328
-< replacement 0xaa00 dirty
----
-> replacement 0x400 dirty
-251c330
-< replacement 0x8200 clean
----
-> replacement 0x2200 dirty
-253c332
-< replacement 0x200 dirty
 ---
 > replacement 0x8600 dirty
-255,256c334,336
-< store 0x432d hit
-< replacement 0x6300 dirty
----
-> replacement 0x6660 clean
-> store 0x432d miss
-> replacement 0x4b20 clean
-258,259c338,340
-< store 0x4c8 hit
-< replacement 0x4a00 dirty
----
-> replacement 0xb20 clean
-> store 0x4c8 miss
-> replacement 0x68c0 clean
-261,263c342,346
-< store 0x44c8 hit
-< load 0x4403 hit 00
-< replacement 0xa400 clean
----
-> replacement 0x8660 clean
-> store 0x44c8 miss
-> replacement 0x80c0 dirty
-> load 0x4403 miss 00
-> replacement 0xa800 clean
-265,266c348,352
-< load 0x6a65 hit 82370000
-< load 0x6a03 hit 0000
----
-> replacement 0x4c0 dirty
-> load 0x6a65 miss 82370000
-> replacement 0x4260 clean
-> load 0x6a03 miss 0000
-> replacement 0x2600 dirty
-268,269c354
-< replacement 0x6400 dirty
-< load 0x8403 miss ed
----
-> load 0x8403 hit ed
-271d355
-< replacement 0x4600 clean
-273c357,359
-< store 0x2003 hit
----
-> replacement 0x2a00 clean
-> store 0x2003 miss
-> replacement 0x8000 clean
-275,280c361,370
-< load 0x872f hit 0000000000000000
-< load 0x8201 hit 00000000
-< load 0x60c9 hit 00
-< load 0x832f hit 00
-< store 0x2200 hit
-< replacement 0x2200 dirty
----
-> load 0x872f miss 0000000000000000
-> replacement 0x320 dirty
-> load 0x8201 miss 00000000
-> replacement 0xaa00 dirty
-> load 0x60c9 miss 00
-> replacement 0x40c0 dirty
-> load 0x832f miss 00
-> replacement 0x4320 dirty
-> store 0x2200 miss
-> replacement 0x6a00 clean
-281a372
-> replacement 0x6600 clean
-283,285c374,377
-< load 0x2665 hit 91b5
-< load 0xa2c9 hit 00005ea05a4749ae
-< replacement 0x400 dirty
----
-> load 0x2665 miss 91b5
-> replacement 0x4660 clean
-> load 0xa2c9 miss 00005ea05a4749ae
-> replacement 0x66c0 clean
-287,290c379,385
-< load 0x8ac9 hit 00fb
-< load 0xa002 hit 4f26
-< store 0x292d hit
-< replacement 0x2900 dirty
----
-> replacement 0x4800 dirty
-> load 0x8ac9 miss 00fb
-> replacement 0x6c0 dirty
-> load 0xa002 miss 4f26
-> replacement 0x4400 clean
-> store 0x292d miss
-> replacement 0x520 clean
-292c387,389
-< load 0xa4ca hit 0000000000000000
----
-> replacement 0xa920 clean
-> load 0xa4ca miss 0000000000000000
-> replacement 0x44c0 dirty
-294c391,392
-< load 0x26c9 hit 00
----
-> load 0x26c9 miss 00
-> replacement 0x82c0 clean
-296c394,395
-< store 0xa864 hit
----
-> store 0xa864 miss
-> replacement 0x8060 clean
-298,302c397,404
-< load 0x48cb hit 00
-< load 0x8b2d hit 0000a0c1
-< load 0xa065 hit 0000
-< load 0x62c8 hit b702dc74
-< replacement 0x600 dirty
----
-> load 0x48cb miss 00
-> replacement 0x88c0 dirty
-> load 0x8b2d miss 0000a0c1
-> replacement 0x6320 dirty
-> load 0xa065 miss 0000
-> replacement 0x6460 dirty
-> load 0x62c8 miss b702dc74
-> replacement 0x4ac0 dirty
-304,308c406,414
-< store 0x20c9 hit
-< load 0x72d hit a9000000
-< load 0xa12d hit 3d87c588
-< store 0x8a01 hit
-< replacement 0xa00 dirty
----
-> replacement 0x8a60 clean
-> store 0x20c9 miss
-> replacement 0x60c0 clean
-> load 0x72d miss a9000000
-> replacement 0x2320 dirty
-> load 0xa12d miss 3d87c588
-> replacement 0x120 dirty
-> store 0x8a01 miss
-> replacement 0x6200 dirty
-310c416,418
-< load 0x60cb hit e7
----
-> replacement 0x8ac0 clean
-> load 0x60cb miss e7
-> replacement 0xa4c0 clean
-313d420
-< replacement 0x2600 dirty
-315,316c422,424
-< load 0x432d hit 1ed8ae11
-< replacement 0x6000 dirty
----
-> replacement 0x2200 dirty
-> load 0x432d miss 1ed8ae11
-> replacement 0x8720 clean
-318,321c426,431
-< store 0xa8cb hit
-< store 0x8803 hit
-< replacement 0x8900 clean
-< load 0x292c miss 00e38059
----
-> replacement 0x48c0 clean
-> store 0xa8cb miss
-> replacement 0x20c0 dirty
-> store 0x8803 miss
-> replacement 0x2000 dirty
-> load 0x292c hit 00e38059
-323d432
-< replacement 0x8800 dirty
-324a434
-> replacement 0xa400 clean
-327d436
-< replacement 0x6a00 dirty
-329,330c438,442
-< store 0x48c9 hit
-< store 0x8064 hit
----
-> replacement 0x26c0 clean
-> store 0x48c9 miss
-> replacement 0x40c0 clean
-> store 0x8064 miss
-> replacement 0x6060 dirty
-332,333c444,445
-< store 0x652e hit
-< replacement 0x4200 clean
----
-> store 0x652e miss
-> replacement 0x2920 dirty
-335c447
-< replacement 0x800 dirty
----
-> replacement 0xa200 clean
-337,338c449,451
-< store 0x86ca hit
-< replacement 0x2a00 clean
----
-> replacement 0xa8c0 dirty
-> store 0x86ca miss
-> replacement 0xa2c0 clean
-340c453
-< replacement 0x4400 dirty
----
-> replacement 0x8200 dirty
-342,344c455,459
-< load 0xa2c9 hit 00005ea0
-< store 0xa64 hit
-< replacement 0x8a00 dirty
----
-> replacement 0x8400 clean
-> load 0xa2c9 miss 00005ea0
-> replacement 0x4ac0 dirty
-> store 0xa64 miss
-> replacement 0x2660 clean
-346,349c461,464
-< replacement 0x2400 dirty
-< load 0x4467 miss 00
-< load 0x4a65 hit 0000000000000000
-< replacement 0xa800 dirty
----
+218a218
 > replacement 0xa600 clean
-> load 0x4467 hit 00
-> load 0x4a65 miss 0000000000000000
-> replacement 0x8260 dirty
-351c466
-< replacement 0x4a00 dirty
----
-> replacement 0x8800 dirty
-353,355c468,472
-< load 0x4800 hit 0000c171c43b0000
-< store 0x4866 hit
-< replacement 0x8400 clean
----
-> replacement 0x200 clean
-> load 0x4800 miss 0000c171c43b0000
-> replacement 0x6800 clean
-> store 0x4866 miss
-> replacement 0xa060 clean
-357c474,476
-< load 0x82c9 hit 00000000
----
-> replacement 0xa000 clean
-> load 0x82c9 miss 00000000
-> replacement 0xaac0 clean
-361c480,481
-< store 0x8265 hit
----
-> store 0x8265 miss
-> replacement 0x6a60 dirty
-363,366c483,487
-< replacement 0x2000 dirty
-< store 0x60c9 miss
-< load 0xaa67 hit 00000000
-< store 0xa003 hit
----
-> store 0x60c9 hit
-> load 0xaa67 miss 00000000
-> replacement 0xa60 dirty
-> store 0xa003 miss
-> replacement 0x800 clean
-368d488
-< replacement 0x6200 dirty
-369a490
-> replacement 0x4a60 clean
-371,373c492,495
-< store 0x8665 hit
-< load 0x4403 hit 00
-< replacement 0x8600 dirty
----
-> store 0x8665 miss
-> replacement 0x8260 dirty
-> load 0x4403 miss 00
-> replacement 0x4800 clean
-375,376c497,499
-< load 0x2801 hit 00000000
+220d219
 < replacement 0x6600 clean
----
-> replacement 0xa00 clean
-> load 0x2801 miss 00000000
-> replacement 0x6400 clean
-378c501
-< replacement 0x700 dirty
----
-> replacement 0x62c0 clean
-380c503,505
-< load 0x40ca hit e448becc
----
-> replacement 0x8320 clean
-> load 0x40ca miss e448becc
-> replacement 0x60c0 dirty
-382,384c507,510
-< load 0x8267 hit 79
-< load 0x52f hit 00
-< replacement 0xa500 clean
----
-> load 0x8267 miss 79
-> replacement 0xaa60 clean
-> load 0x52f miss 00
-> replacement 0x920 clean
-386c512
-< replacement 0x4800 dirty
----
-> replacement 0xa120 clean
-387a514
-> replacement 0x4460 dirty
-389,390c516,517
-< load 0x4600 hit 0000
-< replacement 0xaa00 clean
----
-> load 0x4600 miss 0000
-> replacement 0x8a00 dirty
-392c519
-< replacement 0x4600 dirty
----
-> replacement 0x2a00 dirty
-394,396c521,525
-< store 0x272c hit
-< store 0x6ac8 hit
-< replacement 0x8000 dirty
----
-> replacement 0x4660 dirty
-> store 0x272c miss
-> replacement 0x720 clean
-> store 0x6ac8 miss
-> replacement 0xa2c0 clean
-398,400c527,533
-< load 0x6400 hit 0000
-< store 0x2867 hit
-< load 0x6866 hit 0000000000000000
----
-> replacement 0xa860 dirty
-> load 0x6400 miss 0000
-> replacement 0x400 dirty
-> store 0x2867 miss
-> replacement 0x8860 clean
-> load 0x6866 miss 0000000000000000
-> replacement 0x8060 dirty
-402,403c535,536
-< load 0xaca hit 0000
-< replacement 0xa600 clean
----
-> load 0xaca miss 0000
-> replacement 0x82c0 clean
-405c538
-< replacement 0xa000 dirty
----
-> replacement 0x26c0 clean
-406a540
-> replacement 0x4400 clean
-410d543
-< replacement 0x8200 dirty
-412c545,547
-< load 0x452e hit 4754217a
----
-> replacement 0x6ac0 dirty
-> load 0x452e miss 4754217a
-> replacement 0x4920 dirty
-414,417c549,551
-< replacement 0x600 clean
-< load 0x86c9 miss 448c000000000000
-< load 0x2aca hit 83
-< replacement 0x2600 clean
----
-> load 0x86c9 hit 448c000000000000
-> load 0x2aca miss 83
-> replacement 0xac0 clean
-418a553
-> replacement 0x600 clean
-420,422c555,558
-< load 0x4a65 hit 0000
-< store 0x8666 hit
-< replacement 0xa00 dirty
----
-> load 0x4a65 miss 0000
-> replacement 0x8660 dirty
-> store 0x8666 miss
-> replacement 0x4260 dirty
-424c560
-< replacement 0x2a00 dirty
----
-> replacement 0x6660 dirty
-426c562
+222c221
 < replacement 0xa200 clean
 ---
-> replacement 0x4a60 clean
-428c564
-< replacement 0x6600 dirty
----
-> replacement 0x8660 dirty
-430c566,568
-< store 0x42c8 hit
----
-> replacement 0xaa60 clean
-> store 0x42c8 miss
-> replacement 0x86c0 dirty
-432d569
-< replacement 0x4000 clean
-434,437c571,577
-< load 0x2b2c hit 0000b474
-< store 0x401 hit
-< store 0x803 hit
-< replacement 0xa400 clean
----
-> replacement 0x4860 dirty
-> load 0x2b2c miss 0000b474
-> replacement 0x4320 clean
-> store 0x401 miss
-> replacement 0x6400 clean
-> store 0x803 miss
-> replacement 0x8000 dirty
-439c579
-< replacement 0x6000 dirty
----
-> replacement 0x48c0 dirty
-441c581,583
-< store 0x64c8 hit
----
-> replacement 0x6860 dirty
-> store 0x64c8 miss
-> replacement 0x28c0 dirty
-444c586
-< load 0x4200 hit 00
----
-> load 0x4200 miss 00
-447,449c589,595
-< load 0xc8 hit 00
-< store 0x92d hit
-< load 0x8a03 hit 0000000000000000
----
-> replacement 0x2260 dirty
-> load 0xc8 miss 00
-> replacement 0x40c0 clean
-> store 0x92d miss
-> replacement 0x520 clean
-> load 0x8a03 miss 0000000000000000
-> replacement 0x4a00 clean
-451,454c597,602
-< load 0x8867 hit 00
-< load 0x232f hit 0000
-< store 0x80c9 hit
-< replacement 0x6800 dirty
----
-> load 0x8867 miss 00
-> replacement 0x2060 dirty
-> load 0x232f miss 0000
-> replacement 0x6720 clean
-> store 0x80c9 miss
-> replacement 0x24c0 dirty
-455a604
-> replacement 0x60 dirty
-457d605
-< replacement 0x6a00 dirty
-459,460c607,611
-< load 0x4801 hit 00c171c4
-< load 0x8664 hit 00e07df2d007af85
----
-> replacement 0x62c0 dirty
-> load 0x4801 miss 00c171c4
-> replacement 0x2800 clean
-> load 0x8664 miss 00e07df2d007af85
-> replacement 0x8a60 clean
-462,464c613,616
-< load 0x832c hit 0000000000000000
-< load 0x8065 hit f5c42479
-< replacement 0x200 clean
----
-> load 0x832c miss 0000000000000000
-> replacement 0x8b20 clean
-> load 0x8065 miss f5c42479
-> replacement 0x2860 dirty
-466c618
-< replacement 0x2000 dirty
----
-> replacement 0xa600 dirty
-468,469c620,624
-< load 0x2866 hit 00804166
-< load 0x4a00 hit 00
----
-> replacement 0x64c0 dirty
-> load 0x2866 miss 00804166
-> replacement 0x4060 dirty
-> load 0x4a00 miss 00
-> replacement 0x4200 clean
-471,475c626,633
-< load 0xa92f hit 00000000
-< load 0x28c9 hit 001c
-< load 0x4ac8 hit 88806c38
-< store 0xaa65 hit
-< replacement 0x4a00 clean
----
-> load 0xa92f miss 00000000
-> replacement 0x8520 clean
-> load 0x28c9 miss 001c
-> replacement 0xc0 clean
-> load 0x4ac8 miss 88806c38
-> replacement 0x2ac0 clean
-> store 0xaa65 miss
-> replacement 0x8260 clean
-477c635
-< replacement 0x8600 dirty
----
-> replacement 0x8660 clean
-479c637,639
-< store 0x2 hit
----
-> replacement 0x8a00 clean
-> store 0x2 miss
-> replacement 0xa000 dirty
-481d640
-< replacement 0xa600 dirty
-483c642
-< replacement 0x2600 dirty
----
-> replacement 0x2660 dirty
-485c644
-< replacement 0x6600 dirty
----
-> replacement 0x46c0 clean
-487c646
-< replacement 0x4200 dirty
----
-> replacement 0x42c0 dirty
-489,491c648,652
-< load 0xaac8 hit ee000000
-< store 0x64c9 hit
-< replacement 0x8000 dirty
----
-> replacement 0xa200 dirty
-> load 0xaac8 miss ee000000
-> replacement 0xac0 clean
-> store 0x64c9 miss
-> replacement 0x80c0 dirty
-493c654,656
-< load 0xa200 hit e5
----
-> replacement 0xa0c0 clean
-> load 0xa200 miss e5
-> replacement 0x4a00 clean
-496d658
-< replacement 0x8a00 clean
-498c660
-< replacement 0x400 dirty
----
-> replacement 0x600 clean
-499a662
-> replacement 0x8860 clean
-501,504c664,669
-< load 0x8802 hit cf
-< load 0xa401 hit 00
-< load 0x872c hit 00d1
-< replacement 0x2800 dirty
----
-> load 0x8802 miss cf
-> replacement 0x800 dirty
-> load 0xa401 miss 00
-> replacement 0x4800 clean
-> load 0x872c miss 00d1
-> replacement 0x2720 dirty
-506,509c671,677
-< store 0x6401 hit
-< store 0x266 hit
-< load 0x492c hit 0000c5a8f2870000
-< replacement 0x600 clean
----
-> replacement 0x8060 clean
-> store 0x6401 miss
-> replacement 0x0 dirty
-> store 0x266 miss
-> replacement 0x6660 dirty
-> load 0x492c miss 0000c5a8f2870000
-> replacement 0x4520 clean
-511,512c679,681
-< load 0x852f hit 5bdaebef
-< replacement 0x2b00 dirty
----
-> replacement 0x2a60 dirty
-> load 0x852f miss 5bdaebef
-> replacement 0x6520 dirty
-514,516c683,687
-< load 0xa000 hit 00374fcd
-< store 0x4b2e hit
-< replacement 0x0 dirty
----
-> replacement 0x2320 clean
-> load 0xa000 miss 00374fcd
-> replacement 0x8800 clean
-> store 0x4b2e miss
-> replacement 0x8720 clean
-518c689,691
-< load 0xacb hit 0000000000000000
----
-> replacement 0x400 dirty
-> load 0xacb miss 0000000000000000
-> replacement 0x4ac0 clean
-522,527c695,704
-< load 0x801 hit 00
-< store 0xa4c9 hit
-< store 0x6067 hit
-< load 0x6200 hit 00deff0000000000
-< store 0x8b2e hit
-< replacement 0x4400 dirty
----
-> load 0x801 miss 00
-> replacement 0x6400 dirty
-> store 0xa4c9 miss
-> replacement 0x84c0 clean
-> store 0x6067 miss
-> replacement 0xa460 clean
-> load 0x6200 miss 00deff0000000000
-> replacement 0x6a00 dirty
-> store 0x8b2e miss
-> replacement 0x6b20 dirty
-529,530c706,708
-< load 0x4801 hit 00
-< replacement 0xaa00 dirty
----
-> replacement 0x64c0 dirty
-> load 0x4801 miss 00
-> replacement 0xa000 clean
-532c710
-< replacement 0x4600 dirty
----
-> replacement 0xa6c0 clean
-534,535c712,714
-< store 0x68ca hit
-< replacement 0x4500 dirty
----
-> replacement 0xaac0 clean
-> store 0x68ca miss
-> replacement 0x28c0 clean
-536a716
-> replacement 0x920 dirty
-539,541c719,724
-< load 0xa601 hit 008e
-< load 0x432f hit ae111000
-< load 0x8866 hit 00
----
-> load 0xa601 miss 008e
-> replacement 0x200 dirty
-> load 0x432f miss ae111000
-> replacement 0x8320 clean
-> load 0x8866 miss 00
-> replacement 0x4860 clean
-543d725
-< replacement 0x800 dirty
-545c727
-< replacement 0x4000 dirty
----
-> replacement 0xa400 clean
-547c729,731
-< load 0xa401 hit 00000000
----
-> replacement 0x800 clean
-> load 0xa401 miss 00000000
-> replacement 0x4800 clean
-549d732
-< replacement 0xa100 dirty
-551c734
-< replacement 0x8800 clean
----
-> replacement 0xa920 clean
-553,555c736,740
-< store 0xa264 hit
-< store 0x2603 hit
-< replacement 0x6200 dirty
----
-> replacement 0x4c0 clean
-> store 0xa264 miss
-> replacement 0xaa60 dirty
-> store 0x2603 miss
-> replacement 0x4a00 clean
-557,558c742,744
-< store 0xa92e hit
-< replacement 0xa00 clean
----
-> replacement 0xac0 clean
-> store 0xa92e miss
-> replacement 0x8520 clean
-560c746
-< replacement 0xa000 clean
----
-> replacement 0x8660 dirty
-562c748
-< replacement 0x6400 dirty
----
-> replacement 0x20c0 clean
-564,565c750,752
-< load 0xa666 hit 00000000
-< replacement 0x2000 clean
----
-> replacement 0x6860 dirty
-> load 0xa666 miss 00000000
-> replacement 0x4660 dirty
-567c754
-< replacement 0x2a00 dirty
----
-> replacement 0x68c0 dirty
-569,571c756,762
-< store 0x852e hit
-< store 0xaa02 hit
-< store 0x292e hit
----
-> replacement 0x8ac0 clean
-> store 0x852e miss
-> replacement 0x4120 clean
-> store 0xaa02 miss
-> replacement 0xa600 clean
-> store 0x292e miss
-> replacement 0xa920 dirty
-573,574c764,765
-< store 0xa602 hit
-< replacement 0xa700 dirty
----
-> store 0xa602 miss
-> replacement 0x2600 dirty
-576c767,769
-< store 0x4800 hit
----
-> replacement 0x2b20 clean
-> store 0x4800 miss
-> replacement 0x6000 dirty
-578d770
-< replacement 0x2200 dirty
-580c772,774
-< store 0x4202 hit
----
-> replacement 0x260 dirty
-> store 0x4202 miss
-> replacement 0xaa00 dirty
-582,583c776,777
-< store 0x2c8 hit
-< replacement 0xa600 dirty
----
-> store 0x2c8 miss
-> replacement 0x6c0 dirty
-585,587c779,783
-< store 0x8ac8 hit
-< store 0x866 hit
-< replacement 0x4a00 clean
----
-> replacement 0xa200 clean
-> store 0x8ac8 miss
-> replacement 0x6ac0 clean
-> store 0x866 miss
-> replacement 0x6060 dirty
-589c785
-< replacement 0x2600 dirty
----
-> replacement 0xaa60 dirty
-590a787
-> replacement 0x6200 clean
-592,593c789
-< replacement 0x4800 dirty
-< load 0x8866 miss 0000000000000000
----
-> load 0x8866 hit 0000000000000000
-595d790
-< replacement 0x4300 dirty
-597,598c792,794
-< load 0x6867 hit e6
-< replacement 0x8600 dirty
----
-> replacement 0x8b20 dirty
-> load 0x6867 miss e6
-> replacement 0x8860 clean
-600c796
-< replacement 0x6000 dirty
----
-> replacement 0x4600 clean
-601a798
-> replacement 0x8000 dirty
-603,606c800,805
-< load 0xa201 hit b8
-< load 0x6a01 hit 0000
-< store 0xb2f hit
-< replacement 0x2700 dirty
----
-> load 0xa201 miss b8
-> replacement 0xa600 dirty
-> load 0x6a01 miss 0000
-> replacement 0x6600 dirty
-> store 0xb2f miss
-> replacement 0x4b20 dirty
-608,612c807,812
-< replacement 0x6800 dirty
-< store 0x4803 miss
-< store 0x8402 hit
-< store 0xa464 hit
-< replacement 0x8700 dirty
----
-> replacement 0x6320 clean
-> store 0x4803 hit
-> store 0x8402 miss
-> replacement 0x2800 clean
-> store 0xa464 miss
-> replacement 0x2860 dirty
-613a814
-> replacement 0x4320 clean
-617,621c818,825
-< store 0x2664 hit
-< load 0xa92e hit f5
-< load 0x6664 hit 29
-< store 0x4664 hit
-< replacement 0x2800 clean
----
-> store 0x2664 miss
-> replacement 0xa260 dirty
-> load 0xa92e miss f5
-> replacement 0xa520 clean
-> load 0x6664 miss 29
-> replacement 0x4260 dirty
-> store 0x4664 miss
-> replacement 0xa660 clean
-623,624c827,829
-< load 0x6acb hit a214
-< replacement 0x6700 clean
----
-> replacement 0x4800 dirty
-> load 0x6acb miss a214
-> replacement 0x26c0 clean
-626,627c831,833
-< store 0x812c hit
-< replacement 0xa200 dirty
----
-> replacement 0xb20 dirty
-> store 0x812c miss
-> replacement 0x4920 clean
-629c835
-< replacement 0x8400 dirty
----
-> replacement 0x82c0 clean
-630a837
-> replacement 0x6860 clean
-632,634c839,844
-< load 0xa065 hit 00000000
-< store 0x8266 hit
-< load 0xa52f hit 0000000000000000
----
-> load 0xa065 miss 00000000
-> replacement 0x4460 clean
-> store 0x8266 miss
-> replacement 0x6660 clean
-> load 0xa52f miss 0000000000000000
-> replacement 0x2920 dirty
-636,638c846,849
-< load 0x6602 hit 71b7
-< load 0xaa64 hit f882
-< replacement 0xa400 dirty
----
-> load 0x6602 miss 71b7
-> replacement 0x4200 dirty
-> load 0xaa64 miss f882
-> replacement 0xa60 dirty
-640,643c851,857
-< store 0x6a67 hit
-< store 0x292f hit
-< load 0x602 hit 0000000000000000
-< replacement 0x8100 dirty
----
-> replacement 0x8c0 dirty
-> store 0x6a67 miss
-> replacement 0x2660 dirty
-> store 0x292f miss
-> replacement 0x8520 dirty
-> load 0x602 miss 0000000000000000
-> replacement 0x2600 dirty
-644a859
-> replacement 0xa520 clean
-646c861,862
-< load 0x46c8 hit 00000000
----
-> load 0x46c8 miss 00000000
-> replacement 0x8ac0 dirty
-648,651c864,869
-< load 0xb2d hit 00
-< store 0xa52c hit
-< store 0x232e hit
-< replacement 0x600 dirty
----
-> load 0xb2d miss 00
-> replacement 0x720 dirty
-> store 0xa52c miss
-> replacement 0x2920 dirty
-> store 0x232e miss
-> replacement 0x4720 clean
-653,654c871,873
-< load 0x6266 hit 00000000
-< replacement 0x200 dirty
----
-> replacement 0x6a00 clean
-> load 0x6266 miss 00000000
-> replacement 0x8260 dirty
-656c875,877
-< load 0x8266 hit 7154c092b09b9e4a
----
-> replacement 0x2c0 dirty
-> load 0x8266 miss 7154c092b09b9e4a
-> replacement 0xaa60 clean
-658c879,880
-< load 0x401 hit 4e00c178
----
-> load 0x401 miss 4e00c178
-> replacement 0xa000 clean
-661,662c883,884
-< load 0x8067 hit 24790000
-< replacement 0x8a00 dirty
----
-> load 0x8067 miss 24790000
-> replacement 0xa460 dirty
-664c886
-< replacement 0x8300 clean
----
-> replacement 0x46c0 clean
-666c888
-< replacement 0xaa00 dirty
----
-> replacement 0xb20 clean
-668c890
-< replacement 0x4600 dirty
----
-> replacement 0x600 clean
-670c892
-< replacement 0x8b00 dirty
----
-> replacement 0x6a60 dirty
-672c894,896
-< store 0x472c hit
----
-> replacement 0x2320 dirty
-> store 0x472c miss
-> replacement 0xa320 dirty
-674,676c898,901
-< store 0x4802 hit
-< load 0x72f hit 3680235900000000
-< replacement 0x8000 dirty
----
-> store 0x4802 miss
-> replacement 0x8400 dirty
-> load 0x72f miss 3680235900000000
-> replacement 0xa720 dirty
-678,684c903,915
-< store 0x24c9 hit
-< load 0x4a67 hit 00
-< load 0x6400 hit 005bd96e
-< store 0x68ca hit
-< load 0xb2f hit c7
-< store 0x42ca hit
-< replacement 0x4900 dirty
----
-> replacement 0x2460 dirty
-> store 0x24c9 miss
-> replacement 0x40c0 clean
-> load 0x4a67 miss 00
-> replacement 0x6260 clean
-> load 0x6400 miss 005bd96e
-> replacement 0x6800 clean
-> store 0x68ca miss
-> replacement 0x64c0 dirty
-> load 0xb2f miss c7
-> replacement 0x2b20 dirty
-> store 0x42ca miss
-> replacement 0xa2c0 dirty
-686,689c917,923
-< load 0x2a01 hit 3c5e509c
-< load 0x4c8 hit 1ade
-< load 0x8cb hit 44000000
-< replacement 0x6100 clean
----
-> replacement 0x8120 dirty
-> load 0x2a01 miss 3c5e509c
-> replacement 0xa200 clean
-> load 0x4c8 miss 1ade
-> replacement 0xc0 clean
-> load 0x8cb miss 44000000
-> replacement 0x24c0 dirty
-691,693c925,929
-< load 0x66 hit 46c6
-< store 0x64c9 hit
-< replacement 0x6600 dirty
----
-> replacement 0xa120 dirty
-> load 0x66 miss 46c6
-> replacement 0xa060 clean
-> store 0x64c9 miss
-> replacement 0x68c0 dirty
-694a931
-> replacement 0x62c0 dirty
-696d932
-< replacement 0x0 clean
-698,699c934,938
-< store 0x2b2f hit
-< store 0xa267 hit
----
-> replacement 0x8060 clean
-> store 0x2b2f miss
-> replacement 0x4720 dirty
-> store 0xa267 miss
-> replacement 0x4660 dirty
-701,702c940,943
-< store 0x48cb hit
-< load 0x24c8 hit 0028
----
-> store 0x48cb miss
-> replacement 0x8c0 clean
-> load 0x24c8 miss 0028
-> replacement 0xa4c0 dirty
-704,706c945
-< replacement 0x2600 dirty
-< load 0x6603 miss b7b3
-< replacement 0x6a00 dirty
----
-> load 0x6603 hit b7b3
-708,711d946
-< load 0x6266 hit 00
-< store 0xa665 hit
-< replacement 0xa900 dirty
-< load 0x692c miss e0cd3314
-712a948,953
-> load 0x6266 miss 00
-> replacement 0x660 dirty
-> store 0xa665 miss
-> replacement 0x8260 dirty
-> load 0x692c miss e0cd3314
-> replacement 0xa920 dirty
-714,718c955,963
-< store 0x2003 hit
-< load 0x6b2f hit 00000000
-< load 0x92c hit 00
-< store 0x667 hit
-< replacement 0x4b00 dirty
----
 > replacement 0x6600 clean
-> store 0x2003 miss
-> replacement 0xa400 dirty
-> load 0x6b2f miss 00000000
-> replacement 0x720 clean
-> load 0x92c miss 00
-> replacement 0xa520 dirty
-> store 0x667 miss
-> replacement 0x6260 clean
-720c965,967
-< load 0x467 hit 0000000000000000
+224c223
+< replacement 0xab00 clean
 ---
-> replacement 0xb20 clean
-> load 0x467 miss 0000000000000000
-> replacement 0x860 dirty
-722,725c969,973
-< load 0xa52c hit ae61
-< replacement 0x4000 clean
-< store 0x65 miss
-< load 0x4201 hit 0051f300
----
-> load 0xa52c miss ae61
-> replacement 0x8920 clean
-> store 0x65 hit
-> load 0x4201 miss 0051f300
-> replacement 0x4a00 dirty
-727d974
-< replacement 0xb00 dirty
-729,730c976,980
-< load 0x44c9 hit 0000
-< store 0x88cb hit
----
-> replacement 0x2b20 dirty
-> load 0x44c9 miss 0000
-> replacement 0x64c0 dirty
-> store 0x88cb miss
-> replacement 0x48c0 dirty
-732d981
-< replacement 0x400 dirty
-733a983
-> replacement 0x6400 clean
-735d984
-< replacement 0x8200 dirty
-736a986
-> replacement 0x4a60 clean
-738d987
-< replacement 0x4400 clean
-739a989
-> replacement 0x60 dirty
-741,744c991,993
-< replacement 0x2400 dirty
-< store 0x465 miss
-< load 0x6201 hit deff
-< replacement 0x800 dirty
----
-> store 0x465 hit
-> load 0x6201 miss deff
-> replacement 0x2a00 clean
-746,748c995,998
-< replacement 0x6400 dirty
-< store 0x44cb miss
-< store 0xcb hit
----
-> replacement 0x6060 clean
-> store 0x44cb hit
-> store 0xcb miss
-> replacement 0x44c0 dirty
-750d999
-< replacement 0xa400 dirty
-751a1001
-> replacement 0x400 clean
-754d1003
-< replacement 0x8400 dirty
-755a1005
-> replacement 0x4c0 clean
-758c1008,1009
-< store 0x4ca hit
----
-> store 0x4ca miss
-> replacement 0x24c0 clean
-760,761c1011,1012
-< load 0x6467 hit 0000
-< replacement 0x4200 dirty
----
-> load 0x6467 miss 0000
-> replacement 0x460 dirty
-763,765c1014,1020
-< store 0x2a67 hit
-< load 0x201 hit 06
-< load 0x632e hit 68
----
-> replacement 0xa260 dirty
-> store 0x2a67 miss
-> replacement 0x260 dirty
-> load 0x201 miss 06
-> replacement 0x8a00 dirty
-> load 0x632e miss 68
-> replacement 0x6b20 clean
-767,768c1022,1023
-< load 0x12c hit 5a9684ea
-< replacement 0x400 dirty
----
-> load 0x12c miss 5a9684ea
-> replacement 0x2120 clean
-770,774c1025,1035
-< load 0x52f hit 0000000000000000
-< load 0x8667 hit 5b04
-< store 0x6266 hit
-< store 0x4ac9 hit
-< load 0xa0c8 hit 0000
----
-> replacement 0xa4c0 clean
-> load 0x52f miss 0000000000000000
-> replacement 0x6920 clean
-> load 0x8667 miss 5b04
-> replacement 0xa660 dirty
-> store 0x6266 miss
-> replacement 0x660 dirty
-> store 0x4ac9 miss
-> replacement 0x6ac0 dirty
-> load 0xa0c8 miss 0000
-> replacement 0x88c0 dirty
-776,779c1037,1044
-< load 0x4866 hit c6b34f0000000000
-< store 0x412d hit
-< load 0x4465 hit 0000
-< load 0xa265 hit 0f69
----
-> load 0x4866 miss c6b34f0000000000
-> replacement 0x2060 dirty
-> store 0x412d miss
-> replacement 0xa520 clean
-> load 0x4465 miss 0000
-> replacement 0x8460 dirty
-> load 0xa265 miss 0f69
-> replacement 0x2a60 dirty
-782,784c1047,1050
-< store 0x265 hit
-< store 0x8865 hit
-< replacement 0x100 dirty
----
-> store 0x265 miss
-> replacement 0x8260 dirty
-> store 0x8865 miss
-> replacement 0x6460 dirty
-786c1052
-< replacement 0xa00 dirty
----
-> replacement 0x520 clean
-788,790c1054,1058
-< store 0x8267 hit
-< load 0x6465 hit b2
-< replacement 0x6500 dirty
----
-> replacement 0x6260 dirty
-> store 0x8267 miss
-> replacement 0x8660 clean
-> load 0x6465 miss b2
-> replacement 0x4860 clean
-792c1060
-< replacement 0x4100 dirty
----
-> replacement 0x4120 dirty
-793a1062
-> replacement 0x6120 dirty
-795d1063
-< replacement 0x600 dirty
-796a1065
-> replacement 0x42c0 dirty
-798,799c1067,1068
-< store 0xa001 hit
-< replacement 0x2a00 dirty
----
-> store 0xa001 miss
-> replacement 0x4800 dirty
-800a1070
-> replacement 0x260 dirty
-802,803c1072,1075
-< store 0x6803 hit
-< load 0xacb hit 0000000000000000
----
-> store 0x6803 miss
-> replacement 0x6400 dirty
-> load 0xacb miss 0000000000000000
-> replacement 0x46c0 dirty
-805d1076
-< replacement 0x4a00 dirty
-807c1078
-< replacement 0xa100 dirty
----
-> replacement 0x8600 clean
-809,810c1080,1082
-< store 0x8800 hit
-< replacement 0x8a00 dirty
----
-> replacement 0x920 clean
-> store 0x8800 miss
-> replacement 0xa000 dirty
-811a1084
-> replacement 0xa260 clean
-813,814c1086,1087
-< store 0xa52d hit
-< replacement 0x4600 dirty
----
-> store 0xa52d miss
-> replacement 0x120 clean
-816c1089
-< replacement 0xa000 dirty
----
-> replacement 0x8260 dirty
-817a1091
-> replacement 0x2860 clean
-819d1092
-< replacement 0x2000 dirty
-821,824c1094,1100
-< store 0xaa01 hit
-< store 0xa2c8 hit
-< load 0x6065 hit 0000
-< replacement 0x700 dirty
----
-> replacement 0xa400 dirty
-> store 0xaa01 miss
-> replacement 0x6200 clean
-> store 0xa2c8 miss
-> replacement 0x4ac0 dirty
-> load 0x6065 miss 0000
-> replacement 0x8860 dirty
-826,828c1102,1105
-< load 0x2867 hit 8833e528
+> replacement 0xa200 clean
+225a225
+> replacement 0xab00 clean
+227d226
 < replacement 0x4400 dirty
-< store 0x4c8 miss
----
-> replacement 0xab20 clean
-> load 0x2867 miss 8833e528
-> replacement 0x6460 clean
-> store 0x4c8 hit
-830d1106
-< replacement 0x900 dirty
-832c1108
-< replacement 0x2100 clean
----
-> replacement 0x4120 clean
-834c1110
-< replacement 0x8800 dirty
----
-> replacement 0xa520 dirty
-836,839c1112,1115
-< load 0x4000 hit 00
-< replacement 0x6200 dirty
-< load 0x4203 miss f300000000000000
-< replacement 0xa700 dirty
----
-> replacement 0x4c0 dirty
-> load 0x4000 miss 00
-> replacement 0x6800 dirty
-> load 0x4203 hit f300000000000000
-841,844c1117,1125
-< store 0x8200 hit
-< store 0x6a03 hit
-< load 0xa52e hit c0f1000000000000
-< load 0xa800 hit 00
----
-> replacement 0x8720 clean
-> store 0x8200 miss
-> replacement 0x2a00 clean
-> store 0x6a03 miss
-> replacement 0xaa00 dirty
-> load 0xa52e miss c0f1000000000000
-> replacement 0x8120 dirty
-> load 0xa800 miss 00
-> replacement 0x2000 dirty
-847d1127
-< replacement 0x6b00 dirty
-849c1129,1131
-< store 0xa664 hit
----
-> replacement 0x6320 clean
-> store 0xa664 miss
-> replacement 0xaa60 clean
-852d1133
-< replacement 0xa200 dirty
-853a1135
-> replacement 0x200 clean
-855,856c1137,1138
-< store 0x632c hit
-< replacement 0x4700 dirty
----
-> store 0x632c miss
-> replacement 0x6720 clean
-858,864c1140,1152
-< load 0x6002 hit 9f6cd38a374b0000
-< load 0x8601 hit 00001300
-< store 0x872f hit
-< load 0xa466 hit 00000000
-< load 0x0 hit 0000f70b
-< load 0x22ca hit 95e9000000000000
-< replacement 0x200 dirty
----
-> replacement 0x4b20 dirty
-> load 0x6002 miss 9f6cd38a374b0000
-> replacement 0x8800 dirty
-> load 0x8601 miss 00001300
-> replacement 0x8200 dirty
-> store 0x872f miss
-> replacement 0x6320 dirty
-> load 0xa466 miss 00000000
-> replacement 0x4460 clean
-> load 0x0 miss 0000f70b
-> replacement 0xa000 clean
-> load 0x22ca miss 95e9000000000000
-> replacement 0xa6c0 clean
-865a1154
-> replacement 0x2660 clean
-867,869c1156,1159
-< load 0x892d hit 00000000
-< load 0x4802 hit b9ad372dac96ca66
-< replacement 0x2900 dirty
----
-> load 0x892d miss 00000000
-> replacement 0x4920 dirty
-> load 0x4802 miss b9ad372dac96ca66
-> replacement 0x4000 clean
-871c1161,1163
-< load 0x68cb hit 3e
----
-> replacement 0x2520 dirty
-> load 0x68cb miss 3e
-> replacement 0xc0 dirty
-873d1164
-< replacement 0xaa00 dirty
-874a1166
-> replacement 0xac0 clean
-876,877c1168,1169
-< load 0x2a03 hit 509c000000000000
-< replacement 0x6000 dirty
----
-> load 0x2a03 miss 509c000000000000
-> replacement 0x4200 clean
-879,881c1171,1175
-< store 0x467 hit
-< load 0x40ca hit e4
-< replacement 0x6600 clean
----
-> replacement 0xa800 dirty
-> store 0x467 miss
-> replacement 0x6060 clean
-> load 0x40ca miss e4
-> replacement 0x84c0 dirty
-883,890c1177,1191
-< load 0x80c9 hit 0b00
-< store 0x84c8 hit
-< store 0x4b2c hit
-< load 0x52c hit 00000000
-< load 0x8264 hit 002fdde8c092b09b
-< store 0x86c8 hit
-< load 0x403 hit c17801d91b50a8fc
-< replacement 0x8200 dirty
----
-> replacement 0xa2c0 dirty
-> load 0x80c9 miss 0b00
-> replacement 0xa0c0 dirty
-> store 0x84c8 miss
-> replacement 0x68c0 clean
-> store 0x4b2c miss
-> replacement 0xa720 dirty
-> load 0x52c miss 00000000
-> replacement 0xa120 dirty
-> load 0x8264 miss 002fdde8c092b09b
-> replacement 0xa60 dirty
-> store 0x86c8 miss
-> replacement 0x8ac0 clean
-> load 0x403 miss c17801d91b50a8fc
-> replacement 0x6000 dirty
-892,893c1193,1197
-< load 0xa2ca hit 00
-< load 0x632e hit 68860000
----
-> replacement 0xa660 dirty
-> load 0xa2ca miss 00
-> replacement 0x2ac0 dirty
-> load 0x632e miss 68860000
-> replacement 0x2720 clean
-896,901c1200,1209
-< store 0x8a64 hit
-< load 0x4603 hit 6456940000000000
-< load 0x42ca hit 996f0508
-< load 0x4ca hit ab2d
-< store 0x66 hit
-< replacement 0x4800 dirty
----
-> store 0x8a64 miss
-> replacement 0xa260 dirty
-> load 0x4603 miss 6456940000000000
-> replacement 0x6a00 dirty
-> load 0x42ca miss 996f0508
-> replacement 0x46c0 dirty
-> load 0x4ca miss ab2d
-> replacement 0x40c0 clean
-> store 0x66 miss
-> replacement 0xa460 clean
-903,905c1211,1217
-< store 0xa00 hit
-< store 0x866 hit
-< store 0x80c8 hit
----
-> replacement 0x80c0 clean
-> store 0xa00 miss
-> replacement 0x8600 clean
-> store 0x866 miss
-> replacement 0x460 dirty
-> store 0x80c8 miss
-> replacement 0x84c0 dirty
-908c1220,1221
-< load 0xab2c hit 0000000000000000
----
-> load 0xab2c miss 0000000000000000
-> replacement 0x8720 dirty
-910d1222
-< replacement 0x8700 dirty
-912,913c1224,1226
-< load 0x68c8 hit 6e444b3e00000000
-< replacement 0x8600 dirty
----
-> replacement 0x8b20 dirty
-> load 0x68c8 miss 6e444b3e00000000
-> replacement 0x4c0 clean
-915,918c1228,1234
-< load 0x6466 hit 092a8ab500000000
-< load 0xa265 hit 8e1f802c
-< store 0xa402 hit
-< replacement 0x6100 dirty
----
-> replacement 0x86c0 dirty
-> load 0x6466 miss 092a8ab500000000
-> replacement 0x2860 clean
-> load 0xa265 miss 8e1f802c
-> replacement 0x8260 clean
-> store 0xa402 miss
-> replacement 0x4800 clean
-919a1236
-> replacement 0xa520 clean
-922d1238
-< replacement 0xa600 dirty
-923a1240
-> replacement 0x4600 clean
-924a1242,1245
-> load 0xa866 miss 00
-> replacement 0x60 dirty
-> load 0x2a66 miss 150c3bc0
-> replacement 0x260 clean
-926,930c1247,1250
-< load 0x2a66 hit 150c3bc0
-< load 0xa866 hit 00
-< store 0x812f hit
-< load 0x2865 hit 0000
-< replacement 0x6400 dirty
----
-> store 0x812f miss
-> replacement 0x920 clean
-> load 0x2865 miss 0000
-> replacement 0x4060 dirty
-931a1252
-> replacement 0x8c0 clean
-933d1253
-< replacement 0x4200 clean
-935,938c1255,1261
-< load 0x8c9 hit 20fc440000000000
-< load 0x692c hit e0cd
-< load 0x4066 hit df3a0000
-< replacement 0x500 clean
----
-> replacement 0x6a60 dirty
-> load 0x8c9 miss 20fc440000000000
-> replacement 0xa8c0 dirty
-> load 0x692c miss e0cd
-> replacement 0x520 clean
-> load 0x4066 miss df3a0000
-> replacement 0x860 dirty
-940c1263
-< replacement 0x300 dirty
----
-> replacement 0x8920 clean
-942c1265
-< replacement 0x2700 clean
----
-> replacement 0x4b20 dirty
-944c1267
-< replacement 0x2b00 dirty
----
-> replacement 0x6320 clean
-945a1269
-> replacement 0xab20 clean
-947,948c1271,1274
-< store 0xa72d hit
-< store 0xa12f hit
----
-> store 0xa72d miss
-> replacement 0x8320 clean
-> store 0xa12f miss
-> replacement 0x6920 clean
-950d1275
-< replacement 0x6800 dirty
-952c1277
-< replacement 0x8900 clean
----
-> replacement 0x6460 clean
-954,956c1279,1283
-< store 0x866 hit
-< load 0x203 hit 1e
-< replacement 0x2600 clean
----
-> replacement 0x6520 dirty
-> store 0x866 miss
-> replacement 0x2860 clean
-> load 0x203 miss 1e
-> replacement 0x2200 dirty
-958,959d1284
-< replacement 0xa400 dirty
-< load 0x64c9 miss da1f84a4
-960a1286,1287
-> load 0x64c9 miss da1f84a4
-> replacement 0x80c0 dirty
-962c1289
-< replacement 0x2800 clean
----
-> replacement 0x2a00 clean
-964,965c1291,1293
-< store 0xa203 hit
-< replacement 0x2a00 dirty
----
-> replacement 0x8000 clean
-> store 0xa203 miss
-> replacement 0x200 clean
-967c1295
-< replacement 0x6700 clean
----
-> replacement 0xa600 clean
-969,972c1297,1300
-< replacement 0x8400 dirty
-< load 0xa400 miss 2267929900000000
-< load 0xa465 hit 95000000
-< replacement 0x8100 dirty
----
-> replacement 0x720 clean
-> load 0xa400 hit 2267929900000000
-> load 0xa465 miss 95000000
-> replacement 0x4060 clean
-974,975c1302,1304
-< store 0xa12f hit
-< replacement 0x4600 dirty
----
-> replacement 0xa120 dirty
-> store 0xa12f miss
-> replacement 0x2920 dirty
-977,980c1306,1311
-< replacement 0xa800 dirty
-< load 0x68c8 miss 6e444b3e00000000
-< load 0x4b2c hit 0ce3
-< load 0x632f hit 8600000000000000
----
-> replacement 0x4a00 clean
-> load 0x68c8 hit 6e444b3e00000000
-> load 0x4b2c miss 0ce3
-> replacement 0xb20 clean
-> load 0x632f miss 8600000000000000
-> replacement 0x4720 clean
-982,988c1313,1326
-< store 0x802 hit
-< store 0x6403 hit
-< load 0xa003 hit cdd4
-< load 0x252d hit 00
-< load 0x6664 hit 29
-< load 0x692d hit cd33
-< store 0xa603 hit
----
-> store 0x802 miss
-> replacement 0x0 dirty
-> store 0x6403 miss
-> replacement 0x8800 clean
-> load 0xa003 miss cdd4
-> replacement 0x400 dirty
-> load 0x252d miss 00
-> replacement 0x8120 dirty
-> load 0x6664 miss 29
-> replacement 0x8a60 dirty
-> load 0x692d miss cd33
-> replacement 0x6120 dirty
-> store 0xa603 miss
-> replacement 0xa200 dirty
-990c1328,1329
-< load 0x2200 hit b2
----
-> load 0x2200 miss b2
-> replacement 0xa00 clean
-992c1331,1332
-< store 0x6864 hit
----
-> store 0x6864 miss
-> replacement 0xa860 clean
-994d1333
-< replacement 0x2200 dirty
-996c1335
+228a228
+> replacement 0x4400 dirty
+230d229
+< replacement 0x6900 dirty
+231a231
+> replacement 0x6900 dirty
+234d233
+< replacement 0x2300 clean
+236c235
 < replacement 0x4100 clean
 ---
-> replacement 0xa2c0 clean
-998c1337,1339
-< store 0xa2ca hit
----
-> replacement 0x120 dirty
-> store 0xa2ca miss
-> replacement 0x22c0 clean
-1000c1341,1342
-< store 0x652f hit
----
-> store 0x652f miss
-> replacement 0x2520 clean
-1002,1006c1344,1351
-< store 0xa65 hit
-< load 0x832e hit 0000
-< store 0x8865 hit
-< load 0x4c8 hit b56bab2d
-< replacement 0x6600 dirty
----
-> store 0xa65 miss
-> replacement 0x2a60 dirty
-> load 0x832e miss 0000
-> replacement 0xa720 dirty
-> store 0x8865 miss
-> replacement 0xa460 clean
-> load 0x4c8 miss b56bab2d
-> replacement 0x68c0 clean
-1008c1353
-< replacement 0x800 dirty
----
-> replacement 0x8260 clean
-1010,1014c1355,1363
-< store 0x465 hit
-< store 0xab2c hit
-< load 0x4a65 hit 00000000
-< load 0x6c9 hit 8302f3bc63d07bc4
-< replacement 0xab00 dirty
----
-> replacement 0x4860 clean
-> store 0x465 miss
-> replacement 0x860 dirty
-> store 0xab2c miss
-> replacement 0x4b20 clean
-> load 0x4a65 miss 00000000
-> replacement 0x6660 clean
-> load 0x6c9 miss 8302f3bc63d07bc4
-> replacement 0x66c0 dirty
-1016,1018c1365,1369
-< load 0x6aca hit 003a
-< store 0x4865 hit
-< replacement 0x2300 dirty
----
-> replacement 0x8320 clean
-> load 0x6aca miss 003a
-> replacement 0x62c0 clean
-> store 0x4865 miss
-> replacement 0x2860 clean
-1019a1371
-> replacement 0x8720 dirty
-1022,1023c1374,1375
-< load 0xa6ca hit 00
-< replacement 0xa200 dirty
----
-> load 0xa6ca miss 00
-> replacement 0x42c0 clean
-1025,1026c1377,1381
-< load 0x2c9 hit b7
-< load 0x8003 hit e000
----
-> replacement 0xa260 clean
-> load 0x2c9 miss b7
-> replacement 0xa2c0 dirty
-> load 0x8003 miss e000
-> replacement 0x800 dirty
-1029c1384,1385
-< load 0xa466 hit 0000000000000000
----
-> load 0xa466 miss 0000000000000000
-> replacement 0x6860 dirty
-1031,1032c1387,1388
-< load 0x492f hit 99a9
-< replacement 0x200 clean
----
-> load 0x492f miss 99a9
-> replacement 0x6920 clean
-1034,1035c1390,1392
-< load 0x666 hit eab83ea139000000
-< replacement 0x0 dirty
----
-> replacement 0x8600 clean
-> load 0x666 miss eab83ea139000000
-> replacement 0xa60 dirty
-1037c1394
-< replacement 0x8200 clean
----
-> replacement 0x460 dirty
-1039c1396,1398
-< store 0x8a67 hit
----
-> replacement 0x2660 clean
-> store 0x8a67 miss
-> replacement 0x4260 clean
-1043,1045c1402,1405
-< store 0x4a02 hit
-< store 0x612c hit
-< replacement 0xa100 dirty
----
-> store 0x4a02 miss
-> replacement 0xa600 dirty
-> store 0x612c miss
-> replacement 0xa120 dirty
-1047c1407
-< replacement 0x6300 dirty
----
-> replacement 0x6520 dirty
-1048a1409
-> replacement 0xab20 dirty
-1052,1055c1413,1418
-< store 0x68ca hit
-< load 0x6a67 hit 4d88fa7d
-< load 0x8b2f hit bb234334
-< replacement 0xa300 dirty
----
-> store 0x68ca miss
-> replacement 0x8c0 clean
-> load 0x6a67 miss 4d88fa7d
-> replacement 0x660 clean
-> load 0x8b2f miss bb234334
-> replacement 0x6320 clean
-1057c1420
-< replacement 0x4800 dirty
----
-> replacement 0x320 clean
-1059c1422
-< replacement 0x8b00 dirty
----
-> replacement 0x64c0 clean
-1061c1424
-< replacement 0x400 dirty
----
-> replacement 0x8b20 clean
-1063,1064c1426,1430
-< load 0x6265 hit 002bad00
-< store 0x4001 hit
----
-> replacement 0x4c0 clean
-> load 0x6265 miss 002bad00
-> replacement 0x2260 clean
-> store 0x4001 miss
-> replacement 0x6400 dirty
-1066d1431
-< replacement 0xa700 dirty
-1068c1433
-< replacement 0x4000 dirty
----
-> replacement 0x2b20 dirty
-1070,1073c1435,1441
-< load 0x12d hit 96c1ea00
-< store 0x64c8 hit
-< load 0x4264 hit 0000
-< replacement 0x2400 clean
----
-> replacement 0x24c0 clean
-> load 0x12d miss 96c1ea00
-> replacement 0x4920 clean
-> store 0x64c8 miss
-> replacement 0xa8c0 clean
-> load 0x4264 miss 0000
-> replacement 0x4a60 clean
-1075,1076c1443,1445
-< load 0x4acb hit 38
-< replacement 0x100 dirty
----
-> replacement 0x84c0 clean
-> load 0x4acb miss 38
-> replacement 0x6c0 clean
-1078,1082c1447,1452
-< store 0xa2c8 hit
-< replacement 0x6200 clean
-< load 0x2c9 miss b7b561b9
-< store 0x8800 hit
-< replacement 0x600 dirty
----
-> replacement 0x2120 clean
-> store 0xa2c8 miss
-> replacement 0xa6c0 clean
-> load 0x2c9 hit b7b561b9
-> store 0x8800 miss
-> replacement 0x8000 clean
-1084,1089c1454,1464
-< store 0x20cb hit
-< load 0x4aca hit 6c38
-< load 0x292c hit 00e30232
-< store 0x4b2e hit
-< load 0x42ca hit 996f0508
-< replacement 0xa600 dirty
----
-> replacement 0x4ac0 clean
-> store 0x20cb miss
-> replacement 0x68c0 dirty
-> load 0x4aca miss 6c38
-> replacement 0x6ac0 clean
-> load 0x292c miss 00e30232
-> replacement 0x6120 dirty
-> store 0x4b2e miss
-> replacement 0x4320 clean
-> load 0x42ca miss 996f0508
-> replacement 0xa2c0 dirty
-1091,1093c1466,1472
-< store 0x467 hit
-< store 0xa52f hit
-< load 0x92f hit d0
----
-> replacement 0x2c0 clean
-> store 0x467 miss
-> replacement 0x4860 dirty
-> store 0xa52f miss
-> replacement 0x120 clean
-> load 0x92f miss d0
-> replacement 0x8120 clean
-1095,1096c1474,1477
-< store 0x432c hit
-< store 0x4602 hit
----
-> store 0x432c miss
-> replacement 0x2720 clean
-> store 0x4602 miss
-> replacement 0xa200 clean
-1098d1478
-< replacement 0x8600 clean
-1100c1480
-< replacement 0x2600 clean
----
-> replacement 0x46c0 dirty
-1102c1482
-< replacement 0x6a00 dirty
----
-> replacement 0x600 dirty
-1103a1484
-> replacement 0x4ac0 clean
-1105,1106c1486,1487
-< load 0x8a01 hit ebeb0000
-< replacement 0x6400 dirty
----
-> load 0x8a01 miss ebeb0000
-> replacement 0x4a00 dirty
-1108c1489
-< replacement 0xa400 dirty
----
-> replacement 0x4000 dirty
-1110,1114c1491,1498
-< load 0xa601 hit 4b24
-< load 0xa8c8 hit 0000006d5c3bf134
-< store 0x6467 hit
-< replacement 0x8a00 dirty
-< load 0x6a64 miss e5
----
-> replacement 0x8800 dirty
-> load 0xa601 miss 4b24
-> replacement 0x2200 clean
-> load 0xa8c8 miss 0000006d5c3bf134
-> replacement 0x64c0 dirty
-> store 0x6467 miss
-> replacement 0x2060 clean
-> load 0x6a64 hit e5
-1116,1117c1500,1501
-< load 0x852f hit 33daebef68716429
-< replacement 0xa000 dirty
----
-> load 0x852f miss 33daebef68716429
-> replacement 0x2920 clean
-1119,1122c1503,1506
-< replacement 0x4200 clean
-< store 0x6265 miss
-< store 0xaa02 hit
-< replacement 0x4a00 dirty
----
-> replacement 0xa400 dirty
-> store 0x6265 hit
-> store 0xaa02 miss
-> replacement 0x6600 clean
-1124,1127c1508,1514
-< load 0x8465 hit 3428124c
-< load 0x2802 hit 00000000
-< load 0x6065 hit 00
-< replacement 0xa200 dirty
----
-> replacement 0x8a60 dirty
-> load 0x8465 miss 3428124c
-> replacement 0x8860 dirty
-> load 0x2802 miss 00000000
-> replacement 0x4400 dirty
-> load 0x6065 miss 00
-> replacement 0x460 dirty
-1129,1130c1516,1518
-< load 0x62cb hit 5740
-< replacement 0x8000 dirty
----
-> replacement 0x6a60 clean
-> load 0x62cb miss 5740
-> replacement 0x42c0 clean
-1132c1520,1522
-< load 0x202 hit ab
----
-> replacement 0x60c0 clean
-> load 0x202 miss ab
-> replacement 0x8a00 clean
-1134,1136c1524,1527
-< load 0x665 hit 00eab83e
-< load 0x22c9 hit d995
-< replacement 0x8800 dirty
----
-> load 0x665 miss 00eab83e
-> replacement 0x6260 dirty
-> load 0x22c9 miss d995
-> replacement 0x6c0 clean
-1137a1529
-> replacement 0xa460 clean
-1139d1530
-< replacement 0xa00 dirty
-1141c1532
-< replacement 0x6800 dirty
----
-> replacement 0xa600 clean
-1142a1534
-> replacement 0x6460 dirty
-1144d1535
-< replacement 0x2200 clean
-1146,1150c1537,1545
-< store 0x6465 hit
-< store 0x8403 hit
-< load 0x4664 hit a5b343d7
-< load 0x4803 hit ad372dac96ca663c
+> replacement 0x2300 clean
+237a237
+> replacement 0x4100 clean
+244d243
 < replacement 0x8400 dirty
----
-> replacement 0x4600 dirty
-> store 0x6465 miss
-> replacement 0x6060 clean
-> store 0x8403 miss
-> replacement 0x6400 dirty
-> load 0x4664 miss a5b343d7
-> replacement 0x4260 clean
-> load 0x4803 miss ad372dac96ca663c
-> replacement 0x4000 clean
-1152c1547
-< replacement 0x400 dirty
----
-> replacement 0x4860 clean
-1154,1155c1549,1551
-< load 0x4602 hit 176a569400000000
-< replacement 0x4b00 dirty
----
-> replacement 0x2800 clean
-> load 0x4602 miss 176a569400000000
-> replacement 0xaa00 dirty
-1156a1553
-> replacement 0x2320 dirty
-1159,1160c1556,1557
-< load 0xa065 hit 00000000
+245a245
+> replacement 0x8400 dirty
+247d246
+< replacement 0x6800 dirty
+249c248
 < replacement 0xaa00 dirty
 ---
-> load 0xa065 miss 00000000
-> replacement 0x8860 clean
-1162,1164c1559,1563
-< load 0x232c hit 80b6
-< load 0x601 hit f8
-< replacement 0x6a00 clean
----
-> replacement 0xaac0 dirty
-> load 0x232c miss 80b6
-> replacement 0x4b20 dirty
-> load 0x601 miss f8
-> replacement 0x200 clean
-1166,1169c1565,1571
-< load 0x72d hit a9003680
-< store 0x8a66 hit
-< store 0x252d hit
-< replacement 0x2000 dirty
----
-> replacement 0x2a60 clean
-> load 0x72d miss a9003680
-> replacement 0x6b20 dirty
-> store 0x8a66 miss
-> replacement 0x660 clean
-> store 0x252d miss
-> replacement 0xa520 dirty
-1170a1573
-> replacement 0x20c0 dirty
-1172,1173c1575,1576
-< load 0x4003 hit 0000
-< replacement 0x6000 clean
----
-> load 0x4003 miss 0000
-> replacement 0xa000 clean
-1175,1177c1578,1582
-< store 0x665 hit
-< store 0xa67 hit
-< replacement 0xb00 clean
----
-> replacement 0x8400 dirty
-> store 0x665 miss
-> replacement 0x4a60 clean
-> store 0xa67 miss
-> replacement 0x8a60 dirty
-1178a1584
-> replacement 0x8b20 clean
-1180c1586,1587
-< load 0x64c9 hit 14810542
----
-> load 0x64c9 miss 14810542
-> replacement 0xa8c0 clean
-1182c1589,1590
-< load 0x2a65 hit 21150c3b
----
-> load 0x2a65 miss 21150c3b
-> replacement 0x4660 clean
-1184c1592,1593
-< store 0x8864 hit
----
-> store 0x8864 miss
-> replacement 0x6460 dirty
-1186,1188c1595,1598
-< store 0x6466 hit
-< store 0x812e hit
-< replacement 0x4700 clean
----
-> store 0x6466 miss
-> replacement 0xa060 clean
-> store 0x812e miss
-> replacement 0x8520 dirty
-1190c1600
-< replacement 0x2a00 clean
----
-> replacement 0x2320 clean
-1192,1193c1602,1604
-< load 0x4864 hit 00ff
-< replacement 0x4600 dirty
----
-> replacement 0x8260 clean
-> load 0x4864 miss 00ff
-> replacement 0x8460 clean
-1195c1606,1608
-< load 0x4465 hit 0000b441
----
-> replacement 0xa60 dirty
-> load 0x4465 miss 0000b441
-> replacement 0x8860 dirty
-1198,1199c1611,1612
-< store 0xa267 hit
-< replacement 0x600 dirty
----
-> store 0xa267 miss
-> replacement 0x660 dirty
-1201c1614
-< replacement 0x700 clean
----
-> replacement 0x8a00 clean
-1203,1204c1616,1620
-< load 0x6b2c hit 2700
-< store 0x8a02 hit
----
-> replacement 0x720 clean
-> load 0x6b2c miss 2700
-> replacement 0x4320 dirty
-> store 0x8a02 miss
-> replacement 0x4600 clean
-1207d1622
-< replacement 0xa600 clean
-1209,1212c1624,1630
-< load 0x267 hit 459d3c0522a40000
-< store 0x2065 hit
-< store 0x272e hit
-< replacement 0x6900 clean
----
-> replacement 0x600 clean
-> load 0x267 miss 459d3c0522a40000
-> replacement 0xaa60 dirty
-> store 0x2065 miss
-> replacement 0x6460 dirty
-> store 0x272e miss
-> replacement 0x6720 clean
-1214,1215c1632,1633
-< replacement 0x6600 clean
-< load 0xa6c8 miss 0000
----
-> replacement 0x4120 clean
-> load 0xa6c8 hit 0000
-1217d1634
-< replacement 0x8700 dirty
-1219,1220c1636,1638
-< load 0x232e hit 603e
-< replacement 0x200 clean
----
-> replacement 0x6b20 clean
-> load 0x232e miss 603e
-> replacement 0x4b20 dirty
-1222c1640
-< replacement 0x2700 dirty
----
-> replacement 0x2a60 clean
-1224,1226c1642,1646
-< store 0x20cb hit
-< load 0x4402 hit 0082
-< replacement 0x4400 dirty
----
-> replacement 0x2720 dirty
-> store 0x20cb miss
-> replacement 0xa0c0 dirty
-> load 0x4402 miss 0082
-> replacement 0x4800 clean
-1227a1648
-> replacement 0x4000 clean
-1229,1230c1650
-< replacement 0x6400 dirty
-< store 0x4464 miss
----
-> store 0x4464 hit
-1232c1652,1653
-< store 0x8667 hit
----
-> store 0x8667 miss
-> replacement 0x260 clean
-1235,1236c1656,1657
-< load 0x8200 hit 60
-< replacement 0x8a00 dirty
----
-> load 0x8200 miss 60
-> replacement 0x8600 clean
-1238c1659
-< replacement 0x2b00 dirty
----
-> replacement 0x62c0 clean
-1240c1661
-< replacement 0x2800 clean
----
-> replacement 0x720 dirty
-1242,1249c1663,1677
-< store 0xa65 hit
-< load 0xa00 hit da32
-< store 0xa4ca hit
-< load 0x32e hit 65438dbc
-< load 0x8b2d hit 9dbebb2343340185
-< store 0x4265 hit
-< store 0x4801 hit
-< replacement 0x4000 clean
----
-> replacement 0x4400 clean
-> store 0xa65 miss
-> replacement 0x4260 dirty
-> load 0xa00 miss da32
-> replacement 0xa200 clean
-> store 0xa4ca miss
-> replacement 0x64c0 clean
-> load 0x32e miss 65438dbc
-> replacement 0x2320 clean
-> load 0x8b2d miss 9dbebb2343340185
-> replacement 0x8720 clean
-> store 0x4265 miss
-> replacement 0x8660 dirty
-> store 0x4801 miss
-> replacement 0x400 dirty
-1251,1252c1679,1681
-< load 0xa002 hit cecdd4d7361f7200
-< replacement 0x6200 dirty
----
-> replacement 0x2000 dirty
-> load 0xa002 miss cecdd4d7361f7200
-> replacement 0x800 dirty
-1254,1257c1683,1689
-< load 0x2665 hit 91be
-< load 0x4a65 hit 00000000
-< load 0xa802 hit 0000000000000000
+> replacement 0x6800 dirty
+251c250
 < replacement 0x8200 clean
 ---
-> replacement 0x2660 clean
-> load 0x2665 miss 91be
-> replacement 0xa60 dirty
-> load 0x4a65 miss 00000000
-> replacement 0xa260 dirty
-> load 0xa802 miss 0000000000000000
+> replacement 0xaa00 dirty
+253c252
+< replacement 0x200 dirty
+---
+> replacement 0x8200 clean
+254a254
+> replacement 0x200 dirty
+256d255
+< replacement 0x6300 dirty
+257a257
+> replacement 0x6300 dirty
+259d258
+< replacement 0x4a00 dirty
+260a260
+> replacement 0x4a00 dirty
+263d262
+< replacement 0xa400 clean
+264a264
 > replacement 0xa400 clean
-1259c1691,1693
-< load 0x801 hit 1d2b0100
----
+268d267
+< replacement 0x6400 dirty
+269a269
+> replacement 0x6400 dirty
+271d270
+< replacement 0x4600 clean
+272a272
 > replacement 0x4600 clean
-> load 0x801 miss 1d2b0100
-> replacement 0x4800 dirty
-1261,1264c1695,1700
-< load 0xaa65 hit 82002100
-< store 0xa664 hit
-< load 0x8866 hit cf38
+280d279
+< replacement 0x2200 dirty
+281a281
+> replacement 0x2200 dirty
+285d284
+< replacement 0x400 dirty
+286a286
+> replacement 0x400 dirty
+290d289
+< replacement 0x2900 dirty
+291a291
+> replacement 0x2900 dirty
+302d301
+< replacement 0x600 dirty
+303a303
+> replacement 0x600 dirty
+308d307
 < replacement 0xa00 dirty
+309a309
+> replacement 0xa00 dirty
+313d312
+< replacement 0x2600 dirty
+314a314
+> replacement 0x2600 dirty
+316d315
+< replacement 0x6000 dirty
+317a317
+> replacement 0x6000 dirty
+320d319
+< replacement 0x8900 clean
+321a321
+> replacement 0x8900 clean
+323d322
+< replacement 0x8800 dirty
+324a324
+> replacement 0x8800 dirty
+327d326
+< replacement 0x6a00 dirty
+328a328
+> replacement 0x6a00 dirty
+333d332
+< replacement 0x4200 clean
+335c334
+< replacement 0x800 dirty
 ---
-> load 0xaa65 miss 82002100
-> replacement 0x4260 dirty
-> store 0xa664 miss
-> replacement 0x2660 clean
-> load 0x8866 miss cf38
-> replacement 0x4860 clean
-1266,1267c1702,1706
-< load 0x72d hit 0e
-< store 0x4a02 hit
+> replacement 0x4200 clean
+336a336
+> replacement 0x800 dirty
+338d337
+< replacement 0x2a00 clean
+340c339
+< replacement 0x4400 dirty
 ---
-> replacement 0x4a60 clean
-> load 0x72d miss 0e
-> replacement 0xa720 dirty
-> store 0x4a02 miss
-> replacement 0xa00 clean
-1269d1707
-< replacement 0x4900 dirty
-1271,1274c1709,1715
-< store 0x4865 hit
-< store 0xa401 hit
-< load 0x672f hit 0000
-< replacement 0x8500 dirty
+> replacement 0x2a00 clean
+341a341
+> replacement 0x4400 dirty
+344d343
+< replacement 0x8a00 dirty
+346c345
+< replacement 0x2400 dirty
 ---
-> replacement 0x2520 dirty
-> store 0x4865 miss
-> replacement 0x2460 clean
-> store 0xa401 miss
-> replacement 0xa000 clean
-> load 0x672f miss 0000
-> replacement 0xab20 dirty
-1275a1717
-> replacement 0x920 clean
-1278,1279c1720,1721
-< store 0x8003 hit
+> replacement 0x8a00 dirty
+347a347
+> replacement 0x2400 dirty
+349d348
+< replacement 0xa800 dirty
+351c350
 < replacement 0x4a00 dirty
 ---
-> store 0x8003 miss
-> replacement 0x800 clean
-1281c1723,1733
-< store 0x6b2f hit
----
-> replacement 0x22c0 dirty
-> store 0x6b2f miss
-> replacement 0x8b20 clean
-> store 0x60c9 miss
-> replacement 0x20c0 dirty
-> load 0xaac8 miss ee00a4ff
-> replacement 0xa6c0 clean
-> load 0x2a64 miss 3221150c
-> replacement 0xaa60 clean
-> store 0x2a00 miss
+> replacement 0xa800 dirty
+352a352
+> replacement 0x4a00 dirty
+355d354
+< replacement 0x8400 clean
+356a356
+> replacement 0x8400 clean
+363d362
+< replacement 0x2000 dirty
+364a364
+> replacement 0x2000 dirty
+368d367
+< replacement 0x6200 dirty
+369a369
 > replacement 0x6200 dirty
-1283,1287c1735,1736
-< load 0xaac8 hit ee00a4ff
-< load 0x2a64 hit 3221150c
-< store 0x2a00 hit
-< store 0x60c9 hit
-< load 0x26c9 hit 0000000000000000
+373d372
+< replacement 0x8600 dirty
+374a374
+> replacement 0x8600 dirty
+376d375
+< replacement 0x6600 clean
+378c377
+< replacement 0x700 dirty
 ---
-> load 0x26c9 miss 0000000000000000
-> replacement 0xac0 dirty
-1291,1293c1740,1743
-< load 0x22c8 hit f2
-< load 0x8b2f hit bb23433401851dd9
+> replacement 0x6600 clean
+379a379
+> replacement 0x700 dirty
+384d383
+< replacement 0xa500 clean
+386c385
+< replacement 0x4800 dirty
+---
+> replacement 0xa500 clean
+387a387
+> replacement 0x4800 dirty
+390d389
+< replacement 0xaa00 clean
+392c391
+< replacement 0x4600 dirty
+---
+> replacement 0xaa00 clean
+393a393
+> replacement 0x4600 dirty
+396d395
+< replacement 0x8000 dirty
+397a397
+> replacement 0x8000 dirty
+403d402
+< replacement 0xa600 clean
+405c404
+< replacement 0xa000 dirty
+---
+> replacement 0xa600 clean
+406a406
+> replacement 0xa000 dirty
+410d409
+< replacement 0x8200 dirty
+411a411
+> replacement 0x8200 dirty
+414d413
+< replacement 0x600 clean
+415a415
+> replacement 0x600 clean
+417d416
+< replacement 0x2600 clean
+418a418
+> replacement 0x2600 clean
+422d421
+< replacement 0xa00 dirty
+424c423
+< replacement 0x2a00 dirty
+---
+> replacement 0xa00 dirty
+426c425
+< replacement 0xa200 clean
+---
+> replacement 0x2a00 dirty
+428c427
+< replacement 0x6600 dirty
+---
+> replacement 0xa200 clean
+429a429
+> replacement 0x6600 dirty
+432d431
+< replacement 0x4000 clean
+433a433
+> replacement 0x4000 clean
+437d436
+< replacement 0xa400 clean
+439c438
+< replacement 0x6000 dirty
+---
+> replacement 0xa400 clean
+440a440
+> replacement 0x6000 dirty
+445d444
+< replacement 0x4600 clean
+446a446
+> replacement 0x4600 clean
+454d453
+< replacement 0x6800 dirty
+455a455
+> replacement 0x6800 dirty
+457d456
+< replacement 0x6a00 dirty
+458a458
+> replacement 0x6a00 dirty
+464d463
+< replacement 0x200 clean
+466c465
+< replacement 0x2000 dirty
+---
+> replacement 0x200 clean
+467a467
+> replacement 0x2000 dirty
+475d474
+< replacement 0x4a00 clean
+477c476
+< replacement 0x8600 dirty
+---
+> replacement 0x4a00 clean
+478a478
+> replacement 0x8600 dirty
+481d480
+< replacement 0xa600 dirty
+483c482
+< replacement 0x2600 dirty
+---
+> replacement 0xa600 dirty
+485c484
+< replacement 0x6600 dirty
+---
+> replacement 0x2600 dirty
+487c486
+< replacement 0x4200 dirty
+---
+> replacement 0x6600 dirty
+488a488
+> replacement 0x4200 dirty
+491d490
+< replacement 0x8000 dirty
+492a492
+> replacement 0x8000 dirty
+496d495
+< replacement 0x8a00 clean
+498c497
+< replacement 0x400 dirty
+---
+> replacement 0x8a00 clean
+499a499
+> replacement 0x400 dirty
+504d503
+< replacement 0x2800 dirty
+505a505
+> replacement 0x2800 dirty
+509d508
+< replacement 0x600 clean
+510a510
+> replacement 0x600 clean
+512d511
+< replacement 0x2b00 dirty
+513a513
+> replacement 0x2b00 dirty
+516d515
+< replacement 0x0 dirty
+517a517
+> replacement 0x0 dirty
+527d526
+< replacement 0x4400 dirty
+528a528
+> replacement 0x4400 dirty
+530d529
+< replacement 0xaa00 dirty
+532c531
+< replacement 0x4600 dirty
+---
+> replacement 0xaa00 dirty
+533a533
+> replacement 0x4600 dirty
+535d534
+< replacement 0x4500 dirty
+536a536
+> replacement 0x4500 dirty
+543d542
+< replacement 0x800 dirty
+545c544
+< replacement 0x4000 dirty
+---
+> replacement 0x800 dirty
+546a546
+> replacement 0x4000 dirty
+549d548
+< replacement 0xa100 dirty
+551c550
+< replacement 0x8800 clean
+---
+> replacement 0xa100 dirty
+552a552
+> replacement 0x8800 clean
+555d554
+< replacement 0x6200 dirty
+556a556
+> replacement 0x6200 dirty
+558d557
+< replacement 0xa00 clean
+560c559
+< replacement 0xa000 clean
+---
+> replacement 0xa00 clean
+562c561
+< replacement 0x6400 dirty
+---
+> replacement 0xa000 clean
+563a563
+> replacement 0x6400 dirty
+565d564
+< replacement 0x2000 clean
+567c566
+< replacement 0x2a00 dirty
+---
+> replacement 0x2000 clean
+568a568
+> replacement 0x2a00 dirty
+574d573
+< replacement 0xa700 dirty
+575a575
+> replacement 0xa700 dirty
+578d577
+< replacement 0x2200 dirty
+579a579
+> replacement 0x2200 dirty
+583d582
+< replacement 0xa600 dirty
+584a584
+> replacement 0xa600 dirty
+587d586
+< replacement 0x4a00 clean
+589c588
+< replacement 0x2600 dirty
+---
+> replacement 0x4a00 clean
+590a590
+> replacement 0x2600 dirty
+592d591
+< replacement 0x4800 dirty
+593a593
+> replacement 0x4800 dirty
+595d594
+< replacement 0x4300 dirty
+596a596
+> replacement 0x4300 dirty
+598d597
+< replacement 0x8600 dirty
+600c599
+< replacement 0x6000 dirty
+---
+> replacement 0x8600 dirty
+601a601
+> replacement 0x6000 dirty
+606d605
+< replacement 0x2700 dirty
+608c607
+< replacement 0x6800 dirty
+---
+> replacement 0x2700 dirty
+609a609
+> replacement 0x6800 dirty
+612d611
+< replacement 0x8700 dirty
+613a613
+> replacement 0x8700 dirty
+621d620
+< replacement 0x2800 clean
+622a622
+> replacement 0x2800 clean
+624d623
+< replacement 0x6700 clean
+625a625
+> replacement 0x6700 clean
+627d626
+< replacement 0xa200 dirty
+629c628
+< replacement 0x8400 dirty
+---
+> replacement 0xa200 dirty
+630a630
+> replacement 0x8400 dirty
+638d637
+< replacement 0xa400 dirty
+639a639
+> replacement 0xa400 dirty
+643d642
+< replacement 0x8100 dirty
+644a644
+> replacement 0x8100 dirty
+651d650
+< replacement 0x600 dirty
+652a652
+> replacement 0x600 dirty
+654d653
+< replacement 0x200 dirty
+655a655
+> replacement 0x200 dirty
+662d661
+< replacement 0x8a00 dirty
+664c663
+< replacement 0x8300 clean
+---
+> replacement 0x8a00 dirty
+666c665
+< replacement 0xaa00 dirty
+---
+> replacement 0x8300 clean
+668c667
+< replacement 0x4600 dirty
+---
+> replacement 0xaa00 dirty
+670c669
+< replacement 0x8b00 dirty
+---
+> replacement 0x4600 dirty
+671a671
+> replacement 0x8b00 dirty
+676d675
+< replacement 0x8000 dirty
+677a677
+> replacement 0x8000 dirty
+684d683
+< replacement 0x4900 dirty
+685a685
+> replacement 0x4900 dirty
+689d688
+< replacement 0x6100 clean
+690a690
+> replacement 0x6100 clean
+693d692
+< replacement 0x6600 dirty
+694a694
+> replacement 0x6600 dirty
+696d695
+< replacement 0x0 clean
+697a697
+> replacement 0x0 clean
+704d703
+< replacement 0x2600 dirty
+706c705
+< replacement 0x6a00 dirty
+---
+> replacement 0x2600 dirty
+707a707
+> replacement 0x6a00 dirty
+710d709
+< replacement 0xa900 dirty
+712c711
+< replacement 0xa600 dirty
+---
+> replacement 0xa900 dirty
+713a713
+> replacement 0xa600 dirty
+718d717
+< replacement 0x4b00 dirty
+719a719
+> replacement 0x4b00 dirty
+723d722
+< replacement 0x4000 clean
+724a724
+> replacement 0x4000 clean
+727d726
+< replacement 0xb00 dirty
+728a728
+> replacement 0xb00 dirty
+732d731
+< replacement 0x400 dirty
+733a733
+> replacement 0x400 dirty
+735d734
+< replacement 0x8200 dirty
+736a736
+> replacement 0x8200 dirty
+738d737
+< replacement 0x4400 clean
+739a739
+> replacement 0x4400 clean
+741d740
+< replacement 0x2400 dirty
+742a742
+> replacement 0x2400 dirty
+744d743
+< replacement 0x800 dirty
+746c745
+< replacement 0x6400 dirty
+---
+> replacement 0x800 dirty
+747a747
+> replacement 0x6400 dirty
+750d749
+< replacement 0xa400 dirty
+751a751
+> replacement 0xa400 dirty
+754d753
+< replacement 0x8400 dirty
+755a755
+> replacement 0x8400 dirty
+761d760
+< replacement 0x4200 dirty
+762a762
+> replacement 0x4200 dirty
+768d767
+< replacement 0x400 dirty
+769a769
+> replacement 0x400 dirty
+784d783
+< replacement 0x100 dirty
+786c785
+< replacement 0xa00 dirty
+---
+> replacement 0x100 dirty
+787a787
+> replacement 0xa00 dirty
+790d789
+< replacement 0x6500 dirty
+792c791
+< replacement 0x4100 dirty
+---
+> replacement 0x6500 dirty
+793a793
+> replacement 0x4100 dirty
+795d794
+< replacement 0x600 dirty
+796a796
+> replacement 0x600 dirty
+799d798
+< replacement 0x2a00 dirty
+800a800
+> replacement 0x2a00 dirty
+805d804
+< replacement 0x4a00 dirty
+807c806
+< replacement 0xa100 dirty
+---
+> replacement 0x4a00 dirty
+808a808
+> replacement 0xa100 dirty
+810d809
+< replacement 0x8a00 dirty
+811a811
+> replacement 0x8a00 dirty
+814d813
+< replacement 0x4600 dirty
+816c815
+< replacement 0xa000 dirty
+---
+> replacement 0x4600 dirty
+817a817
+> replacement 0xa000 dirty
+819d818
+< replacement 0x2000 dirty
+820a820
+> replacement 0x2000 dirty
+824d823
+< replacement 0x700 dirty
+825a825
+> replacement 0x700 dirty
+827d826
+< replacement 0x4400 dirty
+828a828
+> replacement 0x4400 dirty
+830d829
+< replacement 0x900 dirty
+832c831
+< replacement 0x2100 clean
+---
+> replacement 0x900 dirty
+834c833
+< replacement 0x8800 dirty
+---
+> replacement 0x2100 clean
+835a835
+> replacement 0x8800 dirty
+837d836
+< replacement 0x6200 dirty
+839c838
+< replacement 0xa700 dirty
+---
+> replacement 0x6200 dirty
+840a840
+> replacement 0xa700 dirty
+847d846
+< replacement 0x6b00 dirty
+848a848
+> replacement 0x6b00 dirty
+852d851
+< replacement 0xa200 dirty
+853a853
+> replacement 0xa200 dirty
+856d855
+< replacement 0x4700 dirty
+857a857
+> replacement 0x4700 dirty
+864d863
+< replacement 0x200 dirty
+865a865
+> replacement 0x200 dirty
+869d868
+< replacement 0x2900 dirty
+870a870
+> replacement 0x2900 dirty
+873d872
+< replacement 0xaa00 dirty
+874a874
+> replacement 0xaa00 dirty
+877d876
+< replacement 0x6000 dirty
+878a878
+> replacement 0x6000 dirty
+881d880
+< replacement 0x6600 clean
+882a882
+> replacement 0x6600 clean
+890d889
+< replacement 0x8200 dirty
+891a891
+> replacement 0x8200 dirty
+901d900
+< replacement 0x4800 dirty
+902a902
+> replacement 0x4800 dirty
+910d909
+< replacement 0x8700 dirty
+911a911
+> replacement 0x8700 dirty
+913d912
+< replacement 0x8600 dirty
+914a914
+> replacement 0x8600 dirty
+918d917
+< replacement 0x6100 dirty
+919a919
+> replacement 0x6100 dirty
+922d921
+< replacement 0xa600 dirty
+923a923
+> replacement 0xa600 dirty
+930d929
+< replacement 0x6400 dirty
+931a931
+> replacement 0x6400 dirty
+933d932
+< replacement 0x4200 clean
+934a934
+> replacement 0x4200 clean
+938d937
+< replacement 0x500 clean
+940c939
+< replacement 0x300 dirty
+---
+> replacement 0x500 clean
+942c941
+< replacement 0x2700 clean
+---
+> replacement 0x300 dirty
+944c943
+< replacement 0x2b00 dirty
+---
+> replacement 0x2700 clean
+945a945
+> replacement 0x2b00 dirty
+950d949
+< replacement 0x6800 dirty
+952c951
+< replacement 0x8900 clean
+---
+> replacement 0x6800 dirty
+953a953
+> replacement 0x8900 clean
+956d955
+< replacement 0x2600 clean
+958c957
+< replacement 0xa400 dirty
+---
+> replacement 0x2600 clean
+960c959
+< replacement 0xa00 dirty
+---
+> replacement 0xa400 dirty
+962c961
+< replacement 0x2800 clean
+---
+> replacement 0xa00 dirty
+963a963
+> replacement 0x2800 clean
+965d964
+< replacement 0x2a00 dirty
+967c966
+< replacement 0x6700 clean
+---
+> replacement 0x2a00 dirty
+969c968
+< replacement 0x8400 dirty
+---
+> replacement 0x6700 clean
+970a970
+> replacement 0x8400 dirty
+972d971
+< replacement 0x8100 dirty
+973a973
+> replacement 0x8100 dirty
+975d974
+< replacement 0x4600 dirty
+977c976
+< replacement 0xa800 dirty
+---
+> replacement 0x4600 dirty
+978a978
+> replacement 0xa800 dirty
+994d993
+< replacement 0x2200 dirty
+996c995
+< replacement 0x4100 clean
+---
+> replacement 0x2200 dirty
+997a997
+> replacement 0x4100 clean
+1006d1005
+< replacement 0x6600 dirty
+1008c1007
+< replacement 0x800 dirty
+---
+> replacement 0x6600 dirty
+1009a1009
+> replacement 0x800 dirty
+1014d1013
+< replacement 0xab00 dirty
+1015a1015
+> replacement 0xab00 dirty
+1018d1017
+< replacement 0x2300 dirty
+1019a1019
+> replacement 0x2300 dirty
+1023d1022
+< replacement 0xa200 dirty
+1024a1024
+> replacement 0xa200 dirty
+1032d1031
+< replacement 0x200 clean
+1033a1033
+> replacement 0x200 clean
+1035d1034
+< replacement 0x0 dirty
+1037c1036
+< replacement 0x8200 clean
+---
+> replacement 0x0 dirty
+1038a1038
+> replacement 0x8200 clean
+1045d1044
+< replacement 0xa100 dirty
+1047c1046
+< replacement 0x6300 dirty
+---
+> replacement 0xa100 dirty
+1048a1048
+> replacement 0x6300 dirty
+1055d1054
+< replacement 0xa300 dirty
+1057c1056
+< replacement 0x4800 dirty
+---
+> replacement 0xa300 dirty
+1059c1058
+< replacement 0x8b00 dirty
+---
+> replacement 0x4800 dirty
+1061c1060
+< replacement 0x400 dirty
+---
+> replacement 0x8b00 dirty
+1062a1062
+> replacement 0x400 dirty
+1066d1065
+< replacement 0xa700 dirty
+1068c1067
+< replacement 0x4000 dirty
+---
+> replacement 0xa700 dirty
+1069a1069
+> replacement 0x4000 dirty
+1073d1072
+< replacement 0x2400 clean
+1074a1074
+> replacement 0x2400 clean
+1076d1075
+< replacement 0x100 dirty
+1077a1077
+> replacement 0x100 dirty
+1079d1078
+< replacement 0x6200 clean
+1080a1080
+> replacement 0x6200 clean
+1082d1081
+< replacement 0x600 dirty
+1083a1083
+> replacement 0x600 dirty
+1089d1088
+< replacement 0xa600 dirty
+1090a1090
+> replacement 0xa600 dirty
+1098d1097
+< replacement 0x8600 clean
+1100c1099
 < replacement 0x2600 clean
 ---
-> load 0x22c8 miss f2
-> replacement 0x2ac0 clean
-> load 0x8b2f miss bb23433401851dd9
-> replacement 0x720 clean
-1295c1745,1747
-< store 0xa2c8 hit
+> replacement 0x8600 clean
+1102c1101
+< replacement 0x6a00 dirty
 ---
-> replacement 0xa660 dirty
-> store 0xa2c8 miss
-> replacement 0xaac0 clean
-1297d1748
-< replacement 0xa800 clean
-1299,1301c1750,1756
-< load 0x603 hit 3347e75f
-< store 0xa0ca hit
-< load 0x46cb hit 9a
+> replacement 0x2600 clean
+1103a1103
+> replacement 0x6a00 dirty
+1106d1105
+< replacement 0x6400 dirty
+1108c1107
+< replacement 0xa400 dirty
 ---
-> replacement 0x2060 dirty
-> load 0x603 miss 3347e75f
+> replacement 0x6400 dirty
+1109a1109
+> replacement 0xa400 dirty
+1113d1112
+< replacement 0x8a00 dirty
+1114a1114
+> replacement 0x8a00 dirty
+1117d1116
+< replacement 0xa000 dirty
+1119c1118
+< replacement 0x4200 clean
+---
+> replacement 0xa000 dirty
+1120a1120
+> replacement 0x4200 clean
+1122d1121
+< replacement 0x4a00 dirty
+1123a1123
+> replacement 0x4a00 dirty
+1127d1126
+< replacement 0xa200 dirty
+1128a1128
+> replacement 0xa200 dirty
+1130d1129
+< replacement 0x8000 dirty
+1131a1131
+> replacement 0x8000 dirty
+1136d1135
+< replacement 0x8800 dirty
+1137a1137
+> replacement 0x8800 dirty
+1139d1138
+< replacement 0xa00 dirty
+1141c1140
+< replacement 0x6800 dirty
+---
+> replacement 0xa00 dirty
+1142a1142
+> replacement 0x6800 dirty
+1144d1143
+< replacement 0x2200 clean
+1145a1145
+> replacement 0x2200 clean
+1150d1149
+< replacement 0x8400 dirty
+1152c1151
+< replacement 0x400 dirty
+---
+> replacement 0x8400 dirty
+1153a1153
+> replacement 0x400 dirty
+1155d1154
+< replacement 0x4b00 dirty
+1156a1156
+> replacement 0x4b00 dirty
+1160d1159
+< replacement 0xaa00 dirty
+1161a1161
+> replacement 0xaa00 dirty
+1164d1163
+< replacement 0x6a00 clean
+1165a1165
+> replacement 0x6a00 clean
+1169d1168
+< replacement 0x2000 dirty
+1170a1170
+> replacement 0x2000 dirty
+1173d1172
+< replacement 0x6000 clean
+1174a1174
+> replacement 0x6000 clean
+1177d1176
+< replacement 0xb00 clean
+1178a1178
+> replacement 0xb00 clean
+1188d1187
+< replacement 0x4700 clean
+1190c1189
+< replacement 0x2a00 clean
+---
+> replacement 0x4700 clean
+1191a1191
+> replacement 0x2a00 clean
+1193d1192
+< replacement 0x4600 dirty
+1194a1194
+> replacement 0x4600 dirty
+1199d1198
+< replacement 0x600 dirty
+1201c1200
+< replacement 0x700 clean
+---
+> replacement 0x600 dirty
+1202a1202
+> replacement 0x700 clean
+1207d1206
+< replacement 0xa600 clean
+1208a1208
+> replacement 0xa600 clean
+1212d1211
+< replacement 0x6900 clean
+1214c1213
+< replacement 0x6600 clean
+---
+> replacement 0x6900 clean
+1215a1215
+> replacement 0x6600 clean
+1217d1216
+< replacement 0x8700 dirty
+1218a1218
+> replacement 0x8700 dirty
+1220d1219
+< replacement 0x200 clean
+1222c1221
+< replacement 0x2700 dirty
+---
+> replacement 0x200 clean
+1223a1223
+> replacement 0x2700 dirty
+1226d1225
+< replacement 0x4400 dirty
+1227a1227
+> replacement 0x4400 dirty
+1229d1228
+< replacement 0x6400 dirty
+1230a1230
+> replacement 0x6400 dirty
+1236d1235
+< replacement 0x8a00 dirty
+1238c1237
+< replacement 0x2b00 dirty
+---
+> replacement 0x8a00 dirty
+1240c1239
+< replacement 0x2800 clean
+---
+> replacement 0x2b00 dirty
+1241a1241
+> replacement 0x2800 clean
+1249d1248
+< replacement 0x4000 clean
+1250a1250
+> replacement 0x4000 clean
+1252d1251
+< replacement 0x6200 dirty
+1253a1253
+> replacement 0x6200 dirty
+1257d1256
+< replacement 0x8200 clean
+1258a1258
 > replacement 0x8200 clean
-> store 0xa0ca miss
-> replacement 0xa4c0 dirty
-> load 0x46cb miss 9a
-> replacement 0x26c0 clean
+1264d1263
+< replacement 0xa00 dirty
+1265a1265
+> replacement 0xa00 dirty
+1269d1268
+< replacement 0x4900 dirty
+1270a1270
+> replacement 0x4900 dirty
+1274d1273
+< replacement 0x8500 dirty
+1275a1275
+> replacement 0x8500 dirty
+1279d1278
+< replacement 0x4a00 dirty
+1280a1280
+> replacement 0x4a00 dirty
+1293d1292
+< replacement 0x2600 clean
+1294a1294
+> replacement 0x2600 clean
+1297d1296
+< replacement 0xa800 clean
+1298a1298
+> replacement 0xa800 clean

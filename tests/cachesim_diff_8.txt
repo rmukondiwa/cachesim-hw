@@ -1,91 +1,80 @@
-10a11
-> replacement 0x880 dirty
-14d14
+3d2
+< replacement 0x2880 dirty
+5c4
+< replacement 0x2080 dirty
+---
+> replacement 0x2880 dirty
+7c6
+< replacement 0x1880 dirty
+---
+> replacement 0x2080 dirty
+9c8
+< replacement 0x1080 dirty
+---
+> replacement 0x1880 dirty
+10a10
+> replacement 0x1080 dirty
+14d13
 < replacement 0x880 dirty
-15a16
-> replacement 0x80 dirty
-19,21c20
-< store 0x840 hit
-< store 0x83f miss
-< store 0x800 hit
----
-> store 0x840 miss
-23,24c22,23
-< store 0x7f miss
-< store 0x40 hit
----
-> store 0x83f miss
-> store 0x800 miss
-25a25,28
-> store 0x7f miss
-> replacement 0x860 dirty
-> store 0x40 miss
-> replacement 0x840 dirty
-27c30,32
-< store 0x0 hit
----
-> replacement 0x820 dirty
-> store 0x0 miss
-> replacement 0x800 dirty
-32,35c37,40
-< load 0x800 hit 10
-< load 0x83f hit 0f
-< load 0x840 hit 0e
-< load 0x87f hit 0d
----
-> load 0x800 miss 10
-> load 0x83f miss 0f
-> load 0x840 miss 0e
-> load 0x87f miss 0d
-44d48
+15a15
+> replacement 0x880 dirty
+22d21
+< replacement 0x1040 dirty
+23a23
+> replacement 0x1040 dirty
+25d24
+< replacement 0x1000 dirty
+26a26
+> replacement 0x1000 dirty
+44d43
 < replacement 0x800 dirty
-46c50
+46c45
 < replacement 0x840 dirty
 ---
-> replacement 0x0 dirty
-47a52
-> replacement 0x40 dirty
-52,53c57
-< load 0x94 hit 06
+> replacement 0x800 dirty
+47a47
+> replacement 0x840 dirty
+53d52
 < replacement 0x80 dirty
+54a54
+> replacement 0x80 dirty
+56d55
+< replacement 0x1080 dirty
+58c57
+< replacement 0x880 clean
 ---
-> load 0x94 miss 06
-55d58
-< load 0x1096 hit 04
-56a60,61
-> load 0x1096 miss 04
-> replacement 0x80 clean
-60c65
+> replacement 0x1080 dirty
+60c59
 < replacement 0x1880 clean
 ---
-> replacement 0x1080 clean
-61a67
+> replacement 0x880 clean
+61a61
 > replacement 0x1880 clean
-64d69
+64d63
 < replacement 0x2080 clean
-65a71
+65a65
 > replacement 0x2080 clean
-69d74
+69d68
 < replacement 0x2880 clean
-71c76
+71c70
 < replacement 0x1080 clean
 ---
 > replacement 0x2880 clean
-73c78
+73c72
 < replacement 0x80 clean
 ---
 > replacement 0x1080 clean
-75c80
+75c74
 < replacement 0x880 clean
 ---
 > replacement 0x80 clean
-77c82
+77c76
 < replacement 0x1080 clean
 ---
 > replacement 0x880 clean
-79c84
+79c78
 < replacement 0x1880 clean
 ---
 > replacement 0x1080 clean
-80a86
+80a80
 > replacement 0x1880 clean

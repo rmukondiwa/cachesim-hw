@@ -17,47 +17,39 @@ replacement 0x80 dirty
 store 0x104b miss
 store 0x100a miss
 store 0x87f miss
-store 0x840 miss
 replacement 0x1040 dirty
+store 0x840 hit
 store 0x83f miss
-store 0x800 miss
 replacement 0x1000 dirty
+store 0x800 hit
 store 0x7f miss
-replacement 0x860 dirty
-store 0x40 miss
 replacement 0x840 dirty
+store 0x40 hit
 store 0x3f miss
-replacement 0x820 dirty
-store 0x0 miss
 replacement 0x800 dirty
+store 0x0 hit
 load 0x0 hit 14
 load 0x3f hit 13
 load 0x40 hit 12
 load 0x7f hit 11
 load 0x800 miss 10
 replacement 0x0 dirty
-load 0x83f miss 0f
-replacement 0x20 dirty
+load 0x83f hit 0f
 load 0x840 miss 0e
 replacement 0x40 dirty
-load 0x87f miss 0d
-replacement 0x60 dirty
+load 0x87f hit 0d
 load 0x0 miss 14
 replacement 0x800 clean
-load 0x3f miss 13
-replacement 0x820 clean
+load 0x3f hit 13
 load 0x40 miss 12
 replacement 0x840 clean
-load 0x7f miss 11
-replacement 0x860 clean
+load 0x7f hit 11
 load 0x800 miss 10
 replacement 0x0 clean
-load 0x83f miss 0f
-replacement 0x20 clean
+load 0x83f hit 0f
 load 0x840 miss 0e
 replacement 0x40 clean
-load 0x87f miss 0d
-replacement 0x60 clean
+load 0x87f hit 0d
 load 0x100a miss 0c
 replacement 0x800 clean
 load 0x104b miss 0b

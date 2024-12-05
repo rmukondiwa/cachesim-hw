@@ -1,16 +1,216 @@
-5,8d4
-< load 0x0 hit 00
-< load 0x400 hit 00
-< load 0x0 hit 00
-< load 0x400 hit 00
-9a6,13
-> load 0x0 miss 00
-> replacement 0x400 clean
-> load 0x400 miss 00
+9d8
+< replacement 0x0 clean
+11c10
+< replacement 0x400 clean
+---
 > replacement 0x0 clean
-> load 0x0 miss 00
+13c12
+< replacement 0x800 clean
+---
 > replacement 0x400 clean
-> load 0x400 miss 00
+15c14
+< replacement 0xc00 clean
+---
+> replacement 0x800 clean
+17c16
+< replacement 0x0 clean
+---
+> replacement 0xc00 clean
+19c18
+< replacement 0x400 clean
+---
 > replacement 0x0 clean
-116a121
+21c20
+< replacement 0x800 clean
+---
+> replacement 0x400 clean
+23c22
+< replacement 0xc00 clean
+---
+> replacement 0x800 clean
+25c24
+< replacement 0x0 clean
+---
+> replacement 0xc00 clean
+27c26
+< replacement 0x400 clean
+---
+> replacement 0x0 clean
+29c28
+< replacement 0x800 clean
+---
+> replacement 0x400 clean
+31c30
+< replacement 0xc00 clean
+---
+> replacement 0x800 clean
+33c32
+< replacement 0x1000 clean
+---
+> replacement 0xc00 clean
+35c34
+< replacement 0x1400 clean
+---
+> replacement 0x1000 clean
+37c36
+< replacement 0x1800 clean
+---
+> replacement 0x1400 clean
+39c38
+< replacement 0x1c00 clean
+---
+> replacement 0x1800 clean
+41c40
+< replacement 0x0 clean
+---
+> replacement 0x1c00 clean
+43c42
+< replacement 0x400 clean
+---
+> replacement 0x0 clean
+45c44
+< replacement 0x800 clean
+---
+> replacement 0x400 clean
+47c46
+< replacement 0xc00 clean
+---
+> replacement 0x800 clean
+49c48
+< replacement 0x1000 clean
+---
+> replacement 0xc00 clean
+51c50
+< replacement 0x1400 clean
+---
+> replacement 0x1000 clean
+53c52
+< replacement 0x1800 clean
+---
+> replacement 0x1400 clean
+55c54
+< replacement 0x1c00 clean
+---
+> replacement 0x1800 clean
+57c56
+< replacement 0x0 clean
+---
+> replacement 0x1c00 clean
+59c58
+< replacement 0x400 clean
+---
+> replacement 0x0 clean
+61c60
+< replacement 0x800 clean
+---
+> replacement 0x400 clean
+63c62
+< replacement 0xc00 clean
+---
+> replacement 0x800 clean
+65c64
+< replacement 0x1000 clean
+---
+> replacement 0xc00 clean
+67c66
+< replacement 0x1400 clean
+---
+> replacement 0x1000 clean
+69c68
+< replacement 0x1800 clean
+---
+> replacement 0x1400 clean
+71c70
+< replacement 0x1c00 clean
+---
+> replacement 0x1800 clean
+73c72
+< replacement 0x2000 clean
+---
+> replacement 0x1c00 clean
+75c74
+< replacement 0x2400 clean
+---
+> replacement 0x2000 clean
+77c76
+< replacement 0x2800 clean
+---
+> replacement 0x2400 clean
+79c78
+< replacement 0x2c00 clean
+---
+> replacement 0x2800 clean
+81c80
+< replacement 0x3000 clean
+---
+> replacement 0x2c00 clean
+83c82
+< replacement 0x3400 clean
+---
+> replacement 0x3000 clean
+85c84
+< replacement 0x3800 clean
+---
+> replacement 0x3400 clean
+87c86
+< replacement 0x3c00 clean
+---
 > replacement 0x3800 clean
+89c88
+< replacement 0x0 clean
+---
+> replacement 0x3c00 clean
+91c90
+< replacement 0x400 clean
+---
+> replacement 0x0 clean
+93c92
+< replacement 0x800 clean
+---
+> replacement 0x400 clean
+95c94
+< replacement 0xc00 clean
+---
+> replacement 0x800 clean
+97c96
+< replacement 0x1000 clean
+---
+> replacement 0xc00 clean
+99c98
+< replacement 0x1400 clean
+---
+> replacement 0x1000 clean
+101c100
+< replacement 0x1800 clean
+---
+> replacement 0x1400 clean
+103c102
+< replacement 0x1c00 clean
+---
+> replacement 0x1800 clean
+105c104
+< replacement 0x2000 clean
+---
+> replacement 0x1c00 clean
+107c106
+< replacement 0x2400 clean
+---
+> replacement 0x2000 clean
+109c108
+< replacement 0x2800 clean
+---
+> replacement 0x2400 clean
+111c110
+< replacement 0x2c00 clean
+---
+> replacement 0x2800 clean
+113c112
+< replacement 0x3000 clean
+---
+> replacement 0x2c00 clean
+115c114
+< replacement 0x3400 clean
+---
+> replacement 0x3000 clean
+116a116
+> replacement 0x3400 clean

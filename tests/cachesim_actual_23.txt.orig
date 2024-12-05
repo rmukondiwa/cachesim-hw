@@ -6,7 +6,7 @@ store 0x8 hit
 load 0x8 hit 11223344
 store 0xc hit
 load 0xc hit 55667788
-store 0x10 hit
+store 0x10 miss
 load 0x10 hit 99aabbcc
 store 0x14 hit
 load 0x14 hit ddeeff00
