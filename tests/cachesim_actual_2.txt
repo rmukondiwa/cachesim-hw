@@ -1,2 +1,2 @@
-store 0x1 miss
-load 0x0 hit 00deadbe
+store  0x1 miss
+load  0x0 hit00deadbe

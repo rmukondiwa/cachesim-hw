@@ -1,25 +1,25 @@
-load 0x0 miss 00
-store 0x1 hit
-store 0x800 miss
+load  0x0 miss00
+store  0x1 hit
 replacement 0x0 dirty
-store 0x1000 miss
+store  0x800 miss
 replacement 0x800 dirty
-load 0x1 miss 03
+store  0x1000 miss
 replacement 0x1000 dirty
-load 0x1002 miss 0a00
+load  0x1 miss03
 replacement 0x0 clean
-store 0x0 miss
+load  0x1002 miss0a00
 replacement 0x1000 clean
-load 0x801 miss 0700
+store  0x0 miss
 replacement 0x0 dirty
-load 0x1001 miss 0a0a
+load  0x801 miss0700
 replacement 0x800 clean
-load 0x1800 miss 00
+load  0x1001 miss0a0a
 replacement 0x1000 clean
-load 0x0 miss 03
+load  0x1800 miss00
 replacement 0x1800 clean
-store 0x2000 miss
+load  0x0 miss03
 replacement 0x0 clean
-load 0x2000 hit 11
-load 0x0 miss 03
+store  0x2000 miss
+load  0x2000 hit11
 replacement 0x2000 dirty
+load  0x0 miss03

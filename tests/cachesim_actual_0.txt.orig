@@ -1,2 +1,2 @@
-store 0x0 miss
-load 0x0 hit deadbeef
+store  0x0 miss
+load  0x0 hitdeadbeef
